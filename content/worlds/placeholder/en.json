@@ -1,0 +1,45 @@
+{
+  "title": "Practice trail",
+  "resources": { "water": "Water", "bread": "Bread", "oil": "Lamp oil" },
+  "scenes": {
+    "start": {
+      "title": "A short walk before the long road",
+      "text": "Three of you set out to reach the old gate before dark. You lead."
+    },
+    "bridge": {
+      "title": "The broken bridge",
+      "text": "The bridge over the stream has lost two boards.",
+      "options": {
+        "planks": "Fit new boards with your own hands",
+        "measure": "Measure the gap and work out what will hold",
+        "paint": "Paint a warning sign that nobody can miss"
+      }
+    },
+    "well": {
+      "title": "The stone well",
+      "text": "You reach a well under an old tree. Everyone drinks and rests."
+    },
+    "evening": {
+      "title": "Evening at the camp",
+      "text": "The fire is lit and there is still a little time before sleep.",
+      "options": {
+        "song": "Make up a song about the day",
+        "blister": "Help your companion with a sore foot",
+        "count": "Count the supplies and write them down"
+      }
+    },
+    "gate": {
+      "title": "The closed gate",
+      "text": "The keeper of the old gate is tired and will not open it.",
+      "options": {
+        "comfort": "Ask what is troubling the keeper",
+        "persuade": "Talk the keeper into opening it now",
+        "study": "Look closely at how the lock works"
+      }
+    },
+    "end": {
+      "title": "Through the gate",
+      "text": "You made it before dark. The practice trail ends here."
+    }
+  }
+}

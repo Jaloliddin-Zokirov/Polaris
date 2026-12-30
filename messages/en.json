@@ -8,8 +8,25 @@
   "Hub": {
     "title": "Choose a world"
   },
-  "Play": {
-    "title": "Game"
+  "Game": {
+    "begin": "Begin",
+    "continue": "Continue",
+    "seeResult": "See my result",
+    "arrived": "You have arrived",
+    "twoOfThree": "There is time for only two.",
+    "pickFirst": "What will you do first?",
+    "pickSecond": "Now pick the second.",
+    "readyToConfirm": "Confirm when you are ready.",
+    "first": "First",
+    "second": "Second",
+    "confirm": "Confirm",
+    "step": "Step {current} of {total}",
+    "resources": "Supplies",
+    "restart": "Start over",
+    "restartTitle": "Start over?",
+    "restartText": "Everything you have chosen so far will be lost.",
+    "cancel": "Cancel",
+    "miniGameNotReady": "This challenge is not ready yet."
   },
   "Result": {
     "title": "Your result"

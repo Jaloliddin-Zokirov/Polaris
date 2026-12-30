@@ -2,16 +2,16 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** T06 (after the owner reviews T04 and T05, and approves the look on the styleguide page)
+**Next ticket:** T07 (after the owner reviews T06)
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
 | T01 | Project scaffold | Sonnet 5.6 / medium | done |
 | T02 | Languages and routing | Sonnet 5.6 / medium | done |
 | T03 | Engine core | Fable 5.2 / high | done |
-| T04 | Field data and matching | Fable 5.2 / high | in review |
-| T05 | Design system | Fable 5.2 / high | in review |
-| T06 | Game shell | Sonnet 5.6 / high | todo |
+| T04 | Field data and matching | Fable 5.2 / high | done |
+| T05 | Design system | Fable 5.2 / high | done |
+| T06 | Game shell | Sonnet 5.6 / high | in review |
 | T07 | Mini-games I (repair, ledger, cargo) | Sonnet 5.6 / medium | todo |
 | T08 | Mini-games II (emblem, conversation, bargain) | Sonnet 5.6 / high | todo |
 | T09 | Caravan world | Fable 5.2 / high | todo |
@@ -66,6 +66,13 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   in `messages/`: they are test material for a dev-only page and must not reach players' browsers.
 - 2026-12-31 — All Uzbek text uses the new Latin alphabet (`Ö Ğ Ş Ç`, law O'RQ-1184); rules in
   `src/i18n/README.md`, checked by `src/i18n/uzbek.test.ts`.
+- 2026-12-31 — T06: the three actions of a scene are shuffled for every play (one random number in
+  the saved game). The order written in a world file does not matter.
+- 2026-12-31 — T06: only scene and option ids are saved (`polaris:save:v1:<world>`). Counters are
+  recomputed from the picks; axes are looked up only when the code is made.
+- 2026-12-31 — T06: the save is kept after the finale, so coming back shows the finale again;
+  "Start over" clears the play.
+- 2026-12-31 — T06: world numbers are permanent: Caravan takes 0, the placeholder world uses 63.
 
 ## Deviations from the plan
 
@@ -92,6 +99,14 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - 2026-12-31, T05: additions the ticket did not list: `ButtonLink` (a link that looks like a Button),
   `src/styles/contrast.test.ts` (checks WCAG AA for every colour pair and every world) and the
   `Common.close` message in three languages for the Modal's close button.
+- 2026-12-31, T06: the Motion library is still not installed. Scene transitions are CSS
+  (`starting:`), which fades a new scene in; there is no leave animation. Add Motion only when a
+  screen really needs it.
+- 2026-12-31, T06: a result code needs all ten answers, and the placeholder world has three scenes.
+  A world can be marked `isDraft`, and the missing answers are then filled with fixed values.
+  `worlds.test.ts` requires all ten decisions and six mini-games from every other world.
+- 2026-12-31, T06: additions the ticket did not list: `NotReadyGame` (stand-in for a mini-game that
+  is not built yet) and a fix in `worlds.css` so that the hidden game page does not colour other pages.
 
 ## Follow-ups noticed but not done
 
@@ -99,10 +114,6 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   of `eslint-config-next` only declare ESLint 9. Lint works; revisit when they update.
 - `prototype/.kalit/` holds the answer key of the Caravan test. Resolved: it is in `.gitignore`.
 - No localized 404 page yet: an unknown address shows the Next.js default.
-- T09: give every world a permanent `number` in `src/worlds/index.ts` (Caravan = 0) for the result code,
-  and add that step to "How to add a world" in ARCHITECTURE.md. A number is never reused.
-- T06/T09: the three actions of a scene must be shown in shuffled or balanced positions. In `TRIADS`
-  R is written first five times, so a player who always taps the top action would get R.
 - T10: the result page turns the five `DecodeError` values of `codec.ts` into translated messages.
 - T10: occupation keys in `content/fields/*.json` contain a dot (`29-1141.00`), so import the JSON
   directly; next-intl refuses message keys with dots.
@@ -114,9 +125,13 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - T12: add `content/fields/ru.json` and `uz.json`, and extend `src/data/fields.test.ts` to check them.
 - Owner: O\*NET asks developers who use the database to fill in an optional registration form
   (https://www.onetcenter.org/register). Not a licence condition.
-- T06: when Motion is installed, keep its durations and easings equal to the tokens (one small file
+- When Motion is installed, keep its durations and easings equal to the tokens (one small file
   that mirrors them) and make JavaScript animations respect `prefers-reduced-motion`.
-- T06/T09: put `data-world="caravan"` on the `<main>` of the play page so the accent and the sky follow.
+- T07/T08: register each mini-game in `components/game/minigames/registry.ts` and give it its texts
+  in `messages/`.
+- T09: delete the placeholder world (or keep it out of the hub): it is public at `/play/placeholder`.
+- T09: `play/[world]` shows nothing for a moment while the saved game is read. If that is visible on a
+  slow phone, add a skeleton.
 - T11: at 360 px the LanguageSwitcher fills most of the header row. If a logo must sit next to it,
   show short codes (UZ, RU, EN) on phones.
 - T12: review the Uzbek and Russian `Common.close` and, if useful, the styleguide samples.

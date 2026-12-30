@@ -4,6 +4,7 @@
  *
  * A page that belongs to one world puts the attribute on its <main>. The second selector then gives
  * the accent to the whole document, so the shared sky (StarField) glows in the same colour.
+ * Next.js keeps a page you left in the document with `display: none`; :not() leaves it out.
  *
  * To add a world: copy the block, change the id and the three colours, then run `npm test`.
  * contrast.test.ts finds every block in this file and checks its colours for WCAG AA.
@@ -11,7 +12,7 @@
 
 /* Caravan: lantern light on a desert night. */
 [data-world="caravan"],
-html:has(main[data-world="caravan"]) {
+html:has(main[data-world="caravan"]:not([style*="display: none"])) {
   --color-accent: #f2a950;
   --color-accent-strong: #f8c57f;
   --color-on-accent: #1c1204;
