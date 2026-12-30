@@ -1,0 +1,23 @@
+{
+  "Metadata": {
+    "siteName": "Polaris"
+  },
+  "LanguageSwitcher": {
+    "label": "Language"
+  },
+  "Hub": {
+    "title": "Choose a world"
+  },
+  "Play": {
+    "title": "Game"
+  },
+  "Result": {
+    "title": "Your result"
+  },
+  "About": {
+    "title": "About"
+  },
+  "Common": {
+    "comingSoon": "This page is under construction."
+  }
+}

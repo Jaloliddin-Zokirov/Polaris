@@ -1,0 +1,23 @@
+{
+  "Metadata": {
+    "siteName": "Polaris"
+  },
+  "LanguageSwitcher": {
+    "label": "Til"
+  },
+  "Hub": {
+    "title": "Olamni tanlang"
+  },
+  "Play": {
+    "title": "O‘yin"
+  },
+  "Result": {
+    "title": "Natijangiz"
+  },
+  "About": {
+    "title": "Loyiha haqida"
+  },
+  "Common": {
+    "comingSoon": "Bu sahifa hali tayyorlanmoqda."
+  }
+}
