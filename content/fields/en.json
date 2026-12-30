@@ -1,0 +1,259 @@
+{
+  "health": {
+    "name": "Health care",
+    "description": "Looking after people's bodies and health, from the first check-up to recovery.",
+    "occupations": {
+      "29-1141.00": "Nurse",
+      "29-1215.00": "Family doctor",
+      "29-1021.00": "Dentist",
+      "29-1051.00": "Pharmacist",
+      "29-1123.00": "Physical therapist",
+      "29-2043.00": "Paramedic",
+      "31-1131.00": "Nursing assistant"
+    }
+  },
+  "education": {
+    "name": "Education",
+    "description": "Helping children and adults learn, and guiding them as they grow.",
+    "occupations": {
+      "25-2021.00": "Primary school teacher",
+      "25-2031.00": "Secondary school teacher",
+      "25-2011.00": "Preschool teacher",
+      "25-2056.00": "Special education teacher",
+      "21-1012.00": "School and career counsellor",
+      "25-9031.00": "Curriculum developer",
+      "25-4022.00": "Librarian"
+    }
+  },
+  "social-care": {
+    "name": "Counselling and social care",
+    "description": "Supporting people through hard times and caring for those who need help every day.",
+    "occupations": {
+      "21-1021.00": "Child and family social worker",
+      "21-1014.00": "Mental health counsellor",
+      "19-3033.00": "Clinical psychologist",
+      "21-1093.00": "Social service assistant",
+      "21-1015.00": "Rehabilitation counsellor",
+      "39-9011.00": "Childcare worker",
+      "31-1122.00": "Personal care aide"
+    }
+  },
+  "science": {
+    "name": "Science and research",
+    "description": "Asking how the world works and testing ideas until the answer holds.",
+    "occupations": {
+      "19-1029.04": "Biologist",
+      "19-2031.00": "Chemist",
+      "19-2012.00": "Physicist",
+      "19-2041.00": "Environmental scientist",
+      "19-1042.00": "Medical researcher",
+      "19-2042.00": "Geoscientist",
+      "15-2021.00": "Mathematician"
+    }
+  },
+  "engineering": {
+    "name": "Engineering",
+    "description": "Designing machines, structures and systems that have to work in the real world.",
+    "occupations": {
+      "17-2141.00": "Mechanical engineer",
+      "17-2051.00": "Civil engineer",
+      "17-2071.00": "Electrical engineer",
+      "17-2011.00": "Aerospace engineer",
+      "17-2041.00": "Chemical engineer",
+      "17-2112.00": "Industrial engineer"
+    }
+  },
+  "software-data": {
+    "name": "Software and data",
+    "description": "Building programs, keeping computer systems running and finding answers in data.",
+    "occupations": {
+      "15-1252.00": "Software developer",
+      "15-1254.00": "Web developer",
+      "15-2051.00": "Data scientist",
+      "15-1212.00": "Information security analyst",
+      "15-1244.00": "Network and systems administrator",
+      "15-1232.00": "IT support specialist",
+      "15-1211.00": "Systems analyst"
+    }
+  },
+  "construction": {
+    "name": "Construction",
+    "description": "Putting up buildings, roads and everything inside them, by hand and with heavy machines.",
+    "occupations": {
+      "47-2031.00": "Carpenter",
+      "47-2111.00": "Electrician",
+      "47-2152.00": "Plumber",
+      "47-2061.00": "Construction labourer",
+      "47-2073.00": "Construction equipment operator",
+      "47-2021.00": "Bricklayer",
+      "11-9021.00": "Construction manager"
+    }
+  },
+  "trades": {
+    "name": "Repair and skilled trades",
+    "description": "Making, fixing and maintaining things with skilled hands and the right tools.",
+    "occupations": {
+      "49-3023.00": "Car mechanic",
+      "51-4121.00": "Welder",
+      "51-4041.00": "Machinist",
+      "49-9021.00": "Heating and cooling technician",
+      "49-9041.00": "Industrial machinery mechanic",
+      "49-9071.00": "Maintenance and repair worker",
+      "51-6052.00": "Tailor"
+    }
+  },
+  "nature": {
+    "name": "Farming, animals and nature",
+    "description": "Working outdoors with land, plants and animals.",
+    "occupations": {
+      "11-9013.00": "Farmer",
+      "29-1131.00": "Veterinarian",
+      "19-1032.00": "Forester",
+      "45-2092.00": "Crop and greenhouse worker",
+      "45-2093.00": "Livestock worker",
+      "37-3011.00": "Landscaper and gardener",
+      "19-1023.00": "Wildlife biologist"
+    }
+  },
+  "transport": {
+    "name": "Transport and logistics",
+    "description": "Moving people and goods safely by road, rail, sea and air.",
+    "occupations": {
+      "53-3032.00": "Truck driver",
+      "53-2011.00": "Airline pilot",
+      "53-2021.00": "Air traffic controller",
+      "53-4011.00": "Train driver",
+      "53-5021.00": "Ship captain",
+      "53-3052.00": "Bus driver",
+      "13-1081.00": "Logistics specialist"
+    }
+  },
+  "design": {
+    "name": "Design",
+    "description": "Shaping how things look, feel and work, from a logo to a building.",
+    "occupations": {
+      "27-1024.00": "Graphic designer",
+      "27-1025.00": "Interior designer",
+      "27-1022.00": "Fashion designer",
+      "17-1011.00": "Architect",
+      "27-1021.00": "Product designer",
+      "15-1255.00": "Web and app interface designer",
+      "27-1014.00": "Animator and visual effects artist"
+    }
+  },
+  "media": {
+    "name": "Media and writing",
+    "description": "Finding stories and telling them in words, pictures and video.",
+    "occupations": {
+      "27-3023.00": "Journalist",
+      "27-3041.00": "Editor",
+      "27-3043.00": "Writer",
+      "27-4021.00": "Photographer",
+      "27-4032.00": "Video editor",
+      "27-3091.00": "Translator and interpreter",
+      "27-3031.00": "Public relations specialist"
+    }
+  },
+  "performing-arts": {
+    "name": "Performing arts",
+    "description": "Bringing music, theatre, film and dance to an audience.",
+    "occupations": {
+      "27-2011.00": "Actor",
+      "27-2042.00": "Musician and singer",
+      "27-2031.00": "Dancer",
+      "27-2012.00": "Film and stage director",
+      "27-2041.00": "Composer and music director",
+      "27-2032.00": "Choreographer"
+    }
+  },
+  "business": {
+    "name": "Business and management",
+    "description": "Running organisations: setting direction, leading people and getting projects done.",
+    "occupations": {
+      "11-1021.00": "Operations manager",
+      "11-1011.00": "Chief executive",
+      "13-1111.00": "Management consultant",
+      "13-1071.00": "Human resources specialist",
+      "13-1082.00": "Project manager",
+      "11-3121.00": "Human resources manager"
+    }
+  },
+  "sales-marketing": {
+    "name": "Sales and marketing",
+    "description": "Understanding what people want and persuading them to choose a product or an idea.",
+    "occupations": {
+      "41-2031.00": "Retail salesperson",
+      "41-4012.00": "Sales representative",
+      "11-2021.00": "Marketing manager",
+      "13-1161.00": "Market research analyst",
+      "41-9022.00": "Real estate agent",
+      "11-2022.00": "Sales manager",
+      "41-3011.00": "Advertising sales agent"
+    }
+  },
+  "finance": {
+    "name": "Finance and accounting",
+    "description": "Keeping money in order: counting, checking, planning and advising.",
+    "occupations": {
+      "13-2011.00": "Accountant",
+      "13-2051.00": "Financial analyst",
+      "13-2052.00": "Personal financial adviser",
+      "13-2072.00": "Loan officer",
+      "43-3031.00": "Bookkeeper",
+      "15-2011.00": "Actuary",
+      "43-3071.00": "Bank teller"
+    }
+  },
+  "law-public": {
+    "name": "Law and public service",
+    "description": "Making rules, applying them fairly and running the services a society shares.",
+    "occupations": {
+      "23-1011.00": "Lawyer",
+      "23-1023.00": "Judge",
+      "23-2011.00": "Paralegal",
+      "19-3051.00": "Urban planner",
+      "13-1041.00": "Compliance officer",
+      "19-3094.00": "Political scientist",
+      "13-2081.00": "Tax inspector"
+    }
+  },
+  "safety": {
+    "name": "Safety and emergency services",
+    "description": "Protecting people and stepping in when something goes wrong.",
+    "occupations": {
+      "33-3051.00": "Police officer",
+      "33-2011.00": "Firefighter",
+      "33-3021.00": "Detective",
+      "33-9032.00": "Security guard",
+      "33-3012.00": "Prison officer",
+      "43-5031.00": "Emergency dispatcher",
+      "33-9092.00": "Lifeguard"
+    }
+  },
+  "hospitality": {
+    "name": "Hospitality, food and travel",
+    "description": "Feeding, hosting and guiding guests so that they feel welcome.",
+    "occupations": {
+      "35-1011.00": "Chef",
+      "35-2014.00": "Restaurant cook",
+      "35-3031.00": "Waiter",
+      "11-9081.00": "Hotel manager",
+      "43-4081.00": "Hotel receptionist",
+      "39-7011.00": "Tour guide",
+      "51-3011.00": "Baker",
+      "53-2031.00": "Flight attendant"
+    }
+  },
+  "sports": {
+    "name": "Sports and fitness",
+    "description": "Competing, coaching and helping people stay active and strong.",
+    "occupations": {
+      "27-2021.00": "Athlete",
+      "27-2022.00": "Coach",
+      "39-9031.00": "Fitness trainer",
+      "27-2023.00": "Referee",
+      "29-9091.00": "Athletic trainer",
+      "39-9032.00": "Recreation worker"
+    }
+  }
+}
