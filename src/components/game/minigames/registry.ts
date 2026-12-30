@@ -1,6 +1,13 @@
 import type { ComponentType } from "react";
 import type { MiniGameId } from "@/worlds/types";
+import { Cargo } from "./cargo/Cargo";
+import { Ledger } from "./ledger/Ledger";
+import { Repair } from "./repair/Repair";
 import type { MiniGameProps } from "./types";
 
 // Every mini-game that exists. A world that names a missing one shows NotReadyGame.
-export const MINI_GAMES: Partial<Record<MiniGameId, ComponentType<MiniGameProps>>> = {};
+export const MINI_GAMES: { [Id in MiniGameId]?: ComponentType<MiniGameProps<Id>> } = {
+  repair: Repair,
+  ledger: Ledger,
+  cargo: Cargo,
+};

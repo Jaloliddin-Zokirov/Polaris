@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/Card";
 import type { MiniGameProps } from "./types";
 
 // Stand-in for a mini-game that is not built yet, so a world can be played to the end.
-export function NotReadyGame({ onComplete }: MiniGameProps) {
+export function NotReadyGame({ onComplete }: Pick<MiniGameProps, "onComplete">) {
   const t = useTranslations("Game");
 
   return (

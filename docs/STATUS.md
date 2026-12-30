@@ -2,7 +2,7 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** T07 (after the owner reviews T06)
+**Next ticket:** T08 (after the owner reviews T07)
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
@@ -11,8 +11,8 @@ Updated at the end of every ticket. A new chat reads this file first, then its o
 | T03 | Engine core | Fable 5.2 / high | done |
 | T04 | Field data and matching | Fable 5.2 / high | done |
 | T05 | Design system | Fable 5.2 / high | done |
-| T06 | Game shell | Sonnet 5.6 / high | in review |
-| T07 | Mini-games I (repair, ledger, cargo) | Sonnet 5.6 / medium | todo |
+| T06 | Game shell | Sonnet 5.6 / high | done |
+| T07 | Mini-games I (repair, ledger, cargo) | Sonnet 5.6 / medium | in review |
 | T08 | Mini-games II (emblem, conversation, bargain) | Sonnet 5.6 / high | todo |
 | T09 | Caravan world | Fable 5.2 / high | todo |
 | T10 | Result experience | Fable 5.2 / high | todo |
@@ -73,6 +73,10 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - 2026-12-31 — T06: the save is kept after the finale, so coming back shows the finale again;
   "Start over" clears the play.
 - 2026-12-31 — T06: world numbers are permanent: Caravan takes 0, the placeholder world uses 63.
+- 2026-12-31 — T07: a mini-game gets its words as a `texts` prop, from `miniGames.<id>` in the
+  world's content file (keys in `MiniGameTexts`, `src/worlds/types.ts`).
+- 2026-12-31 — T07: scoring rule for all three: leaving early keeps what was already earned, leaving
+  before doing anything gives 0. Points are listed in `components/game/minigames/README.md`.
 
 ## Deviations from the plan
 
@@ -107,6 +111,10 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   `worlds.test.ts` requires all ten decisions and six mini-games from every other world.
 - 2026-12-31, T06: additions the ticket did not list: `NotReadyGame` (stand-in for a mini-game that
   is not built yet) and a fix in `worlds.css` so that the hidden game page does not colour other pages.
+- 2026-12-31, T07: the "skip" path gives 0 only when nothing was done yet. A flat 0 would leave
+  persistence in the repair game unrewarded, which the ticket asks for.
+- 2026-12-31, T07: the placeholder world now has the three mini-games, with texts in all three
+  languages. A browser that saved a play of the old placeholder resumes at a shifted scene.
 
 ## Follow-ups noticed but not done
 
@@ -127,8 +135,14 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   (https://www.onetcenter.org/register). Not a licence condition.
 - When Motion is installed, keep its durations and easings equal to the tokens (one small file
   that mirrors them) and make JavaScript animations respect `prefers-reduced-motion`.
-- T07/T08: register each mini-game in `components/game/minigames/registry.ts` and give it its texts
-  in `messages/`.
+- T08: register each mini-game in `components/game/minigames/registry.ts`, add its texts type to
+  `MiniGameTexts` and its words to the placeholder world, and add it to the styleguide list in
+  `MiniGameExamples.tsx`.
+- T09: the caravan world writes its own `miniGames` words; the counters do not change after a
+  mini-game (the prototype gave coins and reputation there).
+- T12: review the Uzbek and Russian mini-game words of the placeholder world.
+- T14: the seals can only be told apart by sight. A screen reader user can leave them, but cannot
+  earn their 2 points.
 - T09: delete the placeholder world (or keep it out of the hub): it is public at `/play/placeholder`.
 - T09: `play/[world]` shows nothing for a moment while the saved game is read. If that is visible on a
   slow phone, add a skeleton.

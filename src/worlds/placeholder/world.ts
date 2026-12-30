@@ -1,4 +1,4 @@
-// A tiny world for building the game shell: three decision scenes and no mini-games.
+// A tiny world for building the game: three decision scenes and the mini-games that exist.
 import type { World } from "../types";
 
 export const placeholderWorld: World = {
@@ -24,7 +24,9 @@ export const placeholderWorld: World = {
         { id: "paint", axis: "A", effects: { water: -1 } },
       ],
     },
+    { type: "minigame", id: "box", game: "repair", axis: "R" },
     { type: "place", id: "well" },
+    { type: "minigame", id: "ledger", game: "ledger", axis: "I" },
     {
       type: "triad",
       id: "evening",
@@ -45,6 +47,7 @@ export const placeholderWorld: World = {
         { id: "study", axis: "I", effects: { oil: -1 } },
       ],
     },
+    { type: "minigame", id: "load", game: "cargo", axis: "C" },
     { type: "finale", id: "end" },
   ],
 };

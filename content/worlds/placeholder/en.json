@@ -1,6 +1,10 @@
 {
   "title": "Practice trail",
-  "resources": { "water": "Water", "bread": "Bread", "oil": "Lamp oil" },
+  "resources": {
+    "water": "Water",
+    "bread": "Bread",
+    "oil": "Lamp oil"
+  },
   "scenes": {
     "start": {
       "title": "A short walk before the long road",
@@ -40,6 +44,59 @@
     "end": {
       "title": "Through the gate",
       "text": "You made it before dark. The practice trail ends here."
+    }
+  },
+  "miniGames": {
+    "repair": {
+      "title": "The coppersmith’s box",
+      "intro": "A box with five levers and five dark lamps. It opens when every lamp is lit. Nobody says how the levers work.",
+      "lever": "Lever {number}",
+      "lit": "{on} of {total} lamps are lit",
+      "leave": "Give the box back",
+      "opened": "The lid clicks open. Inside lies a second box, this one with nine buttons.",
+      "tryMore": "Try this one too",
+      "enough": "That is enough, let us go",
+      "gridIntro": "Nine lamps. Each button changes itself and its neighbours. Light them all.",
+      "cell": "Button {number}",
+      "solved": "All nine are lit. Inside is the coppersmith’s own mark: you are welcome in the workshop.",
+      "continue": "Continue"
+    },
+    "ledger": {
+      "title": "The old ledger",
+      "intro": "An old trader opens the ledger: prices never change by chance. Which number comes next?",
+      "nextRow": "The next row.",
+      "lastRow": "The last page. The ink has faded, but the numbers can still be read.",
+      "choose": "Pick the number that follows.",
+      "correct": "Correct.",
+      "wrong": "The ledger says {answer}.",
+      "next": "Next row",
+      "offer": "The trader is closing the ledger, then stops: there is one tangled row on the last page. Will you look?",
+      "more": "Let me look",
+      "decline": "No, let us go",
+      "leave": "Close the ledger",
+      "continue": "Continue"
+    },
+    "cargo": {
+      "title": "Sharing the load",
+      "intro": "The road ahead is steep, and an overloaded camel falls behind. Pick a bale, then move it to another camel.",
+      "load": "Camel {number}",
+      "bale": "Bale weighing {weight}",
+      "moveHere": "Move here",
+      "difference": "Heaviest minus lightest: {value}.",
+      "tooUneven": "Too uneven to cross the pass.",
+      "goodEnough": "You can set off like this.",
+      "depart": "Set off",
+      "leave": "Leave the loads as they are",
+      "sealIntro": "At the gate the keeper hands you sealed tags. A false one is mixed among them. This is the true seal.",
+      "trueSeal": "The true seal",
+      "showSeals": "Look at the tags",
+      "round": "Handful {number}: one of these twelve seals is false.",
+      "seal": "Tag {number}",
+      "found": "You found it.",
+      "missed": "The false one is marked in green.",
+      "nextRound": "Next handful",
+      "continue": "Continue",
+      "leaveSeals": "Leave the tags"
     }
   }
 }

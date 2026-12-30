@@ -68,10 +68,68 @@ export type SceneStory = {
   options?: Record<string, string>;
 };
 
+// The words of each mini-game, so every world can dress it in its own story. `{name}` marks a
+// value that the mini-game fills in. A mini-game without an entry here has no texts yet.
+export type MiniGameTexts = {
+  repair: {
+    title: string;
+    intro: string;
+    lever: string;
+    lit: string;
+    leave: string;
+    opened: string;
+    tryMore: string;
+    enough: string;
+    gridIntro: string;
+    cell: string;
+    solved: string;
+    continue: string;
+  };
+  ledger: {
+    title: string;
+    intro: string;
+    nextRow: string;
+    lastRow: string;
+    choose: string;
+    correct: string;
+    wrong: string;
+    next: string;
+    offer: string;
+    more: string;
+    decline: string;
+    leave: string;
+    continue: string;
+  };
+  cargo: {
+    title: string;
+    intro: string;
+    load: string;
+    bale: string;
+    moveHere: string;
+    difference: string;
+    tooUneven: string;
+    goodEnough: string;
+    depart: string;
+    leave: string;
+    sealIntro: string;
+    trueSeal: string;
+    showSeals: string;
+    round: string;
+    seal: string;
+    found: string;
+    missed: string;
+    nextRound: string;
+    continue: string;
+    leaveSeals: string;
+  };
+};
+
 // The shape of content/worlds/<id>/<locale>.json.
 export type WorldStory = {
   title: string;
   resources: Record<string, string>;
   // By scene id.
   scenes: Record<string, SceneStory>;
+  // Only the mini-games that this world plays.
+  miniGames?: Partial<MiniGameTexts>;
 };
