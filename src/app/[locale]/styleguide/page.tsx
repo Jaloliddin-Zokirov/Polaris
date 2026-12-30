@@ -4,6 +4,7 @@ import { useLocale } from "next-intl";
 import { ButtonExamples } from "./ButtonExamples";
 import { CardExamples } from "./CardExamples";
 import { ColorSection } from "./ColorSection";
+import { MiniGameExamples } from "./MiniGameExamples";
 import { ModalExample } from "./ModalExample";
 import { MotionSection } from "./MotionSection";
 import { ProgressExample } from "./ProgressExample";
@@ -49,6 +50,15 @@ export default function StyleguidePage() {
           <ProgressExample samples={samples} />
           <ModalExample samples={samples} />
           <TooltipExamples samples={samples} />
+        </div>
+      </StyleguideSection>
+
+      <StyleguideSection
+        title="Mini-games"
+        note="src/components/game/minigames. Play each with the mouse, the keyboard and on a phone."
+      >
+        <div className="grid gap-10">
+          <MiniGameExamples />
         </div>
       </StyleguideSection>
     </WorldScope>

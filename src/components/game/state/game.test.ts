@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { decode, encode } from "@/engine/codec";
 import { placeholderWorld } from "@/worlds/placeholder/world";
-import type { World } from "@/worlds/types";
 import { gameReducer, type GameAction } from "./gameReducer";
 import { newGame, SHUFFLE_COUNT, type GameState } from "./gameState";
 import { loadGame, saveGame, saveKey } from "./gameStorage";
@@ -18,9 +17,12 @@ function play(actions: GameAction[], start = newGame(0)): GameState {
 const wholeGame: GameAction[] = [
   { type: "continue", sceneId: "start" },
   { type: "pick", sceneId: "bridge", pick: { first: "paint", second: "planks" } },
+  { type: "completeMiniGame", sceneId: "box", result: 3 },
   { type: "continue", sceneId: "well" },
+  { type: "completeMiniGame", sceneId: "ledger", result: 1 },
   { type: "pick", sceneId: "evening", pick: { first: "count", second: "blister" } },
   { type: "pick", sceneId: "gate", pick: { first: "persuade", second: "study" } },
+  { type: "completeMiniGame", sceneId: "load", result: 0 },
 ];
 
 describe("gameReducer", () => {
@@ -46,17 +48,9 @@ describe("gameReducer", () => {
   });
 
   it("stores a mini-game result", () => {
-    const withMiniGame: World = {
-      ...world,
-      scenes: [{ type: "minigame", id: "wheel", game: "repair", axis: "R" }, ...world.scenes],
-    };
-    const state = gameReducer(withMiniGame, newGame(0), {
-      type: "completeMiniGame",
-      sceneId: "wheel",
-      result: 3,
-    });
-    expect(state).toMatchObject({ sceneIndex: 1, results: { wheel: 3 } });
-    expect(toAnswers(withMiniGame, play(wholeGame, state)).miniGames.R).toBe(3);
+    const state = play(wholeGame);
+    expect(state.results).toEqual({ box: 3, ledger: 1, load: 0 });
+    expect(toAnswers(world, state).miniGames).toMatchObject({ R: 3, I: 1, C: 0, A: 0 });
   });
 });
 

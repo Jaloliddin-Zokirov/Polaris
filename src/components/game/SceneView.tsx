@@ -27,6 +27,8 @@ export function SceneView({ scene, story, shuffle, takeFocus, send, onFinish }: 
     return (
       <MiniGameSlot
         game={scene.game}
+        texts={story.miniGames}
+        takeFocus={takeFocus}
         onComplete={(result) => send({ type: "completeMiniGame", sceneId: scene.id, result })}
       />
     );

@@ -1,6 +1,10 @@
 {
   "title": "Maşq söqmoği",
-  "resources": { "water": "Suv", "bread": "Non", "oil": "Çiroq moyi" },
+  "resources": {
+    "water": "Suv",
+    "bread": "Non",
+    "oil": "Çiroq moyi"
+  },
   "scenes": {
     "start": {
       "title": "Uzoq yöldan oldingi qisqa sayr",
@@ -40,6 +44,59 @@
     "end": {
       "title": "Darvoza ortida",
       "text": "Qoronği tuşmasdan yetib keldingiz. Maşq söqmoği şu yerda tugaydi."
+    }
+  },
+  "miniGames": {
+    "repair": {
+      "title": "Misgarning qutiçasi",
+      "intro": "Beşta dastak va beşta öçiq çiroqli quti. Hamma çiroq yonsa, u oçiladi. Dastaklar qanday işlaşini heç kim aytmaydi.",
+      "lever": "{number}-dastak",
+      "lit": "Yonib turgan çiroqlar: {total} tadan {on} tasi",
+      "leave": "Qutini qaytarib beraman",
+      "opened": "Qopqoq şiq etib oçildi. İçida yana bir quti bor, bunisi töqqiz tugmali.",
+      "tryMore": "Buni ham oçib köraman",
+      "enough": "Yetar, yölga tuşamiz",
+      "gridIntro": "Töqqizta çiroq. Har bir tugma özini va qöşnilarini özgartiradi. Hammasini yoqing.",
+      "cell": "{number}-tugma",
+      "solved": "Töqqizalasi yondi. İçidan misgarning öz tamğasi çiqdi: ustaxonada doim aziz mehmonsiz.",
+      "continue": "Davom etiş"
+    },
+    "ledger": {
+      "title": "Eski savdo daftari",
+      "intro": "Qari savdogar daftarni oçadi: narxlar bejiz özgarmaydi. Keyingi son qaysi?",
+      "nextRow": "Keyingi qator.",
+      "lastRow": "Oxirgi bet. Siyohi öçgan, lekin raqamlar öqiladi.",
+      "choose": "Keyingi sonni tanlang.",
+      "correct": "Töğri.",
+      "wrong": "Daftarda {answer} turibdi.",
+      "next": "Keyingi qator",
+      "offer": "Savdogar daftarni yopayotib töxtaydi: oxirgi betda bitta çigal qator bor. Körasizmi?",
+      "more": "Köraman",
+      "decline": "Yöq, yölga tuşamiz",
+      "leave": "Daftarni yopaman",
+      "continue": "Davom etiş"
+    },
+    "cargo": {
+      "title": "Yukni taqsimlaş",
+      "intro": "Oldinda tik yöl bor, oğir yukli tuya ortda qoladi. Toyni tanlang, keyin uni boşqa tuyaga ötkazing.",
+      "load": "{number}-tuya",
+      "bale": "Oğirligi {weight} bölgan toy",
+      "moveHere": "Şu tuyaga",
+      "difference": "Eng oğir va eng yengil yuk farqi: {value}.",
+      "tooUneven": "Bunday yuk bilan dovondan ötib bölmaydi.",
+      "goodEnough": "Şu holda yölga çiqsa böladi.",
+      "depart": "Yölga çiqamiz",
+      "leave": "Yukni şundayligiça qoldiraman",
+      "sealIntro": "Darvozada qorovul muhrlangan yorliqlarni uzatadi. Orasiga soxtasi aralaşgan. Mana haqiqiy muhr.",
+      "trueSeal": "Haqiqiy muhr",
+      "showSeals": "Yorliqlarni köriş",
+      "round": "{number}-hovuç: ön ikki muhrdan bittasi soxta.",
+      "seal": "{number}-yorliq",
+      "found": "Topdingiz.",
+      "missed": "Soxtasi yaşil bilan belgilandi.",
+      "nextRound": "Keyingi hovuç",
+      "continue": "Davom etiş",
+      "leaveSeals": "Yorliqlarni qoldiraman"
     }
   }
 }

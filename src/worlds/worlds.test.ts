@@ -5,7 +5,7 @@ import { AXES } from "@/engine/types";
 import { routing } from "@/i18n/routing";
 import { WORLDS } from "./index";
 import { loadStory } from "./loadStory";
-import type { MiniGameScene, TriadScene, World } from "./types";
+import type { MiniGameScene, MiniGameTexts, TriadScene, World } from "./types";
 
 const triadScenes = (world: World) =>
   world.scenes.filter((scene): scene is TriadScene => scene.type === "triad");
@@ -65,8 +65,17 @@ describe.each(WORLDS.map((world) => [world.id, world]))("world %s", (_, world) =
     expect(story.title).toBeTruthy();
     for (const resource of world.resources) expect(story.resources[resource.id]).toBeTruthy();
     for (const scene of world.scenes) {
-      // A mini-game brings its own texts.
-      if (scene.type === "minigame") continue;
+      if (scene.type === "minigame") {
+        const game = scene.game as keyof MiniGameTexts;
+        const texts = story.miniGames?.[game] ?? {};
+        const english = (await loadStory(world.id, "en")).miniGames?.[game] ?? {};
+
+        expect(Object.keys(texts).length, game).toBeGreaterThan(0);
+        expect(Object.keys(texts).sort(), game).toEqual(Object.keys(english).sort());
+        for (const [key, text] of Object.entries(texts))
+          expect(text, `${game}.${key}`).toBeTruthy();
+        continue;
+      }
       expect(story.scenes[scene.id]?.title, scene.id).toBeTruthy();
       expect(story.scenes[scene.id]?.text, scene.id).toBeTruthy();
       if (scene.type !== "triad") continue;

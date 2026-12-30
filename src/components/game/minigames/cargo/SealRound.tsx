@@ -1,0 +1,44 @@
+import { joinClasses } from "@/components/ui/classNames";
+import { fillText } from "../fillText";
+import { Seal } from "./Seal";
+import { SEALS_PER_ROUND, TRUE_SEAL, type SealShape } from "./seals";
+
+type SealRoundProps = {
+  falseSeal: SealShape;
+  falsePlace: number;
+  // The seal the player picked, or null while the question is open.
+  answer: number | null;
+  // Text with {number}.
+  sealLabel: string;
+  onPick: (place: number) => void;
+};
+
+// Twelve seals, one of them false. After the pick the false one is marked.
+export function SealRound({ falseSeal, falsePlace, answer, sealLabel, onPick }: SealRoundProps) {
+  const look = (place: number) => {
+    if (answer === null) return "border-line-strong bg-raised hover:border-accent";
+    if (place === falsePlace) return "border-success bg-success/10";
+    return place === answer ? "border-danger bg-danger/10" : "border-line";
+  };
+
+  return (
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+      {Array.from({ length: SEALS_PER_ROUND }, (_, place) => (
+        <button
+          key={place}
+          type="button"
+          aria-disabled={answer !== null}
+          aria-pressed={answer === place}
+          aria-label={fillText(sealLabel, { number: place + 1 })}
+          onClick={() => onPick(place)}
+          className={joinClasses(
+            "grid justify-items-center rounded-md border py-2 transition",
+            look(place),
+          )}
+        >
+          <Seal {...(place === falsePlace ? falseSeal : TRUE_SEAL)} />
+        </button>
+      ))}
+    </div>
+  );
+}

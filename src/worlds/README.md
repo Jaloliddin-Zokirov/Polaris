@@ -50,4 +50,5 @@ Scenes are played in the order of the `scenes` list. The first is an `intro`, th
 }
 ```
 
-Mini-game scenes need no entry: a mini-game has its own texts.
+Mini-game scenes need no entry in `scenes`. Their words go to `miniGames.<game id>`; the keys are
+listed in `MiniGameTexts` (`types.ts`).
