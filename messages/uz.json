@@ -8,8 +8,25 @@
   "Hub": {
     "title": "Olamni tanlang"
   },
-  "Play": {
-    "title": "Öyin"
+  "Game": {
+    "begin": "Boşlaş",
+    "continue": "Davom etiş",
+    "seeResult": "Natijamni köriş",
+    "arrived": "Yetib keldingiz",
+    "twoOfThree": "Vaqt faqat ikkitasiga yetadi.",
+    "pickFirst": "Birinçi bölib nima qilasiz?",
+    "pickSecond": "Endi ikkinçisini tanlang.",
+    "readyToConfirm": "Tayyor bölsangiz, tasdiqlang.",
+    "first": "Birinçi",
+    "second": "Ikkinçi",
+    "confirm": "Tasdiqlaş",
+    "step": "{total} qadamdan {current}-qadam",
+    "resources": "Zaxiralar",
+    "restart": "Qaytadan boşlaş",
+    "restartTitle": "Qaytadan boşlaysizmi?",
+    "restartText": "Hozirgaça qilgan tanlovlaringiz öçib ketadi.",
+    "cancel": "Bekor qiliş",
+    "miniGameNotReady": "Bu sinov hali tayyor emas."
   },
   "Result": {
     "title": "Natijangiz"

@@ -1,3 +1,53 @@
 # src/worlds
 
-World structure and themes. `index.ts` is the registry; `<id>/world.ts` holds scene order and option -> axis tags. No texts here.
+A world is data: which scenes happen, in which order, and what each action stands for. No texts and
+no components here.
+
+| File                   | What it does                                        |
+| ---------------------- | --------------------------------------------------- |
+| `types.ts`             | The world format (start here)                       |
+| `index.ts`             | The registry: a world exists once it is listed here |
+| `loadStory.ts`         | Reads `content/worlds/<id>/<locale>.json`           |
+| `placeholder/world.ts` | A three-scene draft world for building the game     |
+| `worlds.test.ts`       | Checks every world and its texts                    |
+
+## Scene types
+
+| `type`     | The player sees                | Extra fields       |
+| ---------- | ------------------------------ | ------------------ |
+| `intro`    | The opening text and "Begin"   |                    |
+| `place`    | An arrival and "Continue"      |                    |
+| `triad`    | Three actions, time for two    | `triad`, `options` |
+| `minigame` | A mini-game                    | `game`, `axis`     |
+| `finale`   | The ending and "See my result" |                    |
+
+Scenes are played in the order of the `scenes` list. The first is an `intro`, the last the `finale`.
+
+## Rules
+
+- **`triad`** is the index of the question in `TRIADS` (`src/engine/design.ts`). The three options
+  carry exactly the three axes of that triad. A full world asks all ten, in any order.
+- **Option ids** say what the action is (`planks`, `song`), never which axis it is: they are stored
+  in the player's browser.
+- **The order of options** does not matter. The game shuffles it for every play.
+- **Resources** are three counters that only decorate. `effects` says how an action changes them.
+  They never go below zero and never touch the result.
+- **`number`** goes into result links. Never change it, never reuse it.
+- **`isDraft`** lets a development world skip decisions and mini-games. The missing answers are
+  filled with fixed values, so never set it on a world real players see.
+
+## Texts
+
+`content/worlds/<id>/<locale>.json`:
+
+```json
+{
+  "title": "World name",
+  "resources": { "water": "Water" },
+  "scenes": {
+    "bridge": { "title": "...", "text": "...", "options": { "planks": "..." } }
+  }
+}
+```
+
+Mini-game scenes need no entry: a mini-game has its own texts.

@@ -1,14 +1,44 @@
 import type { Metadata } from "next";
-import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
-import { PlaceholderPage } from "@/components/ui/PlaceholderPage";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { getLocale } from "next-intl/server";
+import { GameRunner } from "@/components/game/GameRunner";
+import { findWorld, WORLDS } from "@/worlds";
+import { loadStory } from "@/worlds/loadStory";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Play");
-  return { title: t("title") };
+export function generateStaticParams() {
+  return WORLDS.map((world) => ({ world: world.id }));
 }
 
-export default function PlayPage() {
-  const t = useTranslations("Play");
-  return <PlaceholderPage title={t("title")} />;
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/play/[world]">): Promise<Metadata> {
+  const world = findWorld((await params).world);
+  if (!world) notFound();
+
+  return { title: (await loadStory(world.id, await getLocale())).title };
+}
+
+// The world id is only known from the URL, so reading it has to happen inside <Suspense>.
+export default function PlayPage({ params }: PageProps<"/[locale]/play/[world]">) {
+  return (
+    <Suspense>
+      <Play params={params} />
+    </Suspense>
+  );
+}
+
+async function Play({ params }: Pick<PageProps<"/[locale]/play/[world]">, "params">) {
+  const world = findWorld((await params).world);
+  if (!world) notFound();
+  const story = await loadStory(world.id, await getLocale());
+
+  return (
+    <main
+      data-world={world.theme}
+      className="mx-auto flex w-full max-w-reading flex-1 flex-col gap-6 px-4 pb-10"
+    >
+      <GameRunner world={world} story={story} />
+    </main>
+  );
 }

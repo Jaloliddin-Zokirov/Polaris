@@ -1,0 +1,45 @@
+{
+  "title": "Maşq söqmoği",
+  "resources": { "water": "Suv", "bread": "Non", "oil": "Çiroq moyi" },
+  "scenes": {
+    "start": {
+      "title": "Uzoq yöldan oldingi qisqa sayr",
+      "text": "Uç kişi qoronği tuşgunça eski darvozaga yetib olmoqçi. Yölboşçi — siz."
+    },
+    "bridge": {
+      "title": "Buzilgan köprik",
+      "text": "Soy ustidagi köprikning ikkita taxtasi yöq.",
+      "options": {
+        "planks": "Yangi taxtalarni öz qölingiz bilan qoqasiz",
+        "measure": "Oraliqni ölçab, nima köterişini hisoblaysiz",
+        "paint": "Hamma köradigan ogohlantiriş belgisini çizasiz"
+      }
+    },
+    "well": {
+      "title": "Toş quduq",
+      "text": "Qari daraxt tagidagi quduqqa yetdingiz. Hamma suv içib, dam oladi."
+    },
+    "evening": {
+      "title": "Qarorgohda oqşom",
+      "text": "Gulxan yoqildi, uyquga hali biroz vaqt bor.",
+      "options": {
+        "song": "Bugungi kun haqida qöşiq töqiysiz",
+        "blister": "Oyoği oğrigan hamrohingizga yordam berasiz",
+        "count": "Zaxiralarni sanab, yozib qöyasiz"
+      }
+    },
+    "gate": {
+      "title": "Yopiq darvoza",
+      "text": "Eski darvoza qorovuli çarçagan va eşikni oçmayapti.",
+      "options": {
+        "comfort": "Qorovuldan uni nima qiynayotganini söraysiz",
+        "persuade": "Uni hoziroq oçişga köndirasiz",
+        "study": "Qulf qanday işlaşini diqqat bilan örganasiz"
+      }
+    },
+    "end": {
+      "title": "Darvoza ortida",
+      "text": "Qoronği tuşmasdan yetib keldingiz. Maşq söqmoği şu yerda tugaydi."
+    }
+  }
+}
