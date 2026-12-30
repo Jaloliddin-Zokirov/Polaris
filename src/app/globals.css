@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+/* The design system. Start with tokens.css; src/styles/README.md explains the other files. */
+@import "../styles/tokens.css";
+@import "../styles/worlds.css";
+@import "../styles/base.css";
+@import "../styles/modal.css";

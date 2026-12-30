@@ -1,0 +1,47 @@
+/*
+ * How the Modal component enters and leaves. Plain CSS because it needs `@starting-style` and the
+ * `::backdrop` of a native <dialog>, which read badly as utility classes.
+ *
+ * `display` and `overlay` are in the transition list so the dialog stays visible while it fades out.
+ * Browsers without these features simply show and hide the dialog at once.
+ */
+.ui-modal {
+  --modal-shift: calc(var(--spacing) * 6);
+
+  opacity: 0;
+  translate: 0 var(--modal-shift);
+  transition-property: opacity, translate, overlay, display;
+  transition-duration: var(--transition-duration-slow);
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+.ui-modal[open] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  .ui-modal[open] {
+    opacity: 0;
+    translate: 0 var(--modal-shift);
+  }
+}
+
+.ui-modal::backdrop {
+  background-color: var(--color-overlay);
+  opacity: 0;
+  transition-property: opacity, overlay, display;
+  transition-duration: var(--transition-duration-slow);
+  transition-behavior: allow-discrete;
+}
+
+.ui-modal[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .ui-modal[open]::backdrop {
+    opacity: 0;
+  }
+}

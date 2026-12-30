@@ -14,7 +14,8 @@ The whole product reads as if it was written in each language, not translated in
 - `content/fields/uz.json`, `ru.json`: family and occupation names and descriptions.
 - Translate meaning, not words. Keep the triad rules from T09: options stay equally attractive and
   similar in length in every language.
-- Uzbek in Latin script with the proper `oʻ`/`gʻ` apostrophe used consistently.
+- Uzbek in the new Latin alphabet (`Ö Ğ Ş Ç`, tutuq belgisi `ʼ`), as described in `src/i18n/README.md`.
+  Wording reused from the prototype is in the old spelling and must be converted.
 - A script or test that fails when a key exists in one language and not in the others.
 - Fix layouts that break with longer Russian or Uzbek strings.
 

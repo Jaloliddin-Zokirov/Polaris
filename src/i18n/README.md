@@ -9,9 +9,27 @@ Languages and locale-aware routing, built on [next-intl](https://next-intl.dev).
 | `request.ts`       | Loads `messages/<locale>.json` for the current request                       |
 | `types.d.ts`       | Turns an unknown message key into a type error                               |
 | `messages.test.ts` | Fails when a language misses a key or has an empty string                    |
+| `uzbek.test.ts`    | Fails when Uzbek text uses the old spelling or a wrong apostrophe            |
 
 `src/proxy.ts` redirects `/` to the browser's language (else English) and sends the `hreflang`
 `Link` headers for every page.
+
+## Uzbek spelling
+
+All Uzbek text uses the new Latin alphabet of law O'RQ-1184 (signed 2026-10-21, in force from
+2027-04-22, <https://lex.uz/uz/docs/8548754>).
+
+| Old | New |     | Old | New |
+| --- | --- | --- | --- | --- |
+| Oʻ  | Ö   |     | Sh  | Ş   |
+| Gʻ  | Ğ   |     | Ch  | Ç   |
+
+- `ng` is no longer a letter of the alphabet, but words are written as before: `tong`, `singil`.
+- The tutuq belgisi stays. Always type it as `ʼ` (U+02BC): `maʼno`, `taʼmirlash`, not `'` or `’`.
+- Where `s` and `h` are two separate sounds, keep the tutuq belgisi between them: `Isʼhoq`. The law
+  does not cover this case, so check it again when the new spelling rules are published.
+- Names and foreign words that keep their own spelling go into `EXCEPTIONS` in `uzbek.test.ts`.
+- `prototype/` is still in the old spelling. Convert any wording taken from it.
 
 ## Add a string
 

@@ -2,7 +2,7 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** T05 (after the owner reviews T04)
+**Next ticket:** T06 (after the owner reviews T04 and T05, and approves the look on the styleguide page)
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Updated at the end of every ticket. A new chat reads this file first, then its o
 | T02 | Languages and routing | Sonnet 5.6 / medium | done |
 | T03 | Engine core | Fable 5.2 / high | done |
 | T04 | Field data and matching | Fable 5.2 / high | in review |
-| T05 | Design system | Fable 5.2 / high | todo |
+| T05 | Design system | Fable 5.2 / high | in review |
 | T06 | Game shell | Sonnet 5.6 / high | todo |
 | T07 | Mini-games I (repair, ledger, cargo) | Sonnet 5.6 / medium | todo |
 | T08 | Mini-games II (emblem, conversation, bargain) | Sonnet 5.6 / high | todo |
@@ -53,6 +53,19 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   Of players who pick at random, 57% get a strong best family; the typical player has one strong family.
 - 2026-12-31 — T04: `content/fields/<locale>.json` is keyed by family id; each family holds `name`,
   `description` and `occupations` (O\*NET-SOC code -> everyday job name).
+- 2026-12-31 — T05: typefaces are Cormorant (headings) and Onest (body and interface), both with Latin
+  and Cyrillic, loaded with `next/font` (downloaded at build time, served from our own domain).
+- 2026-12-31 — T05: all design values live in `src/styles/tokens.css`. Tailwind's own colour, type,
+  radius, shadow and easing scales are switched off, so only token classes exist. Spacing keeps
+  Tailwind's 4 px scale.
+- 2026-12-31 — T05: a world's accent is applied with `data-world="<id>"` (`src/styles/worlds.css`).
+  On a page's `<main>` it also recolours the shared sky. The site's own accent is pale starlight.
+- 2026-12-31 — T05: `Modal` is one component on the native `<dialog>`: a bottom sheet on phones, a
+  centred dialog from 640 px. `Tooltip` needs no placement prop: it moves itself to stay on screen.
+- 2026-12-31 — T05: sample texts of the styleguide are in `src/app/[locale]/styleguide/samples.ts`, not
+  in `messages/`: they are test material for a dev-only page and must not reach players' browsers.
+- 2026-12-31 — All Uzbek text uses the new Latin alphabet (`Ö Ğ Ş Ç`, law O'RQ-1184); rules in
+  `src/i18n/README.md`, checked by `src/i18n/uzbek.test.ts`.
 
 ## Deviations from the plan
 
@@ -72,6 +85,13 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - 2026-12-31, T04: additions the ticket did not list: `scripts/onet-files.mjs` (download and CSV
   reading) and `scripts/fields-report.mjs` (the sanity report), both split from the build script, `src/data/fields.test.ts` (checks the data and the English
   names), and the `npm run build:fields` command.
+- 2026-12-31, T05: the Motion library (PLAN section 8) is not installed. Everything in this ticket
+  animates with CSS. T06 adds Motion when a game screen first needs it.
+- 2026-12-31, T05: the sky background is `components/ui/StarField`, rendered once in the root layout
+  (ARCHITECTURE.md had it under `components/hub`).
+- 2026-12-31, T05: additions the ticket did not list: `ButtonLink` (a link that looks like a Button),
+  `src/styles/contrast.test.ts` (checks WCAG AA for every colour pair and every world) and the
+  `Common.close` message in three languages for the Modal's close button.
 
 ## Follow-ups noticed but not done
 
@@ -94,3 +114,14 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - T12: add `content/fields/ru.json` and `uz.json`, and extend `src/data/fields.test.ts` to check them.
 - Owner: O\*NET asks developers who use the database to fill in an optional registration form
   (https://www.onetcenter.org/register). Not a licence condition.
+- T06: when Motion is installed, keep its durations and easings equal to the tokens (one small file
+  that mirrors them) and make JavaScript animations respect `prefers-reduced-motion`.
+- T06/T09: put `data-world="caravan"` on the `<main>` of the play page so the accent and the sky follow.
+- T11: at 360 px the LanguageSwitcher fills most of the header row. If a logo must sit next to it,
+  show short codes (UZ, RU, EN) on phones.
+- T12: review the Uzbek and Russian `Common.close` and, if useful, the styleguide samples.
+- T14: both subsets (Latin, Cyrillic) of both fonts are preloaded for every language; preload per
+  language if the Lighthouse score needs it. Also test reduced motion on a real device: here only the
+  CSS rule was checked, the setting itself was not switched on.
+- Dev server: after a new CSS file is imported in `globals.css`, a running `npm run dev` may keep the
+  old styles (Turbopack cache). Restarting it, or saving `globals.css` with a change, fixes it.
