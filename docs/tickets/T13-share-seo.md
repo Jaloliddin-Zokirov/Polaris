@@ -10,7 +10,8 @@ three languages.
 
 ## Scope
 - `r/[code]/opengraph-image.tsx`: an image generated from the code — profile shape, top field family,
-  product name — in the page's language. Check that the fonts cover Cyrillic and the Uzbek apostrophe.
+  product name — in the page's language. Check that the fonts cover Cyrillic, the Uzbek letters
+  `Ö Ğ Ş Ç` and the tutuq belgisi `ʼ` (`Ğ` and `Ş` are in the `latin-ext` subset).
 - A default share image for the hub and About pages per language.
 - Per-page titles and descriptions in three languages; canonical and `hreflang` links.
 - `sitemap.xml`, `robots.txt`, favicon and app icons, web manifest.

@@ -4,7 +4,9 @@ import { Suspense } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { StarField } from "@/components/ui/StarField";
 import { routing } from "@/i18n/routing";
+import { bodyFont, displayFont } from "../fonts";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -20,8 +22,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
   return (
-    <html lang={await locale()}>
-      <body>
+    <html lang={await locale()} className={`${displayFont.variable} ${bodyFont.variable}`}>
+      <body className="flex min-h-dvh flex-col">
+        <StarField />
         <NextIntlClientProvider>
           <header className="flex justify-end p-4">
             {/* On dynamic routes the current path is only known at request time. */}

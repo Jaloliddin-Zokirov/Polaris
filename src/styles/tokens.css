@@ -1,0 +1,147 @@
+/*
+ * Design tokens: the only place where colours, sizes and timings are written as raw values.
+ * Tailwind turns every token into utilities (`--color-surface` -> `bg-surface`, `text-surface`, ...).
+ * The `initial` lines remove Tailwind's built-in scales, so only the tokens below can be used.
+ *
+ * Direction: a night-sky atlas. Dark, calm, starlit; one warm accent per world (see worlds.css).
+ * Colours stay in 6-digit hex: src/styles/contrast.test.ts reads them to check WCAG AA.
+ */
+@theme {
+  /* ---------- Colours ---------- */
+  --color-*: initial;
+
+  /* The sky: page background and the two surface levels drawn on it. */
+  --color-night: #080b1a;
+  --color-surface: #111831;
+  --color-raised: #1b2446;
+
+  /* Hairlines. `line` is decoration; `line-strong` marks the edge of a control (3:1 on the sky). */
+  --color-line: #2b3661;
+  --color-line-strong: #6572a8;
+
+  /* Starlight: text. All three pass AA on night, surface and raised. */
+  --color-star: #f3efe4;
+  --color-star-soft: #c5cade;
+  --color-star-muted: #959dbf;
+
+  /* Accent of the site itself (pale starlight). A world replaces these three in worlds.css. */
+  --color-accent: #ead7a4;
+  --color-accent-strong: #f6ebc9;
+  --color-on-accent: #1c1204;
+
+  /* Cool counterpart of the accent: focus ring and the glow at the top of the sky. */
+  --color-polar: #a9c8ff;
+
+  --color-success: #86d9ac;
+  --color-danger: #ff9a94;
+
+  /* Dims the page behind a modal (night with alpha). */
+  --color-overlay: #04060fcc;
+
+  /* ---------- Type ---------- */
+  /* --font-cormorant and --font-onest are set on <html> by src/app/fonts.ts. */
+  --font-*: initial;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-onest), system-ui, "Segoe UI", sans-serif;
+  --default-font-family: var(--font-body);
+
+  --font-weight-*: initial;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Size with its own line height. xs-lg are body sizes, xl and up are for the display face. */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 2.75rem;
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 3.75rem;
+  --text-4xl--line-height: 1.05;
+
+  --tracking-*: initial;
+  --tracking-normal: 0;
+  --tracking-label: 0.14em; /* small uppercase labels, like the lettering on a map */
+
+  /* ---------- Space and shape ---------- */
+  /* Spacing is Tailwind's scale: `p-4` = 4 x --spacing = 1rem. */
+  --spacing: 0.25rem;
+
+  --container-*: initial;
+  --container-tooltip: 16rem;
+  --container-reading: 38rem; /* comfortable line length for story text */
+  --container-page: 64rem;
+
+  --radius-*: initial;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-pill: 999px;
+
+  --shadow-*: initial;
+  --shadow-raised: 0 1rem 2.5rem -1rem #04060fcc;
+
+  /* ---------- Motion (rules: src/components/ui/README.md) ---------- */
+  --transition-duration-instant: 100ms; /* press feedback */
+  --transition-duration-fast: 160ms; /* hover, focus, colour changes */
+  --transition-duration-base: 240ms; /* small things appear: tooltip, chip, dot */
+  --transition-duration-slow: 420ms; /* large things appear: modal, sheet, scene */
+  --duration-twinkle: 5s; /* one slow breath of a star */
+
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* entering: fast start, soft landing */
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0); /* leaving */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* moving from place to place */
+
+  --default-transition-duration: var(--transition-duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+
+  --animate-*: initial;
+  --animate-twinkle: twinkle var(--duration-twinkle) var(--ease-in-out) infinite;
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+/*
+ * Tokens built from the accent. `inline` writes the value into each utility, so it is worked out on
+ * the element itself and follows a world's accent. In the block above it would be fixed at the root.
+ */
+@theme inline {
+  --shadow-glow: 0 0 2rem -0.5rem color-mix(in srgb, var(--color-accent) 60%, transparent);
+
+  /* The sky: a cool glow above, a warm one on the horizon in the colour of the current world. */
+  --background-image-sky:
+    radial-gradient(
+      90% 45% at 50% -10%,
+      color-mix(in srgb, var(--color-polar) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      120% 50% at 50% 112%,
+      color-mix(in srgb, var(--color-accent) 16%, transparent),
+      transparent 70%
+    );
+}
+
+:root {
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+}
