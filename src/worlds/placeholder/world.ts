@@ -14,6 +14,7 @@ export const placeholderWorld: World = {
   ],
   scenes: [
     { type: "intro", id: "start" },
+    { type: "minigame", id: "flag", game: "emblem", axis: "A" },
     {
       type: "triad",
       id: "bridge",
@@ -37,6 +38,7 @@ export const placeholderWorld: World = {
         { id: "count", axis: "C", effects: { oil: -1 } },
       ],
     },
+    { type: "minigame", id: "rest", game: "conversation", axis: "S" },
     {
       type: "triad",
       id: "gate",
@@ -48,6 +50,7 @@ export const placeholderWorld: World = {
       ],
     },
     { type: "minigame", id: "load", game: "cargo", axis: "C" },
+    { type: "minigame", id: "sale", game: "bargain", axis: "E" },
     { type: "finale", id: "end" },
   ],
 };

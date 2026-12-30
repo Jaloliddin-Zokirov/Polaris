@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { ProgressDots } from "@/components/ui/ProgressDots";
 import type { Scene, World, WorldStory } from "@/worlds/types";
+import { EmblemFlag } from "./minigames/emblem/EmblemFlag";
 import { RestartButton } from "./RestartButton";
 import type { GameState } from "./state/gameState";
 import { resourceValues } from "./state/resources";
@@ -17,7 +18,7 @@ type HudProps = {
 // Only scenes where the player does something count as steps.
 const isStep = (scene: Scene) => scene.type === "triad" || scene.type === "minigame";
 
-// The bar above a scene: progress, the three counters and "start over".
+// The bar above a scene: the player's flag, progress, the three counters and "start over".
 export function Hud({ world, story, game, onRestart }: HudProps) {
   const t = useTranslations("Game");
   const values = resourceValues(world, game.picks);
@@ -27,6 +28,19 @@ export function Hud({ world, story, game, onRestart }: HudProps) {
 
   return (
     <div className="grid gap-3">
+      {game.emblem && (
+        <div className="flex items-center gap-3">
+          <EmblemFlag design={game.emblem} className="w-12 shrink-0" />
+          <p className="grid min-w-0 wrap-anywhere">
+            <span className="font-medium text-star">
+              {game.emblem.name || story.miniGames?.emblem?.defaultName}
+            </span>
+            {game.emblem.motto && (
+              <span className="text-sm text-star-muted">{game.emblem.motto}</span>
+            )}
+          </p>
+        </div>
+      )}
       <div className="flex items-center justify-between gap-3">
         <ProgressDots
           total={total}

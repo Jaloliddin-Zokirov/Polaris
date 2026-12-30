@@ -2,7 +2,7 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** T08 (after the owner reviews T07)
+**Next ticket:** T09 (after the owner reviews T08)
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
@@ -12,8 +12,8 @@ Updated at the end of every ticket. A new chat reads this file first, then its o
 | T04 | Field data and matching | Fable 5.2 / high | done |
 | T05 | Design system | Fable 5.2 / high | done |
 | T06 | Game shell | Sonnet 5.6 / high | done |
-| T07 | Mini-games I (repair, ledger, cargo) | Sonnet 5.6 / medium | in review |
-| T08 | Mini-games II (emblem, conversation, bargain) | Sonnet 5.6 / high | todo |
+| T07 | Mini-games I (repair, ledger, cargo) | Sonnet 5.6 / medium | done |
+| T08 | Mini-games II (emblem, conversation, bargain) | Sonnet 5.6 / high | in review |
 | T09 | Caravan world | Fable 5.2 / high | todo |
 | T10 | Result experience | Fable 5.2 / high | todo |
 | T11 | Hub and About pages | Sonnet 5.6 / high | todo |
@@ -77,6 +77,13 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   world's content file (keys in `MiniGameTexts`, `src/worlds/types.ts`).
 - 2026-12-31 — T07: scoring rule for all three: leaving early keeps what was already earned, leaving
   before doing anything gives 0. Points are listed in `components/game/minigames/README.md`.
+- 2026-12-31 — T08: the emblem is the one mini-game that returns more than points:
+  `onComplete(result, emblem)`. It is saved as `GameState.emblem`; `SAVE_VERSION` stays 1, because
+  older saves still fit. The default name is not stored, so it follows the chosen language.
+- 2026-12-31 — T08: bargain points: spoke first 1, asking price 0 / 1 / 2, held out 1. Every road ends
+  in a sale with the same warm closing line; a careful player gets fewer points, never a loss.
+- 2026-12-31 — T08: conversation: three rounds with one listening reply each (in a different place
+  each time), then two optional chats; one point for each, at most 4.
 
 ## Deviations from the plan
 
@@ -115,6 +122,10 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   persistence in the repair game unrewarded, which the ticket asks for.
 - 2026-12-31, T07: the placeholder world now has the three mini-games, with texts in all three
   languages. A browser that saved a play of the old placeholder resumes at a shifted scene.
+- 2026-12-31, T08: flag colours are new tokens (`--color-flag-*` in `tokens.css`). The design module
+  is `emblem/flagDesign.ts`: `emblem.ts` next to `Emblem.tsx` clashes on macOS.
+- 2026-12-31, T08: the placeholder world now has all six mini-games. A saved play of the older
+  placeholder starts over.
 
 ## Follow-ups noticed but not done
 
@@ -135,12 +146,12 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   (https://www.onetcenter.org/register). Not a licence condition.
 - When Motion is installed, keep its durations and easings equal to the tokens (one small file
   that mirrors them) and make JavaScript animations respect `prefers-reduced-motion`.
-- T08: register each mini-game in `components/game/minigames/registry.ts`, add its texts type to
-  `MiniGameTexts` and its words to the placeholder world, and add it to the styleguide list in
-  `MiniGameExamples.tsx`.
+- T10: the result page can show the player's flag: read `emblem` from the saved game of the world
+  (`loadGame`) and draw it with `EmblemFlag`. It is not part of the result code, so a shared link has
+  no flag.
 - T09: the caravan world writes its own `miniGames` words; the counters do not change after a
   mini-game (the prototype gave coins and reputation there).
-- T12: review the Uzbek and Russian mini-game words of the placeholder world.
+- T12: review the Uzbek and Russian mini-game words of the placeholder world (T08 added many).
 - T14: the seals can only be told apart by sight. A screen reader user can leave them, but cannot
   earn their 2 points.
 - T09: delete the placeholder world (or keep it out of the hub): it is public at `/play/placeholder`.

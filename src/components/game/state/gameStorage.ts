@@ -1,9 +1,10 @@
 // Saving and resuming through localStorage. Storage can be missing, full or blocked (private
 // windows, embedded browsers): the game then works as usual, it just cannot resume after a reload.
 import type { Scene, World } from "@/worlds/types";
+import { isEmblemDesign } from "../minigames/emblem/flagDesign";
 import { SHUFFLE_COUNT, type GameState } from "./gameState";
 
-// Raise this when the shape of GameState changes: older saves are then ignored.
+// Raise this when the shape of GameState changes so that older saves no longer fit.
 const SAVE_VERSION = 1;
 
 export function saveKey(worldId: string): string {
@@ -33,11 +34,13 @@ export function loadGame(world: World): GameState | null {
 
 // A save can be damaged or belong to an older version of the world.
 function fitsWorld(world: World, state: GameState): boolean {
-  const { sceneIndex, shuffle, picks, results } = state;
+  const { sceneIndex, shuffle, picks, results, emblem } = state;
   if (!Number.isInteger(sceneIndex) || sceneIndex < 0 || sceneIndex >= world.scenes.length) {
     return false;
   }
   if (!Number.isInteger(shuffle) || shuffle < 0 || shuffle >= SHUFFLE_COUNT) return false;
+
+  if (emblem !== undefined && !isEmblemDesign(emblem)) return false;
 
   // Every scene behind the player must have left a usable answer.
   return world.scenes.slice(0, sceneIndex).every((scene: Scene) => {
