@@ -129,6 +129,7 @@ flowchart LR
   View["SceneView"]:::comp
   Screens["SceneCard, PlaceCard, ChoiceTriad"]:::comp
   Slot["MiniGameSlot -> minigames/*"]:::comp
+  Flag["minigames/emblem/EmblemFlag"]:::comp
 
   Hook["useGame"]:::logic
   Store["gameStore"]:::logic
@@ -139,7 +140,7 @@ flowchart LR
   Local[("localStorage")]:::data
   Codec["engine/codec"]:::data
 
-  Runner --> Hud
+  Runner --> Hud --> Flag
   Runner --> View
   View --> Screens
   View --> Slot
@@ -152,7 +153,8 @@ flowchart LR
 Legend: blue = components, green = game state, indigo = outside the shell.
 
 A scene sends an action (`continue`, `pick`, `completeMiniGame`, `restart`), the reducer returns the
-next state, the store saves it, and the screen follows.
+next state, the store saves it, and the screen follows. The flag made in the emblem mini-game is saved
+with the same state and drawn by the HUD.
 
 ## Data flow in one sentence
 

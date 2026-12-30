@@ -35,6 +35,14 @@
   --color-success: #86d9ac;
   --color-danger: #ff9a94;
 
+  /* Cloth and paint of the player's flag (the emblem mini-game). */
+  --color-flag-indigo: #2f3f8f;
+  --color-flag-crimson: #a63446;
+  --color-flag-saffron: #e2a13b;
+  --color-flag-emerald: #1f7a63;
+  --color-flag-ivory: #efe6cf;
+  --color-flag-black: #14161f;
+
   /* Dims the page behind a modal (night with alpha). */
   --color-overlay: #04060fcc;
 

@@ -3,13 +3,18 @@
 One folder per mini-game.
 
 A mini-game is a component that receives `texts`, `takeFocus` and `onComplete` (`types.ts`) and
-calls `onComplete` once with 0–4. The game shell knows nothing about its inside.
+calls `onComplete` once with 0–4. The game shell knows nothing about its inside. The one exception:
+`emblem/` also passes the finished flag, which is saved with the game and shown in the HUD
+(`emblem/EmblemFlag.tsx`).
 
-| Folder    | The player                                   | Points (the rules are in `score*.ts`)                    |
-| --------- | -------------------------------------------- | -------------------------------------------------------- |
-| `repair/` | lights the lamps of a box, then a harder one | real try, opened, took the second, opened it             |
-| `ledger/` | continues number patterns                    | up to 2 for the main rows, took the extra row, solved it |
-| `cargo/`  | balances three loads, then checks seals      | up to 2 for the balance, up to 2 for the seals           |
+| Folder          | The player                                   | Points (the rules are in `score*.ts`)                    |
+| --------------- | -------------------------------------------- | -------------------------------------------------------- |
+| `repair/`       | lights the lamps of a box, then a harder one | real try, opened, took the second, opened it             |
+| `ledger/`       | continues number patterns                    | up to 2 for the main rows, took the extra row, solved it |
+| `cargo/`        | balances three loads, then checks seals      | up to 2 for the balance, up to 2 for the seals           |
+| `emblem/`       | designs a flag, names it, adds a motto       | tried looks, worked on them, own name, motto             |
+| `conversation/` | talks to a tired companion, then others      | each listening reply and each extra chat, up to 4        |
+| `bargain/`      | sells something and sets the price           | spoke first, up to 2 for the asking price, held out      |
 
 Leaving early keeps what was already earned; leaving before doing anything gives 0.
 

@@ -29,7 +29,9 @@ export function SceneView({ scene, story, shuffle, takeFocus, send, onFinish }: 
         game={scene.game}
         texts={story.miniGames}
         takeFocus={takeFocus}
-        onComplete={(result) => send({ type: "completeMiniGame", sceneId: scene.id, result })}
+        onComplete={(result, emblem) =>
+          send({ type: "completeMiniGame", sceneId: scene.id, result, emblem })
+        }
       />
     );
   }

@@ -3,7 +3,7 @@ import { loadStory } from "@/worlds/loadStory";
 import { MiniGamePlayground } from "./MiniGamePlayground";
 import { Example } from "./StyleguideSection";
 
-const GAMES = ["repair", "ledger", "cargo"] as const;
+const GAMES = ["repair", "ledger", "cargo", "emblem", "conversation", "bargain"] as const;
 
 // The mini-games with the words of the placeholder world.
 export async function MiniGameExamples() {

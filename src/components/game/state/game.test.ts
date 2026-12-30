@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { decode, encode } from "@/engine/codec";
 import { placeholderWorld } from "@/worlds/placeholder/world";
+import { PLAIN_EMBLEM } from "../minigames/emblem/flagDesign";
 import { gameReducer, type GameAction } from "./gameReducer";
 import { newGame, SHUFFLE_COUNT, type GameState } from "./gameState";
 import { loadGame, saveGame, saveKey } from "./gameStorage";
@@ -16,13 +17,16 @@ function play(actions: GameAction[], start = newGame(0)): GameState {
 
 const wholeGame: GameAction[] = [
   { type: "continue", sceneId: "start" },
+  { type: "completeMiniGame", sceneId: "flag", result: 2, emblem: PLAIN_EMBLEM },
   { type: "pick", sceneId: "bridge", pick: { first: "paint", second: "planks" } },
   { type: "completeMiniGame", sceneId: "box", result: 3 },
   { type: "continue", sceneId: "well" },
   { type: "completeMiniGame", sceneId: "ledger", result: 1 },
   { type: "pick", sceneId: "evening", pick: { first: "count", second: "blister" } },
+  { type: "completeMiniGame", sceneId: "rest", result: 4 },
   { type: "pick", sceneId: "gate", pick: { first: "persuade", second: "study" } },
   { type: "completeMiniGame", sceneId: "load", result: 0 },
+  { type: "completeMiniGame", sceneId: "sale", result: 1 },
 ];
 
 describe("gameReducer", () => {
@@ -38,8 +42,8 @@ describe("gameReducer", () => {
   });
 
   it("does not let a decision be skipped", () => {
-    const state = play([wholeGame[0], { type: "continue", sceneId: "bridge" }]);
-    expect(state.sceneIndex).toBe(1);
+    const state = play([...wholeGame.slice(0, 2), { type: "continue", sceneId: "bridge" }]);
+    expect(state.sceneIndex).toBe(2);
   });
 
   it("starts over", () => {
@@ -49,8 +53,8 @@ describe("gameReducer", () => {
 
   it("stores a mini-game result", () => {
     const state = play(wholeGame);
-    expect(state.results).toEqual({ box: 3, ledger: 1, load: 0 });
-    expect(toAnswers(world, state).miniGames).toMatchObject({ R: 3, I: 1, C: 0, A: 0 });
+    expect(state.results).toEqual({ flag: 2, box: 3, ledger: 1, rest: 4, load: 0, sale: 1 });
+    expect(toAnswers(world, state).miniGames).toEqual({ R: 3, I: 1, A: 2, S: 4, E: 1, C: 0 });
   });
 });
 
@@ -74,7 +78,7 @@ describe("toAnswers", () => {
 describe("resourceValues", () => {
   it("starts with the start values and adds the effects of both picks", () => {
     expect(resourceValues(world, {})).toEqual({ water: 10, bread: 8, oil: 6 });
-    expect(resourceValues(world, play(wholeGame.slice(0, 2)).picks)).toEqual({
+    expect(resourceValues(world, play(wholeGame.slice(0, 3)).picks)).toEqual({
       water: 9,
       bread: 7,
       oil: 6,
@@ -109,6 +113,27 @@ describe("saving", () => {
     const state = play(wholeGame.slice(0, 3));
     saveGame(world.id, state);
     expect(loadGame(world)).toEqual(state);
+  });
+
+  it("keeps the emblem across a reload", () => {
+    vi.stubGlobal("window", { localStorage: fakeStorage() });
+    const emblem = { ...PLAIN_EMBLEM, name: "Larks", motto: "Walk on" };
+    saveGame(
+      world.id,
+      play([
+        wholeGame[0],
+        { type: "completeMiniGame", sceneId: "flag", result: 4, emblem },
+        wholeGame[2],
+      ]),
+    );
+    expect(loadGame(world)?.emblem).toEqual(emblem);
+  });
+
+  it("ignores a save with a damaged emblem", () => {
+    vi.stubGlobal("window", { localStorage: fakeStorage() });
+    const damaged = { ...play(wholeGame), emblem: { ...PLAIN_EMBLEM, symbol: "dragon" } };
+    saveGame(world.id, damaged as unknown as GameState);
+    expect(loadGame(world)).toBeNull();
   });
 
   it("ignores a damaged save", () => {
