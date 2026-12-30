@@ -25,6 +25,7 @@ src/
     scoring.ts                  answers -> axis totals -> profile
     codec.ts                    answers <-> short result code (with checksum + version)
     matching.ts                 profile -> ranked field families
+    simulation.ts               bots for the fairness tests (not used by the game)
   worlds/
     index.ts                    registry of worlds
     caravan/world.ts            scene order, option -> axis tags, theme
@@ -84,6 +85,7 @@ flowchart LR
   Result --> ResultUI
   OG --> Codec
   Scoring --> Design
+  Codec --> Design
   Worlds --> Design
   ONET -- scripts/build-fields --> Fields
   HubUI & GameUI & ResultUI --> UI
