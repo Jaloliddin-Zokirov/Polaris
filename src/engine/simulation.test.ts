@@ -1,19 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { isFlat, scoreAnswers, toProfile } from "./scoring";
-import { createRandom, favouriteAnswers, listedOrderAnswers, randomAnswers } from "./simulation";
-import { AXES, type Axis, type AxisTotals } from "./types";
+import {
+  createRandom,
+  favouriteAnswers,
+  listedOrderAnswers,
+  randomAnswers,
+  topAxes,
+} from "./simulation";
+import { AXES } from "./types";
 
 const RANDOM_BOTS = 10_000;
 // A random bot expects 1 point per scene an axis appears in (5 scenes) plus 2 * 0.75 from its mini-game.
 const EXPECTED_MEAN_TOTAL = 6.5;
 // With 10,000 bots an honest mean lands within about 0.02 of the expected value; 0.1 leaves room.
 const MEAN_TOLERANCE = 0.1;
-
-// The axes that share the highest total (more than one when there is a tie).
-function topAxes(totals: AxisTotals): Axis[] {
-  const highest = Math.max(...AXES.map((axis) => totals[axis]));
-  return AXES.filter((axis) => totals[axis] === highest);
-}
 
 describe.each(AXES)("a bot that always prefers %s", (favourite) => {
   it("ends with that axis alone on top", () => {

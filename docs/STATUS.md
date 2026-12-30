@@ -2,7 +2,7 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** T09 (after the owner reviews T08)
+**Next ticket:** T10 (after the owner reviews T09)
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
@@ -13,8 +13,8 @@ Updated at the end of every ticket. A new chat reads this file first, then its o
 | T05 | Design system | Fable 5.2 / high | done |
 | T06 | Game shell | Sonnet 5.6 / high | done |
 | T07 | Mini-games I (repair, ledger, cargo) | Sonnet 5.6 / medium | done |
-| T08 | Mini-games II (emblem, conversation, bargain) | Sonnet 5.6 / high | in review |
-| T09 | Caravan world | Fable 5.2 / high | todo |
+| T08 | Mini-games II (emblem, conversation, bargain) | Sonnet 5.6 / high | done |
+| T09 | Caravan world | Fable 5.2 / high | in review |
 | T10 | Result experience | Fable 5.2 / high | todo |
 | T11 | Hub and About pages | Sonnet 5.6 / high | todo |
 | T12 | Translations (uz, ru) | Sonnet 5.6 / medium | todo |
@@ -84,6 +84,18 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   in a sale with the same warm closing line; a careful player gets fewer points, never a loss.
 - 2026-12-31 — T08: conversation: three rounds with one listening reply each (in a different place
   each time), then two optional chats; one point for each, at most 4.
+- 2026-12-31 — T09: the caravan has 25 scenes: intro, banner, 7 arrivals (Samarkand, Jizzakh, the
+  Hungry Steppe, Kokand, Margilan, Osh, the pass), 10 decisions, 6 mini-games, finale in Kashgar.
+  Mini-games: banner A, ledger I, loads C, coppersmith's box R, Salim S, selling paper E.
+- 2026-12-31 — T09: counters are Coins 20, Water 14, Trust 5. There are five rewards and every axis
+  gets each of them once, so all axes earn the same in total (tested). A random play ends near
+  36 / 6 / 13; in about 2% of plays water reaches 0, and nothing happens then.
+- 2026-12-31 — T09: a world without a file for a language is shown in English (`loadStory.ts`).
+  Until T12 the caravan is English in all three languages; the interface is translated.
+- 2026-12-31 — T09: the placeholder world left the registry, so `/play/placeholder` is a 404. The
+  file stays: `game.test.ts` and the styleguide use it, and `worlds.test.ts` still checks it.
+- 2026-12-31 — T09: the rules for writing a decision scene are in `src/worlds/README.md`. One is
+  tested: the longest action of a scene is at most 1.3 times the shortest, in every language.
 
 ## Deviations from the plan
 
@@ -126,6 +138,26 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   is `emblem/flagDesign.ts`: `emblem.ts` next to `Emblem.tsx` clashes on macOS.
 - 2026-12-31, T08: the placeholder world now has all six mini-games. A saved play of the older
   placeholder starts over.
+- 2026-12-31, T09: **the blind check failed.** Three fresh readers (sub-agents, Sonnet) got only the
+  ten decision scenes, with the actions in random order. One was told the six types, two were only
+  told "the game quietly records something". All three tagged 30 of 30 actions correctly (chance is
+  about 5 of 30), and the two untold readers named six groups of their own that match the six axes.
+  Their context held the project instructions ("suggests work fields"), which they reported; so
+  the check was not fully blind, but they knew no categories. Rewording three actions between the
+  runs changed nothing. Reason: an action that honestly stands for an axis can be recognised by
+  anyone who is asked to sort all thirty; hiding it would mean vaguer actions and a weaker result.
+  What protects the player is the play itself: one scene at a time, a story, counters. That needs
+  a check with people, not with a model. Owner decides: accept, or rewrite towards vaguer actions.
+- 2026-12-31, T09: the balance test cannot tell whether the words of an action fit its axis: a bot
+  picks by the axis written in `world.ts`. It proves the structure (all ten decisions, six
+  mini-games, a valid code, equal rewards); the fit of the words was checked by the readers above.
+- 2026-12-31, T09: play time was not measured with a person. The whole game was played once in the
+  browser at 390 px, by a script pressing the buttons. By word count (about 1,100 story words and
+  700 mini-game words) a player who does every optional part needs about 12–13 minutes, one who
+  skips them about 9. The target is 8–10.
+- 2026-12-31, T09: additions the ticket did not list: the English fallback in `loadStory.ts`,
+  `topAxes` moved from the engine test into `simulation.ts`, and the placeholder world taken out of
+  the registry (it was a follow-up for this ticket).
 
 ## Follow-ups noticed but not done
 
@@ -149,13 +181,21 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - T10: the result page can show the player's flag: read `emblem` from the saved game of the world
   (`loadGame`) and draw it with `EmblemFlag`. It is not part of the result code, so a shared link has
   no flag.
-- T09: the caravan world writes its own `miniGames` words; the counters do not change after a
-  mini-game (the prototype gave coins and reputation there).
+- The counters do not change after a mini-game or an arrival (the prototype gave coins there and
+  took water on the road). The prototype also showed one line of outcome after each pick. Both
+  would make the counters feel earned; they need a small change in the game shell.
+- Owner: time one real play of the caravan. If it is over 10 minutes, the cheapest cuts are two
+  handfuls of seals instead of three (`cargo/`) and shorter arrival texts.
+- Owner or T14: ask two or three people after a play what they think the game was recording. This
+  is the real version of the blind check (see Deviations, T09).
+- T12: `content/worlds/caravan/uz.json` and `ru.json`. The length rule of `caravan.test.ts` runs for
+  every language. Keep each axis free of a repeated verb or ending (`src/worlds/README.md`).
+- T14: in the loads mini-game the first instruction ("Pick a bale…") stays on screen during the
+  seals part.
 - T12: review the Uzbek and Russian mini-game words of the placeholder world (T08 added many).
 - T14: the seals can only be told apart by sight. A screen reader user can leave them, but cannot
   earn their 2 points.
-- T09: delete the placeholder world (or keep it out of the hub): it is public at `/play/placeholder`.
-- T09: `play/[world]` shows nothing for a moment while the saved game is read. If that is visible on a
+- T14: `play/[world]` shows nothing for a moment while the saved game is read. If that is visible on a
   slow phone, add a skeleton.
 - T11: at 360 px the LanguageSwitcher fills most of the header row. If a logo must sit next to it,
   show short codes (UZ, RU, EN) on phones.

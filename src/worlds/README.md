@@ -8,7 +8,9 @@ no components here.
 | `types.ts`             | The world format (start here)                       |
 | `index.ts`             | The registry: a world exists once it is listed here |
 | `loadStory.ts`         | Reads `content/worlds/<id>/<locale>.json`           |
-| `placeholder/world.ts` | A three-scene draft world for building the game     |
+| `caravan/world.ts`     | The Silk Road caravan, the first real world         |
+| `caravan/*.test.ts`    | Bots play the caravan: fairness and a valid code    |
+| `placeholder/world.ts` | A draft world for tests and the styleguide, no page |
 | `worlds.test.ts`       | Checks every world and its texts                    |
 
 ## Scene types
@@ -52,3 +54,17 @@ Scenes are played in the order of the `scenes` list. The first is an `intro`, th
 
 Mini-game scenes need no entry in `scenes`. Their words go to `miniGames.<game id>`; the keys are
 listed in `MiniGameTexts` (`types.ts`).
+
+A world without a file for a language is shown in English (`loadStory.ts`).
+
+## Writing a decision scene
+
+The player must not feel tested, and no way of playing may look like the winning one.
+
+- The three actions are equally attractive and equally sensible. None is the "nice" or the "smart" one.
+- An action never names a profession or a school subject.
+- The three actions have a similar length and tone (`caravan.test.ts` checks the length).
+- Do not give an axis a stamp: its five actions should not share a verb or an ending
+  ("... to find out why" five times gives the axis away).
+- Every axis gets the same rewards in total. The caravan uses five rewards and gives each axis
+  every one of them once (`caravan/world.ts`).

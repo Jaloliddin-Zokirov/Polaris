@@ -1,4 +1,5 @@
-// A tiny world for building the game: three decision scenes and the mini-games that exist.
+// A tiny world for the tests and the styleguide: three decision scenes and the six mini-games.
+// It is not in the registry, so it has no page.
 import type { World } from "../types";
 
 export const placeholderWorld: World = {
