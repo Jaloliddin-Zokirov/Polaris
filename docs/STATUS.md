@@ -2,14 +2,14 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** T04 (after the owner reviews T03)
+**Next ticket:** T05 (after the owner reviews T04)
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
 | T01 | Project scaffold | Sonnet 5.6 / medium | done |
 | T02 | Languages and routing | Sonnet 5.6 / medium | done |
-| T03 | Engine core | Fable 5.2 / high | in review |
-| T04 | Field data and matching | Fable 5.2 / high | todo |
+| T03 | Engine core | Fable 5.2 / high | done |
+| T04 | Field data and matching | Fable 5.2 / high | in review |
 | T05 | Design system | Fable 5.2 / high | todo |
 | T06 | Game shell | Sonnet 5.6 / high | todo |
 | T07 | Mini-games I (repair, ledger, cargo) | Sonnet 5.6 / medium | todo |
@@ -42,6 +42,17 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   `data mod 1021`: it catches every single wrong character and every swap of two neighbours.
 - 2026-12-31 — T03: a profile is flat when its strongest and weakest axis are less than 3 points apart
   (`FLAT_PROFILE_MAX_SPREAD`). About 4% of players who pick at random fall under it.
+- 2026-12-31 — T04: field data is built from the O\*NET 31.1 Database (CC BY 4.0). `docs/DATA.md` holds
+  the source, what we changed and the attribution text for the About page.
+- 2026-12-31 — T04: 20 field families, 137 occupations. The 19 kinds of work listed in PLAN.md section 5
+  plus one more, "Counselling and social care" (`social-care`), so that helping work is not only
+  health and teaching.
+- 2026-12-31 — T04: a family prototype is the plain mean of its occupations' O\*NET ratings (1–7), not
+  rescaled against other occupations. Correlation ignores level, and the sanity report looks right.
+- 2026-12-31 — T04: strength labels: `strong` from correlation 0.7, `moderate` from 0.4, `weak` below.
+  Of players who pick at random, 57% get a strong best family; the typical player has one strong family.
+- 2026-12-31 — T04: `content/fields/<locale>.json` is keyed by family id; each family holds `name`,
+  `description` and `occupations` (O\*NET-SOC code -> everyday job name).
 
 ## Deviations from the plan
 
@@ -55,6 +66,12 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - 2026-12-31, T03: two additions the ticket did not list: `src/engine/simulation.ts` (the bots, kept
   apart from the tests so T09 can reuse them) and an ESLint rule that forbids React, Next.js and
   browser globals inside `src/engine/`.
+- 2026-12-31, T04: the ticket names the O\*NET "Interests" file. Since release 30.3 it is called
+  "Career Interest Types", and the per-file downloads are CSV, not tab-delimited text. The script reads
+  `career_interest_types.csv` and `occupation_data.csv`.
+- 2026-12-31, T04: additions the ticket did not list: `scripts/onet-files.mjs` (download and CSV
+  reading) and `scripts/fields-report.mjs` (the sanity report), both split from the build script, `src/data/fields.test.ts` (checks the data and the English
+  names), and the `npm run build:fields` command.
 
 ## Follow-ups noticed but not done
 
@@ -67,3 +84,13 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - T06/T09: the three actions of a scene must be shown in shuffled or balanced positions. In `TRIADS`
   R is written first five times, so a player who always taps the top action would get R.
 - T10: the result page turns the five `DecodeError` values of `codec.ts` into translated messages.
+- T10: occupation keys in `content/fields/*.json` contain a dot (`29-1141.00`), so import the JSON
+  directly; next-intl refuses message keys with dots.
+- T10: some families almost always appear together (construction + trades, education + social care).
+  Six axes cannot tell them apart; the result page should not present them as separate discoveries.
+  Wording for `strong` should stay modest: it is common for the best family.
+- T11: the O\*NET attribution text is in `docs/DATA.md`. Compare it with the licence page once more
+  and link the "what we changed" list from the About page.
+- T12: add `content/fields/ru.json` and `uz.json`, and extend `src/data/fields.test.ts` to check them.
+- Owner: O\*NET asks developers who use the database to fill in an optional registration form
+  (https://www.onetcenter.org/register). Not a licence condition.
