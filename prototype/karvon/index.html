@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ipak yo’li karvoni</title>
+<meta name="claude:search" content="Ipak yo’li karvoni is a short narrative game in Uzbek. You lead a caravan from Samarkand to Kashgar: design a flag, decide what to do at each stop, and play small puzzles with ledgers, wells, seals and loads. Night-sky look in indigo, turquoise and gold, with the route drawn as a constellation. Interactive story, text adventure, karvon o’yini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one narrow column. A night-sky vista on top carries the route as a constellation; the story card sits below it. */
+  --ink:#0f1430;      /* lapis night ground */
+  --panel:#1a2148;    /* card */
+  --panel-2:#232b5c;  /* raised surface */
+  --line:#3a4380;
+  --text:#efe7d2;     /* parchment */
+  --muted:#a9acc9;
+  --feruza:#35c2b4;   /* turquoise tile */
+  --zar:#f0b94a;      /* gold */
+  --lola:#e2574c;     /* tulip red */
+  --display:"El Messiri","Palatino Linotype",Georgia,serif;
+  --body:"Onest","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--text);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+#app{max-width:720px;min-height:100%;margin:0 auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:14px}
+#vista{width:100%;height:190px;display:block;border-radius:6px;background:#10173c}
+#hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#hud[hidden]{display:none}
+.who{display:flex;align-items:center;gap:10px;font:700 21px/1 var(--display);min-width:0}
+.who svg{flex:none;border-radius:2px;box-shadow:0 0 0 1px var(--line)}
+.who span{overflow-wrap:anywhere}
+.res{display:flex;gap:20px;margin:0}
+.res div{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.res dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.res dd{margin:0;font:700 22px/1 var(--display);color:var(--zar);font-variant-numeric:tabular-nums}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.band{height:8px;background:repeating-linear-gradient(90deg,var(--feruza) 0 12px,var(--panel) 12px 16px,var(--zar) 16px 20px,var(--panel) 20px 24px)}
+.pad{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px}
+#scene.in .card{animation:rise .4s ease-out}
+@keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+.kick{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--feruza)}
+h1{margin:0;font:700 42px/1.05 var(--display);text-wrap:balance}
+h2{margin:0;font:700 27px/1.15 var(--display);text-wrap:balance}
+p{margin:0;max-width:62ch}
+.hint,.stat{color:var(--muted);font-size:15px}
+.stat b{color:var(--zar);font-variant-numeric:tabular-nums}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--zar);color:#1a1530;border:0;border-radius:4px;padding:13px 20px;font:700 16px/1 var(--body);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.link{background:none;border:0;padding:6px 0;color:var(--feruza);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+:focus-visible{outline:2px solid var(--feruza);outline-offset:2px}
+blockquote{margin:0;padding:10px 14px;border-left:3px solid var(--feruza);background:var(--panel-2)}
+blockquote cite{display:block;margin-top:4px;font-style:normal;font-size:13px;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:14px 16px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--feruza)}
+.opt:disabled{color:var(--text);cursor:default}
+.opt .n{flex:none;width:28px;height:28px;margin-top:-1px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--display);color:#1a1530}
+.opt.on{border-color:var(--zar)}
+.opt.on .n{background:var(--zar);border-color:var(--zar)}
+.opt.off{opacity:.5}
+.opt em{display:block;margin-top:6px;font-style:normal;font-size:15px;color:var(--muted)}
+.opt em i{font-style:normal;color:var(--zar);white-space:nowrap}
+.seq{display:flex;gap:8px;flex-wrap:wrap}
+.seq span{min-width:54px;padding:11px 8px;text-align:center;background:var(--ink);border:1px solid var(--line);border-radius:4px;font:700 22px/1 var(--display);font-variant-numeric:tabular-nums}
+.seq .q{color:var(--zar);border-color:var(--zar)}
+.ans{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{padding:14px 0;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;color:var(--text);font:700 20px/1 var(--display);cursor:pointer}
+.tile:disabled{cursor:default}
+.tile.ok{border-color:var(--feruza);color:var(--feruza)}
+.tile.no{border-color:var(--lola);color:var(--lola)}
+.well{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.well i{height:26px;background:var(--ink);border:1px solid var(--line);border-radius:3px}
+.well i.f{background:var(--feruza);border-color:var(--feruza)}
+.well i.x{background:var(--lola);border-color:var(--lola);opacity:.6}
+.seals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px}
+.sl{display:grid;place-items:center;aspect-ratio:1;padding:3px;background:none;border:2px solid transparent;border-radius:50%;cursor:pointer}
+.sl svg{width:100%;height:auto;max-width:78px}
+.sl:hover:not(:disabled){border-color:var(--line)}
+.sl:disabled{cursor:default}
+.sl.fk{border-color:var(--zar)}
+.sl.no{border-color:var(--lola)}
+.letter{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--text);color:#2a2340;border-radius:3px;font:700 17px/1.3 var(--display)}
+.letter.big{flex-direction:column;align-items:flex-start}
+.talk{display:flex;flex-direction:column;gap:8px}
+.talk p{padding:9px 13px;border-radius:4px;max-width:52ch}
+.talk .q{align-self:flex-start;background:var(--panel-2);border-left:3px solid var(--feruza)}
+.talk .me{align-self:flex-end;background:#2c2550;border-right:3px solid var(--zar)}
+.talk .n{padding-left:0;color:var(--muted)}
+.lamps{display:flex;gap:12px}
+.lamps i{width:26px;height:26px;border-radius:50%;background:var(--ink);border:1px solid var(--line)}
+.lamps i.on,.cell.on{background:var(--zar);border-color:var(--zar);box-shadow:0 0 14px rgba(240,185,74,.55)}
+.keys{display:flex;gap:10px;flex-wrap:wrap}
+.key{width:52px;height:52px;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;color:var(--text);font-size:20px;cursor:pointer}
+.g9{display:grid;grid-template-columns:repeat(3,58px);gap:8px}
+.cell{height:58px;background:var(--ink);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.camels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.camels section{display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px 10px;background:var(--ink);border:1px solid var(--line);border-radius:4px}
+.camels h3{margin:0;display:flex;flex-direction:column;gap:4px;font:500 14px/1.2 var(--body);color:var(--muted);white-space:nowrap}
+.camels h3 b{font:700 24px/1 var(--display);color:var(--text);font-variant-numeric:tabular-nums}
+.bales{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;min-height:84px}
+.bale{width:38px;height:38px;background:var(--panel-2);border:1px solid var(--line);border-radius:3px;color:var(--text);font:700 17px/1 var(--display);cursor:pointer}
+.bale.sel{background:var(--zar);border-color:var(--zar);color:#1a1530}
+.tg{padding:9px 10px;background:transparent;border:1px solid var(--line);border-radius:4px;color:var(--text);font:500 14px/1 var(--body);cursor:pointer}
+.tg[aria-pressed=true]{border-color:var(--zar);color:var(--zar)}
+.tg:disabled{opacity:.35;cursor:default}
+.fl{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
+.pv svg{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+.ctl{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ctl label,.grp>span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ctl label span{text-transform:none;letter-spacing:0}
+.ctl input,#code{width:100%;padding:10px 12px;background:var(--ink);border:1px solid var(--line);border-radius:4px;color:var(--text);font:inherit}
+.grp{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.sws{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--zar)}
+.sy{display:grid;place-items:center;width:46px;height:38px;background:var(--ink);border:1px solid var(--line);border-radius:4px;color:var(--text);cursor:pointer}
+.sy[aria-pressed=true]{border-color:var(--zar);color:var(--zar)}
+.fin{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.fin svg{flex:none;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+.fin>div{flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px}
+.codebox{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px dashed var(--zar);border-radius:4px}
+.codebox label{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--zar)}
+#code{flex:1;width:auto;min-width:230px;font:700 21px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em}
+footer{margin-top:auto;padding-top:8px;text-align:center}
+footer .link{color:var(--muted);font-size:14px}
+@media (max-width:560px){
+  .fl{grid-template-columns:1fr}
+  .pv{max-width:240px}
+  .pad{padding:18px 16px 20px}
+  h1{font-size:34px}
+  .res{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){#scene.in .card{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="vista" aria-hidden="true"></canvas>
+  <header id="hud" hidden></header>
+  <main id="scene"></main>
+  <footer><button class="link" id="reset" type="button">Safarni boshidan boshlash</button></footer>
+</div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s);
+const scene=$('#scene'),hudEl=$('#hud');
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const tx=s=>s.replace(/'/g,'\u2019');
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- content ---------- */
+const PLACES=["Samarqand","Jizzax","Mirzacho'l","Qo'qon","Marg'ilon","O'sh","Dovon","Koshg'ar"];
+const RES=[['tanga','Tanga'],['suv','Suv'],['obro',"Obro'"]];
+const PL=[
+ {th:'tong',t:"Shahar darvozasi oldida tuyalar cho'kib yotibdi. Yuk ortilgan, meshlar to'la. Hamrohlar sizning ishorangizni kutyapti.",who:"Tursun ota",say:"«Men bu yo'lni o'ttiz marta bosdim, bolam. Yo'l har safar boshqa odamni sinaydi.»"},
+ {th:'kun',t:"Bir necha kunlik yo'ldan keyin Jizzax karvonsaroyi. Tuyalar suvga yopirildi, odamlar soyaga.",who:"Salim",say:"«Karvonboshi, men Koshg'arni tushimda ko'rdim. U yerda bozor shunchalik kattaki, oxiri ko'rinmas emish.»"},
+ {th:'kun',t:"Oldinda Mirzacho'l: ufqqacha tekislik, shamol va sho'rxok. Quduqlar oralig'i bir kunlik yo'l.",who:"Oysha xola",say:"«Cho'lda eng shirin taom bir burda non bilan bir qultum suv. Shuni unutmang.»"},
+ {th:'tong',t:"Farg'ona vodiysi boshlandi. Yo'l chetida bog'lar, ariqlar. Oldinda Qo'qon darvozasi.",who:"Tursun ota",say:"«Vodiyda odam ko'p, ko'z ko'p. Yaxshi savdo ham, pishiq raqib ham shu yerda.»"},
+ {th:'kun',t:"Marg'ilon. Har hovlidan dastgoh tovushi keladi: bu yerda ipak to'qiladi.",who:"Salim",say:"«Usta menga bir qarich atlas berdi. Onamga olib boraman.»"},
+ {th:'kun',t:"O'sh. Tog' etagidagi shahar, vodiyning oxirgi katta bozori. Bu yog'i dovon.",who:"Oysha xola",say:"«Dovonda qozon sekin qaynaydi. Bugun to'yib olinglar.»"},
+ {th:'qor',t:"Yo'l tikka ko'tarildi. Havo siyrak, shamol qor hidini olib keladi. Dovon ortida Koshg'ar.",who:"Tursun ota",say:"«Shu dovondan oshgan odam uyiga boshqacha bo'lib qaytadi.»"}
+];
+const B=[
+ {th:'tong',t:"Tong oldi. Karvon quyosh chiqishi bilan jo'naydi. Ungacha ikki ishga ulgurasiz.",o:[
+  ["O'tgan yilgi savdo daftarini varaqlab, qaysi shaharda qaysi mol qimmat sotilganini hisoblab chiqish.","Hisob chiqdi: ipak Koshg'arda uch barobar qimmat ekan."],
+  ["Tuyalarni safga tizib, har bir odam va har bir yuk o'z o'rnida turadigan tartib o'rnatish.","Karvon bir ipga tizilgandek yo'lga tushdi."],
+  ["Hamma tugun va qulfni birma-bir tortib ko'rib, yuklar orasida begona narsa yo'qligini tekshirish.","Bitta bo'sh tugun topildi. Yo'lda yechilib ketishi mumkin edi."]]},
+ {th:'tun',t:"Birinchi kecha. Gulxan yonib turibdi, uyquga hali erta. Ikki ishga vaqt bor.",o:[
+  ["Yulduzlarga qarab, bugun qancha yo'l bosilganini va Jizzaxga necha kun qolganini hisoblash.","Hisobingizcha, yana ikki kun. Tursun ota bosh irg'adi."],
+  ["Yangi yollangan tuyakashlar yoniga o'tirib, kim nimadan xavotirda ekanini so'rab bilish.","Bir yigit ilk bor uydan chiqqan ekan. Gaplashgach, yengil tortdi."],
+  ["Gulxan atrofidagilarga hammaning og'zini ochirib qo'yadigan sarguzasht hikoya to'qib berish.","Hikoya tugaganda ham hech kim joyidan jilmadi."]]},
+ {th:'kun',t:"Jizzax bozori. Karvon tushgacha shu yerda. Ikki ishga ulgurasiz.",o:[
+  ["O'nta do'kondagi narxni yozib chiqib, qayerda arzon, qayerda qimmatligini solishtirish.","Eng arzon arpa bozor chetidagi do'konda ekan."],
+  ["Misgarning do'konidagi g'alati asbobni qo'lga olib, qanday ishlashini o'zingiz topguncha murvatlarini burab ko'rish.","Asbob quyosh soati bo'lib chiqdi. Usta uni sizga arzonga berdi."],
+  ["Bu yerda hali hech kim sotmagan notanish ziravordan o'z pulingizga bir qop olib, omadni sinab ko'rish.","Ziravor hidi butun karvonga yoyildi. Xaridor topilsa, foydasi katta."]]},
+ {th:'shom',t:"Yo'lda arava g'ildiragi g'ichirlab, karvon sekinlashdi. Qorong'i tushguncha ikki ish qilasiz.",o:[
+  ["Har tong hamma g'ildirak va ayilni ko'zdan kechiradigan qat'iy tartib joriy qilish: shunda bu qaytarilmaydi.","Ertasidan boshlab har tong tekshiruv. Nosozlik kamaydi."],
+  ["Charchagan aravakashlar bilan gaplashib, kim kimning o'rniga o'tsa hammaga yengil bo'lishini kelishib olish.","Navbat almashdi. Yuzlarda tabassum paydo bo'ldi."],
+  ["Arqon, yog'och va teri bo'lagidan g'ildirakka o'zingiz o'ylab topgan moslama yasab ko'rish.","Moslama g'alati ko'rinadi, lekin g'ildirak jim bo'ldi."]]},
+ {th:'kun',t:"Xo'jand. Sirdaryo bo'yida bir kun dam olasiz. Ikki ishga vaqt bor.",o:[
+  ["Meshlarni sanab, har tuyaga qancha suv tegishini bo'lib, cho'l uchun aniq taqsimot tuzish.","Endi har kim o'z ulushini biladi. Suv tejaldi."],
+  ["Chodir va savdo peshtaxtasini shunday bezashki, bozorda hamma birinchi bo'lib sizga qarasin.","Peshtaxta oldida odam to'planib qoldi."],
+  ["Daryoning narigi betidagi notanish savdogar bilan sherik bo'lib, yangi ish boshlash haqida gaplashish: yutuq ham, zarar ham sizniki.","Qo'l berishdingiz. Natijasi bir yildan keyin ma'lum bo'ladi."]]},
+ {th:'shom',t:"Karvonga notanish yo'lovchi qo'shilmoqchi. Yonida og'ir sandiq, o'zi kamgap. Ikki ish qilasiz.",o:[
+  ["Uning gaplarini boshqa yo'lovchilarniki bilan solishtirib, sandig'idagi muhr rostmi-yo'qmi, sinchiklab ko'rish.","Muhr haqiqiy. Lekin u Buxorodan emas, Xivadan kelayotgan ekan."],
+  ["U bilan choy ichib suhbatlashib, aslida unga nima kerakligini va nimadan cho'chiyotganini tushunishga urinish.","U tabib ekan. Dorilarini o'g'irlatishdan qo'rqqan."],
+  ["Sandiqdagi mol qimmat ekanini sezib, unga darhol savdo taklif qilish: xavfli, lekin foydasi katta bo'lishi mumkin.","U kulib yubordi: «Dadil ekansiz.» Savdoning yarmi pishdi."]]},
+ {th:'tun',t:"Kecha. Atrof jimjit, uzoqda chiyabo'ri uvladi. Uxlashdan oldin ikki ishga vaqt bor.",o:[
+  ["Qarorgohni aylanib chiqib, o'g'ri qaysi tomondan kelishi mumkinligini o'ylab, zaif joylarni topish.","Jarlik tomoni ochiq qolgan ekan. U yerga qorovul qo'yildi."],
+  ["Bugungi yo'lni, tog'lar, daryo va karvonni charm xaritaga chiroyli qilib chizib qo'yish.","Xaritani ko'rgan Salim og'zini ochib qoldi."],
+  ["Bozordan olgan g'alati chiroqni qismlarga ajratib, pilikni boshqacha o'rnatib, yorug'ini kuchaytirishga urinish.","Uchinchi urinishda chiroq ikki barobar yorug' yondi."]]},
+ {th:'shom',t:"Qo'qon karvonsaroyi. Savdo yaxshi o'tdi. Kechgacha ikki ishga ulgurasiz.",o:[
+  ["Bugungi savdoni sanab chiqib, qaysi mol qaysi soatda yaxshi ketganini topish: ertaga shunga qarab ish tutasiz.","Ziravor tushdan keyin, mato ertalab yaxshi ketar ekan."],
+  ["Ombordagi yuklarni qayta taxlab, kerakli narsa bir zumda topiladigan qilib joylashtirish.","Endi har toyning joyi ma'lum. Ertalab yarim soat tejaldi."],
+  ["Doimiy xaridorlar bilan choyxonada o'tirib, ularga yana nima yetishmayotganini so'rab bilish.","Ularga rangli ip kerak ekan. Kelasi safar olib kelasiz."]]},
+ {th:'kun',t:"Marg'ilon ustalari sizga o'n toy atlas ishonib topshirdi. Yo'lga chiqquncha ikki ish qilasiz.",o:[
+  ["Atlasni nam, chang va kuyadan asraydigan qilib, qavat-qavat tartib bilan o'rab joylash.","Toylar bir xil, tekis. Yomg'ir ham qo'rqinchli emas."],
+  ["Har toyni yorug'ga solib, orasiga nuqsonli yoki soxta mato qo'shib yuborilmaganini tekshirish.","Bitta toyning cheti siyrak to'qilgan ekan. Almashtirib berishdi."],
+  ["Ustalar bilan o'tirib, kelasi safar uchun hech kimda yo'q yangi naqsh va rang o'ylab topish.","Feruza bilan zarg'aldoq. Ustalar ham qiziqib qoldi."]]},
+ {th:'shom',t:"Soy ustidagi osma ko'prik chirigan. Narigi tomonda boshqa karvon ham kutib turibdi. Ikki ish qilasiz.",o:[
+  ["Ko'prikning har taxtasi va arqonini bosib, tortib ko'rib, aynan qayeri uzilishi mumkinligini aniqlash.","Uchta taxta chirigan. Ularni belgilab qo'ydingiz."],
+  ["Narigi karvon boshlig'i bilan gaplashib, kim birinchi o'tishi va kim kimga yordam berishini kelishish.","Kelishdingiz: ular arqon beradi, siz odam."],
+  ["Arqon va g'altakdan yuklarni soy ustidan o'tkazadigan moslama qurib, ishlaydimi-yo'qmi, sinab ko'rish.","Birinchi toy narigi qirg'oqqa uchib o'tdi. Ishladi."]]},
+ {th:'kun',t:"O'sh bozori, yo'ldagi eng katta bozor. Bir kun turasiz. Ikki ishga vaqt bor.",o:[
+  ["Tortishib qolgan ikki hamrohingizni yarashtirib, ikkalasi ham rozi bo'ladigan yechim topish.","Ikkalasi bir dasturxonga o'tirdi."],
+  ["Molingizni maqtaydigan qofiyali chaqiriq to'qib, jarchiga o'rgatish.","Jarchi baytni aytishi bilan odamlar o'girilib qaradi."],
+  ["Bor foydani tikib, bozordagi bo'sh do'konni ijaraga olish: kelasi yili shu yerda o'z do'koningiz bo'ladi.","Kalit qo'lingizda. Qaltis qadam, lekin joyi zo'r."]]},
+ {th:'tun',t:"Tog' etagi. Dovon oldidan bir kecha dam. Ikki ish qilasiz.",o:[
+  ["Safar haqida doston boshlash: har manzilga bittadan bayt yozish.","Yetti bayt bitdi. Sakkizinchisi Koshg'arda yoziladi."],
+  ["Cho'ponlardan olgan notanish asbobni, shamol kuchini ko'rsatadigan pirpirakni sozlab, ishlatib ko'rish.","Pirpirak aylandi: ertaga shamol kuchli bo'ladi."],
+  ["Yo'l bo'yi yozib kelgan kundalikdan qaysi kunlari karvon tezroq yurganini va nima sabab bo'lganini topish.","Erta turilgan kunlari yo'l bir yarim barobar unumli ekan."]]},
+ {th:'qor',t:"Qor yog'a boshladi, tuyalar sirpanyapti. Ikki ish qilasiz.",o:[
+  ["Tuyalar tuyog'iga namat va teridan o'rov yasab, avval bittasida sinab ko'rish.","O'rovli tuya sirpanmadi. Qolganlariga ham yasaldi."],
+  ["Cho'pon aytgan, hali hech bir karvon yurmagan qisqa so'qmoqni o'zingiz borib ko'rish: to'g'ri chiqsa, ikki kun yutasiz.","So'qmoq tor, lekin o'tsa bo'ladi. Yuragingiz gupillab qaytdingiz."],
+  ["Karvonni kichik guruhlarga bo'lib, kim qachon yurishi va qayerda to'xtashini qadam-baqadam belgilab chiqish.","Guruhlar birin-ketin, tiqilinchsiz o'tdi."]]},
+ {th:'tong',t:"Koshg'ar darvozasi ko'rindi. Shaharga kirishdan oldin ikki ish qilasiz.",o:[
+  ["Molning yarmini darhol sotmay, narx ko'tarilishini kutib, katta yutuqqa o'ynash rejasini tuzish.","Reja tayyor. Narx ko'tarilsa, foyda ikki barobar."],
+  ["Yo'l xarajati va tushumni oxirigacha hisoblab, safar aslida qancha foyda berganini aniq chiqarish.","Hisob yopildi: har tuya o'zini uch marta oqladi."],
+  ["Darvozadagi soliqchi va dallollar aldamasligi uchun tarozi, o'lchov va hujjatlarni oldindan tekshirib qo'yish.","Tarozining bir pallasi og'ir ekan. Sizni alday olishmadi."]]}
+];
+const SEQ=[['intro'],['flag'],
+ ['place',0],['blk',0],['blk',1],
+ ['place',1],['mgN'],['blk',2],['blk',3],
+ ['place',2],['mgV'],['blk',4],['blk',5],['blk',6],
+ ['place',3],['mgG'],['blk',7],
+ ['place',4],['mgP'],['blk',8],['blk',9],
+ ['place',5],['mgT'],['blk',10],['msg'],['blk',11],
+ ['place',6],['mgS'],['blk',12],['blk',13],
+ ['end']];
+const MGTH={intro:'tong',flag:'tong',mgN:'shom',mgV:'kun',mgG:'kun',mgP:'kun',mgT:'kun',msg:'shom',mgS:'qor',end:'tong'};
+
+/* ---------- state ---------- */
+const KEY='karvon.v1';
+let S;
+const fresh=()=>({i:0,name:'',motto:'',flag:{bg:0,sym:0,fg:2,edge:0},res:{tanga:20,suv:12,obro:5},blk:[],ord:[],chat:[],m:{}});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function gain(k,n){S.res[k]=Math.max(0,S.res[k]+n);hud()}
+
+/* ---------- drawing helpers ---------- */
+const PAL=['#1f3a93','#1aa39a','#e8b23f','#b83a3f','#efe7d2','#151a36'];
+const PALN=['Lojuvard','Feruza','Zar','Qirmizi','Oq','Tun'];
+const SYMN=['Quyosh','Oy','Yulduz',"Tog'","To'lqin",'Lola'];
+const EDGEN=['Sodda','Hoshiya',"Yo'l-yo'l"];
+const star=(cx,cy,R,r,p,rot=0)=>{let s='';for(let i=0;i<p*2;i++){const a=rot+i*Math.PI/p,q=i%2?r:R;s+=(cx+q*Math.sin(a)).toFixed(1)+','+(cy-q*Math.cos(a)).toFixed(1)+' '}return s.trim()};
+const SYM=[
+ c=>{let r='';for(let i=0;i<8;i++){const a=i*Math.PI/4;r+=`<line x1="${(30+10*Math.cos(a)).toFixed(1)}" y1="${(20+10*Math.sin(a)).toFixed(1)}" x2="${(30+14*Math.cos(a)).toFixed(1)}" y2="${(20+14*Math.sin(a)).toFixed(1)}" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`}return `<circle cx="30" cy="20" r="7" fill="${c}"/>`+r},
+ c=>`<path d="M35 10.8A11 11 0 1 0 35 29.2A10 10 0 0 1 35 10.8z" fill="${c}"/>`,
+ c=>`<polygon points="${star(30,20,13,5.5,8)}" fill="${c}"/>`,
+ c=>`<path d="M11 31 25 10l8 12 5-6 11 15z" fill="${c}"/>`,
+ c=>[13,20,27].map(y=>`<path d="M12 ${y}q4.5-5 9 0t9 0 9 0 9 0" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`).join(''),
+ c=>`<path d="M30 7c-3 5-8 7-8 13a8 8 0 0 0 16 0c0-6-5-8-8-13z" fill="${c}"/><path d="M30 28v7" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`
+];
+const EDGE=[()=>'',c=>`<rect x="3" y="3" width="54" height="34" fill="none" stroke="${c}" stroke-width="1.6"/>`,c=>`<path d="M0 4h60M0 36h60" stroke="${c}" stroke-width="2.4"/>`];
+function flagSVG(f,w){return `<svg viewBox="0 0 60 40" width="${w}" height="${Math.round(w*2/3)}" role="img" aria-label="Karvon bayrog'i"><rect width="60" height="40" fill="${PAL[f.bg]}"/>${EDGE[f.edge](PAL[f.fg])}${SYM[f.sym](PAL[f.fg])}</svg>`}
+function seal(o,w){const p=o.p||8,rot=(o.r||0)*Math.PI/180;let d='';for(let j=0;j<8;j++){if(j===o.skip)continue;const a=j*Math.PI/4;d+=`<circle cx="${(25+21*Math.sin(a)).toFixed(1)}" cy="${(25-21*Math.cos(a)).toFixed(1)}" r="1.7"/>`}
+ return `<svg viewBox="0 0 50 50" width="${w}" height="${w}" aria-hidden="true"><circle cx="25" cy="25" r="24.5" fill="#8f2f3b"/><circle cx="25" cy="25" r="17.5" fill="none" stroke="#f3c9a8" stroke-width=".8"/><g fill="#f3c9a8"><polygon points="${star(25,25,15,7,p,rot)}"/>${d}</g><circle cx="25" cy="25" r="2.6" fill="#8f2f3b"/></svg>`}
+function card(kick,title,body){return `<article class="card"><div class="band"></div><div class="pad">${kick?`<p class="kick">${kick}</p>`:''}${title?`<h2>${title}</h2>`:''}${body}</div></article>`}
+function paint(html){const a=document.activeElement;let sel=null;
+ if(a&&scene.contains(a))for(const k of ['k','c','b','z','n','s','o','act','g'])if(a.dataset[k]!==undefined){sel=`[data-${k}="${a.dataset[k]}"]`;break}
+ scene.innerHTML=tx(html);
+ if(sel){const el=scene.querySelector(sel+':not(:disabled)');if(el)el.focus({preventScroll:true})}}
+function hud(){
+ if(S.i<2){hudEl.hidden=true;hudEl.innerHTML='';return}
+ hudEl.hidden=false;
+ hudEl.innerHTML=tx(`<div class="who">${flagSVG(S.flag,42)}<span>${esc(S.name||'Karvon')}</span></div><dl class="res">${RES.map(([k,l])=>`<div><dt>${l}</dt><dd>${S.res[k]}</dd></div>`).join('')}</dl>`)}
+
+/* ---------- vista (canvas) ---------- */
+const cv=$('#vista'),c=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let VW=0,VH=0,vth='tong',vpr=0;
+const TH={
+ tong:{sky:['#10173c','#4b3b7c','#e9956b'],far:'#2c2c63',near:'#141939',orb:['#ffd27a',.8,.74,15,0],st:.45},
+ kun:{sky:['#143058','#2c6f92','#ecd08f'],far:'#34528a',near:'#17224e',orb:['#fff1c4',.74,.3,11,0],st:.12},
+ shom:{sky:['#15143a','#6b2f6c','#f0a14b'],far:'#3b2559',near:'#171435',orb:['#ffb65c',.2,.76,16,0],st:.5},
+ tun:{sky:['#080c22','#121842','#222a64'],far:'#1a2052',near:'#0c102c',orb:['#f3ecd4',.82,.34,11,1],st:1},
+ qor:{sky:['#18214a','#3f5688','#cdd9ec'],far:'#7f93bd',near:'#e6ecf6',orb:['#ffffff',.3,.36,9,0],st:.25,snow:1}};
+const STARS=[];{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<70;i++)STARS.push([r(),r()*.62,r()*1.1+.4,r()*6])}
+const FLAKES=[];{let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<46;i++)FLAKES.push([r(),r(),r()*1.4+.6])}
+const OFF=[8,-6,10,-8,6,-10,4,-4];
+const PEAKS=[[0,.64],[.12,.4],[.22,.57],[.36,.27],[.5,.54],[.63,.35],[.78,.58],[.9,.42],[1,.62]];
+function size(){const d=Math.min(2,window.devicePixelRatio||1);VW=cv.clientWidth;VH=cv.clientHeight;cv.width=Math.round(VW*d);cv.height=Math.round(VH*d);c.setTransform(d,0,0,d,0,0)}
+const ridge=x=>VH-30-9*Math.sin(x/95+1.3)-4*Math.sin(x/41);
+const farY=x=>VH-58-13*Math.sin(x/140+2.2)-6*Math.sin(x/53+.5);
+function below(fn,col){c.beginPath();c.moveTo(0,VH);for(let x=0;x<=VW+6;x+=6)c.lineTo(x,fn(x));c.lineTo(VW,VH);c.closePath();c.fillStyle=col;c.fill()}
+function camel(x,y,ph){c.save();c.translate(x,y);const w=Math.sin(ph)*1.6;
+ c.fillRect(-8+w,-10,2,10);c.fillRect(-4-w,-10,2,10);c.fillRect(4+w,-10,2,10);c.fillRect(8-w,-10,2,10);
+ c.beginPath();c.ellipse(0,-13,11,4.6,0,0,7);c.ellipse(-1,-18,5,4,0,0,7);c.fill();
+ c.beginPath();c.moveTo(8,-15);c.quadraticCurveTo(14,-16,14,-24);c.lineTo(17.5,-25.5);c.lineTo(19,-23);c.lineTo(16,-22);c.quadraticCurveTo(16.5,-14,11,-10.5);c.closePath();c.fill();
+ c.restore()}
+function walker(x,y,ph){c.save();c.translate(x,y);const w=Math.sin(ph)*1.4;c.fillRect(-1.6+w,-7,1.6,7);c.fillRect(.4-w,-7,1.6,7);c.fillRect(-2.4,-15,5,9);c.beginPath();c.arc(0,-17.4,2.5,0,7);c.fill();c.fillRect(4,-19,1,19);c.restore()}
+function draw(t){
+ if(!VW)return;const T=TH[vth];
+ const g=c.createLinearGradient(0,0,0,VH);g.addColorStop(0,T.sky[0]);g.addColorStop(.55,T.sky[1]);g.addColorStop(1,T.sky[2]);c.fillStyle=g;c.fillRect(0,0,VW,VH);
+ c.fillStyle='#fff';for(const s of STARS){c.globalAlpha=T.st*(.55+.45*Math.sin(t/900+s[3]));c.fillRect(s[0]*VW,s[1]*VH,s[2],s[2])}c.globalAlpha=1;
+ const [oc,ox,oy,orad,moon]=T.orb,X=ox*VW,Y=oy*VH;
+ const gl=c.createRadialGradient(X,Y,0,X,Y,orad*4);gl.addColorStop(0,oc+'66');gl.addColorStop(1,oc+'00');c.fillStyle=gl;c.fillRect(X-orad*4,Y-orad*4,orad*8,orad*8);
+ c.fillStyle=oc;c.beginPath();
+ if(moon){c.arc(X,Y,orad,Math.PI/3,-Math.PI/3,false);c.arc(X+orad,Y,orad,-2*Math.PI/3,2*Math.PI/3,true);c.closePath()}else c.arc(X,Y,orad,0,7);
+ c.fill();
+ if(T.snow){c.beginPath();c.moveTo(0,VH);for(const p of PEAKS)c.lineTo(p[0]*VW,p[1]*VH);c.lineTo(VW,VH);c.closePath();c.fillStyle=T.far;c.fill();
+  c.fillStyle='#f4f7fc';for(let i=1;i<PEAKS.length-1;i+=2){const p=PEAKS[i],a=PEAKS[i-1],b=PEAKS[i+1],k=.3;c.beginPath();c.moveTo(p[0]*VW,p[1]*VH);c.lineTo((p[0]+(a[0]-p[0])*k)*VW,(p[1]+(a[1]-p[1])*k)*VH);c.lineTo((p[0]+(b[0]-p[0])*k*.4)*VW,(p[1]+(b[1]-p[1])*k*.75)*VH);c.lineTo((p[0]+(b[0]-p[0])*k)*VW,(p[1]+(b[1]-p[1])*k)*VH);c.closePath();c.fill()}}
+ else below(farY,T.far);
+ /* route as a constellation */
+ const pad=30,step=(VW-2*pad)/7,P=OFF.map((o,i)=>[pad+i*step,36+o]);
+ for(let i=0;i<7;i++){c.beginPath();c.moveTo(P[i][0],P[i][1]);c.lineTo(P[i+1][0],P[i+1][1]);
+  if(i<vpr){c.strokeStyle='rgba(240,185,74,.9)';c.setLineDash([]);c.lineWidth=1.4}else{c.strokeStyle='rgba(239,231,210,.3)';c.setLineDash([3,5]);c.lineWidth=1}c.stroke()}
+ c.setLineDash([]);
+ P.forEach(([x,y],i)=>{
+  if(i===vpr){const r=13+2*Math.sin(t/500),h=c.createRadialGradient(x,y,0,x,y,r);h.addColorStop(0,'rgba(240,185,74,.7)');h.addColorStop(1,'rgba(240,185,74,0)');c.fillStyle=h;c.fillRect(x-r,y-r,r*2,r*2)}
+  c.fillStyle=i<=vpr?'#f0b94a':'rgba(239,231,210,.6)';c.beginPath();c.arc(x,y,i===vpr?4.2:i<vpr?2.8:2,0,7);c.fill()});
+ c.font='700 15px "El Messiri", Georgia, serif';c.textAlign=vpr===0?'left':vpr===7?'right':'center';c.fillStyle='#efe7d2';
+ c.fillText(tx(PLACES[vpr]),P[vpr][0]+(vpr===0?-6:vpr===7?6:0),P[vpr][1]+24);
+ below(ridge,T.near);
+ c.fillStyle=T.snow?'#1b2550':'#060916';
+ const lead=RM?VW*.6:((t*.014)%(VW+230))-40;
+ for(let i=0;i<5;i++){const x=lead-i*31;if(x<-25||x>VW+25)continue;const y=ridge(x)+1,ph=RM?i:t/260+i*1.7;i?camel(x,y,ph):walker(x,y,ph)}
+ if(T.snow){c.fillStyle='rgba(255,255,255,.85)';for(const f of FLAKES){const y=((f[1]*VH+(RM?0:t*.02*f[2]))%VH),x=(f[0]*VW+Math.sin(y/23+f[2]*9)*8+VW)%VW;c.fillRect(x,y,f[2],f[2])}}
+}
+let lastT=0;function loop(t){if(t-lastT>40&&!document.hidden){lastT=t;draw(t)}requestAnimationFrame(loop)}
+addEventListener('resize',()=>{size();draw(performance.now())});
+
+/* ---------- flow ---------- */
+const R={};
+function render(){
+ const st=SEQ[S.i];let pr=0;for(let j=0;j<=S.i;j++)if(SEQ[j][0]==='place')pr=SEQ[j][1];
+ vpr=st[0]==='end'?7:pr;vth=st[0]==='blk'?B[st[1]].th:st[0]==='place'?PL[st[1]].th:MGTH[st[0]];
+ hud();scene.onclick=null;R[st[0]](st[1]);
+ scene.classList.remove('in');void scene.offsetWidth;scene.classList.add('in');
+ if(RM)draw(0)}
+function next(){S.i++;const st=SEQ[S.i];if(st[0]==='place'&&st[1]>0)gain('suv',-2);save();render();window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}
+
+R.intro=()=>{
+ scene.innerHTML=tx(`<article class="card"><div class="band"></div><div class="pad"><p class="kick">Samarqanddan Koshg'argacha</p><h1>Ipak yo'li karvoni</h1><p>Samarqand, tong oldi. Darvoza tashqarisida qirq tuya, o'n ikki hamroh va Koshg'argacha cho'zilgan yo'l. Bu safar karvonni siz boshlab borasiz.</p><p>Har manzilda nima qilishni o'zingiz hal qilasiz. Qarorlaringiz suv, tanga va obro'ga ta'sir qiladi. Safar o'n daqiqacha davom etadi.</p><div class="row"><button class="btn" data-act="go">Karvonni yig'ish</button></div></div></article>`);
+ scene.onclick=e=>{if(e.target.closest('[data-act]'))next()}};
+
+R.flag=()=>{
+ const t0=performance.now(),f=S.flag;let ch=0;
+ const sw=(g,cur)=>PAL.map((col,j)=>`<button type="button" class="sw" data-g="${g}" data-v="${j}" aria-pressed="${j===cur}" aria-label="${PALN[j]}" style="--c:${col}"></button>`).join('');
+ scene.innerHTML=tx(card(PLACES[0],"Karvonga nom va bayroq",`<p>Har karvonning o'z bayrog'i bor: yo'lda uni uzoqdan shu bayroqdan taniydilar.</p>
+ <div class="fl"><div class="pv" id="pv">${flagSVG(f,220)}</div><div class="ctl">
+  <label for="kname">Karvon nomi</label><input id="kname" maxlength="24" placeholder="Karvon" value="${esc(S.name)}" autocomplete="off">
+  <label for="kmotto">Shior <span>(ixtiyoriy)</span></label><input id="kmotto" maxlength="40" value="${esc(S.motto)}" autocomplete="off">
+  <div class="grp"><span>Mato</span><div class="sws">${sw('bg',f.bg)}</div></div>
+  <div class="grp"><span>Belgi</span><div class="sws">${SYM.map((fn,j)=>`<button type="button" class="sy" data-g="sym" data-v="${j}" aria-pressed="${j===f.sym}" aria-label="${SYMN[j]}"><svg viewBox="8 2 44 36" width="34" height="28" aria-hidden="true">${fn('currentColor')}</svg></button>`).join('')}</div></div>
+  <div class="grp"><span>Belgi rangi</span><div class="sws">${sw('fg',f.fg)}</div></div>
+  <div class="grp"><span>Bezak</span><div class="sws">${EDGEN.map((n,j)=>`<button type="button" class="tg" data-g="edge" data-v="${j}" aria-pressed="${j===f.edge}">${n}</button>`).join('')}</div></div>
+ </div></div>
+ <div class="row"><button class="btn" data-act="go">Bayroqni ko'tarish</button><button class="link" data-act="rand">Tasodifiy bayroq</button></div>`));
+ const upd=()=>{$('#pv').innerHTML=flagSVG(f,220);scene.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(f[b.dataset.g]===+b.dataset.v)))};
+ scene.onclick=e=>{
+  const b=e.target.closest('[data-g]');
+  if(b){const g=b.dataset.g,v=+b.dataset.v;if(f[g]!==v){f[g]=v;ch++;upd()}return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act==='rand'){f.bg=rnd(6);do{f.fg=rnd(6)}while(f.fg===f.bg);f.sym=rnd(6);f.edge=rnd(3);upd();return}
+  const n=$('#kname').value.trim().slice(0,24),m=$('#kmotto').value.trim().slice(0,40),sec=(performance.now()-t0)/1000;
+  S.m.c=(ch>=3)+(ch>=8)+(sec>=25)+(!!n&&n.toLowerCase()!=='karvon')+(!!m);
+  S.name=n||'Karvon';S.motto=m;next()}};
+
+R.place=k=>{
+ const p=PL[k],q=`<blockquote><p>${p.say}</p><cite>${p.who}</cite></blockquote>`;
+ scene.innerHTML=tx(card(`${k+1}-manzil`,PLACES[k],`<p>${p.t}</p>${k?`<p class="hint">Yo'l ikki mesh suvni oldi.</p>`:''}<div id="chat">${S.chat.includes(k)?q:`<button class="link" data-act="chat">${p.who} bilan gaplashish</button>`}</div><div class="row"><button class="btn" data-act="go">Davom etish</button></div>`));
+ scene.onclick=e=>{const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act==='chat'){if(!S.chat.includes(k))S.chat.push(k);save();$('#chat').innerHTML=tx(q)}else next()}};
+
+R.blk=k=>{
+ const b=B[k];if(!S.ord[k])S.ord[k]=shuffle([0,1,2]);let pick=[];
+ const draw=()=>{const full=pick.length===2;
+  paint(card(PLACES[vpr],'',`<p>${b.t}</p>${full?'':`<p class="hint">${pick.length?'Endi ikkinchi ishni tanlang.':'Avval birinchi ishni tanlang.'}</p>`}
+  <div class="opts">${S.ord[k].map(j=>{const pos=pick.indexOf(j);return `<button class="opt${pos>=0?' on':full?' off':''}" data-o="${j}" ${full||pos>=0?'disabled':''}><span class="n">${pos>=0?pos+1:''}</span><span class="tt">${b.o[j][0]}${full?(pos>=0?`<em>${b.o[j][1]} <i>+${2-pos} ${RES[(k+j)%3][1].toLowerCase()}</i></em>`:'<em>Bunga vaqt yetmadi.</em>'):''}</span></button>`}).join('')}</div>
+  ${full?'<div class="row"><button class="btn" data-act="go">Davom etish</button><button class="link" data-act="redo">Qayta tanlash</button></div>':''}`));
+  if(full)scene.querySelector('[data-act="go"]').focus({preventScroll:true})};
+ scene.onclick=e=>{
+  const o=e.target.closest('[data-o]');
+  if(o){const j=+o.dataset.o;if(pick.length<2&&!pick.includes(j)){pick.push(j);draw()}return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act==='redo'){pick=[];draw();return}
+  S.blk[k]=pick;pick.forEach((j,pos)=>gain(RES[(k+j)%3][0],2-pos));next()};
+ draw()};
+
+R.mgN=()=>{
+ const Q=[[[3,6,12,24],48,[36,48,30,42]],[[2,3,5,8,12],17,[15,16,17,18]],[[40,37,31,22],10,[13,10,12,9]],[[2,6,12,20,30],42,[40,42,36,44]]];
+ let qi=0,ok=0,opt=0,ans=null,offer=false;
+ const fin=()=>{S.m.n=ok+4*opt;gain('tanga',ok+(opt===2?2:0));next()};
+ const draw=()=>{let b;
+  if(offer)b=`<p>Tursun ota daftarni yopmoqchi bo'ldi-yu, to'xtadi: «Oxirgi betda bitta chigal qator bor. Ko'rasanmi?»</p><div class="row"><button class="btn" data-act="more">Ko'raman</button><button class="btn ghost" data-act="fin">Yo'q, yo'lga tushamiz</button></div>`;
+  else{const [s,a,o]=Q[qi];
+   b=`<p>${qi===0?"Tursun ota eski savdo daftarini ochdi: «Narxlar bejiz o'zgarmaydi. Qatorga qara-da, keyingi narxni ayt.»":qi===3?"Oxirgi bet. Siyohi o'chgan, lekin raqamlar o'qiladi.":"Keyingi qator."}</p>
+   <div class="seq">${s.map(n=>`<span>${n}</span>`).join('')}<span class="q">?</span></div>
+   <div class="ans">${o.map(n=>`<button class="tile${ans!==null?(n===a?' ok':n===ans?' no':''):''}" data-n="${n}" ${ans!==null?'disabled':''}>${n}</button>`).join('')}</div>
+   ${ans!==null?`<p class="hint">${ans===a?"To'g'ri.":`Daftarda ${a} turibdi.`}</p><div class="row"><button class="btn" data-act="nx">${qi>=2?'Davom etish':'Keyingi qator'}</button></div>`:''}`}
+  paint(card(PLACES[vpr],'Savdo daftari',b));
+  const nb=scene.querySelector('[data-act="nx"]');if(nb)nb.focus({preventScroll:true})};
+ scene.onclick=e=>{
+  const t=e.target.closest('[data-n]');
+  if(t){if(ans===null){ans=+t.dataset.n;const good=ans===Q[qi][1];if(qi<3){if(good)ok++}else opt=good?2:1;draw()}return}
+  const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
+  if(act==='fin')return fin();
+  if(act==='more'){offer=false;qi=3;ans=null;return draw()}
+  if(qi===3)return fin();
+  if(qi===2)offer=true;else qi++;
+  ans=null;draw()};
+ draw()};
+
+R.mgV=()=>{
+ let r=0,pulls=0,total=0,bank=0,bp=2+rnd(9),st='go',last=0;
+ const fin=()=>{const a=total/3;S.m.v=a<2.5?0:a<3.5?1:a<4.5?2:a<5.5?3:a<7?4:5;gain('suv',bank);next()};
+ const draw=()=>{
+  const cells=Array.from({length:10},(_,j)=>`<i class="${j<pulls?(st==='broke'?'x':'f'):''}"></i>`).join('');
+  const nx=`<div class="row"><button class="btn" data-act="nx">${r<2?'Keyingi chelak':'Davom etish'}</button></div>`;
+  paint(card(PLACES[vpr],"Cho'l qudug'i",`<p>Quduq chuqur, arqon esa eski. Chelak qancha chuqur tushsa, shuncha to'la chiqadi. Lekin arqon istalgan payt uzilishi mumkin: uzilsa, o'sha chelakdagi suv ketadi.</p>
+  <p class="stat">Chelak <b>${r+1}</b> / 3 · yig'ilgan suv: <b>${bank}</b></p><div class="well">${cells}</div>
+  ${st==='go'?`<div class="row"><button class="btn" data-act="pull">Chuqurroq tushirish</button><button class="btn ghost" data-act="bank" ${pulls?'':'disabled'}>Tortib olish</button></div>`:st==='broke'?`<p class="hint">Arqon uzildi. Chelak quduq tubida qoldi.</p>${nx}`:`<p class="hint">Chelak chiqdi: +${last} suv.</p>${nx}`}`));
+  if(st!=='go')scene.querySelector('[data-act="nx"]').focus({preventScroll:true})};
+ scene.onclick=e=>{const a=e.target.closest('[data-act]');if(!a||a.disabled)return;const k=a.dataset.act;
+  if(k==='pull'){pulls++;total++;if(pulls>=bp)st='broke'}
+  else if(k==='bank'){bank+=pulls;last=pulls;st='banked'}
+  else{if(r===2)return fin();r++;pulls=0;bp=2+rnd(9);st='go'}
+  draw()};
+ draw()};
+
+R.mgG=()=>{
+ const V=[{skip:3},{r:22.5},{p:7}];let r=-1,ok=0,fake=0,ans=-1;
+ const fin=()=>{S.m.g=ok;gain('obro',ok);next()};
+ const draw=()=>{let b;
+  if(r<0)b=`<p>Qo'qon darvozaboni bir hovuch muhrlangan yorliqni uzatdi: «Hokimning haqiqiy muhri mana bunday: sakkiz qirrali yulduz, atrofida sakkizta nuqta. Orasiga soxtasi aralashgan. Topib bersang, karvoningdan boj olmayman.»</p><div>${seal({},120)}</div><div class="row"><button class="btn" data-act="nx">Yorliqlarni ko'rish</button></div>`;
+  else b=`<p>${r+1}-hovuch. O'n ikki yorliqdan bittasi soxta.</p><div class="seals">${Array.from({length:12},(_,j)=>`<button class="sl${ans>=0&&j===fake?' fk':''}${ans===j&&j!==fake?' no':''}" data-s="${j}" ${ans>=0?'disabled':''} aria-label="${j+1}-yorliq">${seal(j===fake?V[r]:{},64)}</button>`).join('')}</div>${ans>=0?`<p class="hint">${ans===fake?'Topdingiz.':'Soxtasi sariq halqa ichidagisi edi.'}</p><div class="row"><button class="btn" data-act="nx">${r<2?'Keyingi hovuch':'Davom etish'}</button></div>`:''}`;
+  paint(card(PLACES[vpr],'Darvozadagi muhrlar',b));
+  const nb=scene.querySelector('[data-act="nx"]');if(nb)nb.focus({preventScroll:true})};
+ scene.onclick=e=>{
+  const s=e.target.closest('[data-s]');
+  if(s){if(ans<0){ans=+s.dataset.s;if(ans===fake)ok++;draw()}return}
+  if(!e.target.closest('[data-act]'))return;
+  if(r===2)return fin();
+  r++;ans=-1;fake=rnd(12);draw()};
+ draw()};
+
+R.msg=()=>{
+ let zoom=false,res=null;
+ const draw=()=>{
+  let b=`<p>O'sh bozoridan chiqayotganingizda otliq chopar yo'lingizni to'sdi: «Hokim farmoni! Dovondan o'tadigan har karvon o'n tanga boj to'laydi. Hozir, shu yerda.» U muhrlangan yorliqni ko'rsatdi.</p><div class="letter${zoom?' big':''}">${seal({p:6},zoom?150:46)}<span>Hokim farmoni · boj: 10 tanga</span></div>`;
+  if(res===null)b+=`<div class="row"><button class="btn" data-act="pay">O'n tangani to'lash</button><button class="btn ghost" data-act="no">To'lamaslik</button>${zoom?'':`<button class="link" data-act="zoom">Yorliqni yaqindan ko'rish</button>`}</div>`;
+  else b+=`<p>${res?"Chopar bir zum ikkilandi, keyin otini burib, changga g'oyib bo'ldi. Yorliqdagi yulduz olti qirrali edi, haqiqiy muhrda esa sakkiz qirrali.":"Chopar tangalarni oldi-da, ot choptirib ketdi. Kechqurun karvonsaroy egasi bosh chayqadi: hokim bunday farmon chiqarmagan. Yorliqdagi yulduz olti qirrali edi, haqiqiysi sakkiz qirrali."}</p><div class="row"><button class="btn" data-act="go">Davom etish</button></div>`;
+  paint(card(PLACES[vpr],'Chopar',b))};
+ scene.onclick=e=>{const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;
+  if(k==='zoom'){zoom=true;S.m.insp=1;draw()}
+  else if(k==='pay'){res=0;S.m.ref=0;gain('tanga',-10);draw()}
+  else if(k==='no'){res=1;S.m.ref=1;gain('obro',2);draw()}
+  else next()};
+ draw()};
+
+R.mgP=()=>{
+ const D=[
+  ["«Narxim shu: o'n besh tanga. Bir tanga ham tushmayman.»",[
+   ["«Unda boshqa ustaga boraman. Marg'ilonda dastgoh ko'p.»","«Boraver. Lekin menikidek rang hech kimda yo'q.»"],
+   ["«Usta, ko'chaga ko'p qarayapsiz. Biror kimni kutyapsizmi?»","«Qizimning to'yi shu hafta. Sarpo olib kelishlarini kutyapman, xayolim o'sha yoqda.»"],
+   ["«Bozorda shunday atlas o'n ikki tanga turibdi. O'zim ko'rdim.»","«O'n ikkilik atlas bir yuvishda rangini tashlaydi. Meniki nevarangga yetadi.»"]]],
+  ["«Xo'sh, olasanmi, yo'qmi? Vaqtim ziq.»",[
+   ["«Ayting-chi, hozir sizga qaysi biri muhimroq: baland narxmi yoki tez savdomi?»","«Rostini aytsam, bugun naqd pul kerak. To'y kutib turmaydi.»"],
+   ["«Oxirgi so'zim: o'n ikki tanga. Bo'lmasa, ketdim.»","«O'n ikkiga bermayman. Bugun naqd to'lasang, gaplashamiz.»"],
+   ["«Uch toy olsam-chi? Shunda narx qancha bo'ladi?»","«Uch toymi... Bugun naqd to'lasang, gaplashsa bo'ladi.»"]]],
+  ["«Xullas, menga pul bugun kerak. Nima deysan?»",[
+   ["«Mayli, o'n besh bo'lsa o'n besh. Savdo pishdi.»","Usta mamnun. Siz so'ralgan narxni to'ladingiz."],
+   ["«Hammasini hozir naqd sanab beraman, siz o'n uchga tushasiz. Ikkalamizga ham yaxshi.»","Qodir tangalarni sanab oldi-da, ustiga bir ro'molcha qo'shib berdi: «To'yga keling!»"],
+   ["«Shoshayotgan ekansiz, kechgacha o'zingiz arzonlashtirasiz. Kutaman.»","Kechga borib Qodir o'n ikkiga berdi, lekin xayrlashmadi ham."]]]];
+ const OUT=[[-15,1],[-13,2],[-12,-1]];let st=0;const pk=[],log=[];
+ const draw=()=>{
+  paint(card(PLACES[vpr],'Qodir usta bilan savdo',`<p>Ipakchi usta Qodir bir toy atlasga o'n besh tanga so'rayapti. U gapirayotib, nuqul ko'cha tomonga qarab qo'yadi.</p>
+  <div class="talk">${log.map(l=>`<p class="${l[0]}">${l[1]}</p>`).join('')}${st<3?`<p class="q">${D[st][0]}</p>`:''}</div>
+  ${st<3?`<div class="opts">${D[st][1].map((o,j)=>`<button class="opt" data-o="${j}"><span class="tt">${o[0]}</span></button>`).join('')}</div>`:'<div class="row"><button class="btn" data-act="go">Davom etish</button></div>'}`));
+  if(st===3)scene.querySelector('[data-act="go"]').focus({preventScroll:true})};
+ scene.onclick=e=>{
+  const o=e.target.closest('[data-o]');
+  if(o&&st<3){const j=+o.dataset.o;log.push(['q',D[st][0]],['me',D[st][1][j][0]],[st<2?'q':'n',D[st][1][j][1]]);pk.push(j);st++;
+   if(st===3){S.m.p=pk[0]+3*pk[1]+9*pk[2];gain('tanga',OUT[j][0]);gain('obro',OUT[j][1])}draw();return}
+  if(e.target.closest('[data-act]'))next()};
+ draw()};
+
+R.mgT=()=>{
+ const W=[[0,1,2],[1,3],[2,3,4],[0,4],[1,2,3]],G=['◆','●','▲','■','✚'];
+ let ph='l1',pr=0,s1=0,t2=0,s2=0;const L=[0,0,0,0,0],N=Array(9).fill(0);
+ const fin=()=>{S.m.t=((pr>=3||s1)?1:0)+(s1?2:0)+t2+s2;next()};
+ const draw=()=>{let b;
+  if(ph==='l1')b=`<p>O'shlik misgar sizga g'alati quticha uzatdi: besh tugma, besh ko'zcha. «Ochsang, ichidagisi seniki. Ocholmasang, qaytarib berasan.» Qanday ochilishini aytmadi.</p><div class="lamps">${L.map(v=>`<i class="${v?'on':''}"></i>`).join('')}</div><div class="keys">${G.map((g,j)=>`<button class="key" data-k="${j}" aria-label="${j+1}-tugma">${g}</button>`).join('')}</div><div class="row"><button class="link" data-act="fin">Qutini qaytarib berish</button></div>`;
+  else if(ph==='mid')b=`<p>Beshala ko'zcha yondi, qopqoq shiq etib ochildi. Ichida besh kumush tanga va yana bir quticha: bunisi to'qqiz tugmali.</p><div class="row"><button class="btn" data-act="l2">Buni ham ochib ko'raman</button><button class="btn ghost" data-act="fin">Yetar, yo'lga tushamiz</button></div>`;
+  else if(ph==='l2')b=`<p>To'qqiz tugma. Har biri bosilganda nimadir o'zgaradi.</p><div class="g9">${N.map((v,j)=>`<button class="cell${v?' on':''}" data-c="${j}" aria-label="${j+1}-tugma" aria-pressed="${!!v}"></button>`).join('')}</div><div class="row"><button class="link" data-act="fin">Yetar, yo'lga tushamiz</button></div>`;
+  else b=`<p>To'qqizala tugma yondi. Ichidan misgarning o'z tamg'asi chiqdi: «Buni ochgan odam ustaxonamda doim aziz mehmon.»</p><div class="row"><button class="btn" data-act="fin">Davom etish</button></div>`;
+  paint(card(PLACES[vpr],'Misgarning qutichasi',b))};
+ scene.onclick=e=>{
+  const k=e.target.closest('[data-k]');
+  if(k){pr++;W[+k.dataset.k].forEach(i=>L[i]^=1);if(L.every(Boolean)){s1=1;gain('tanga',5);ph='mid'}draw();return}
+  const cl=e.target.closest('[data-c]');
+  if(cl){const j=+cl.dataset.c,x=j%3,y=(j-x)/3;[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const a=x+dx,b2=y+dy;if(a>=0&&a<3&&b2>=0&&b2<3)N[b2*3+a]^=1});if(N.every(Boolean)){s2=1;gain('obro',3);ph='out'}draw();return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act==='l2'){t2=1;ph='l2';draw()}else fin()};
+ draw()};
+
+R.mgS=()=>{
+ const Wt=[9,8,7,6,5,4,3,3],at=[0,0,0,1,1,2,2,2];let sel=-1;
+ const diff=()=>{const s=[0,1,2].map(q=>Wt.reduce((a,w,j)=>a+(at[j]===q?w:0),0));return [s,Math.max(...s)-Math.min(...s)]};
+ const draw=()=>{const [s,d]=diff();
+  paint(card(PLACES[vpr],'Yukni taqsimlash',`<p>Dovon oldidan yukni qayta taqsimlash kerak: tik yo'lda og'ir yukli tuya ortda qoladi. Toyni tanlang, keyin uni boshqa tuyaga o'tkazing.</p>
+  <div class="camels">${[0,1,2].map(q=>`<section><h3>${q+1}-tuya <b>${s[q]}</b></h3><div class="bales">${Wt.map((w,j)=>at[j]===q?`<button class="bale${sel===j?' sel':''}" data-b="${j}" aria-pressed="${sel===j}" aria-label="${w} botmonlik toy">${w}</button>`:'').join('')}</div><button class="tg" data-z="${q}" ${sel<0||at[sel]===q?'disabled':''}>Shu tuyaga</button></section>`).join('')}</div>
+  <p class="stat">Eng og'ir va eng yengil yuk orasidagi farq: <b>${d}</b> botmon. ${d>4?"Bunday yuk bilan dovondan o'tib bo'lmaydi.":"Shu holda dovondan o'tsa bo'ladi."}</p>
+  <div class="row"><button class="btn" data-act="go" ${d>4?'disabled':''}>Yo'lga chiqamiz</button></div>`))};
+ scene.onclick=e=>{
+  const b=e.target.closest('[data-b]');if(b){const j=+b.dataset.b;sel=sel===j?-1:j;draw();return}
+  const z=e.target.closest('[data-z]');if(z){if(sel>=0&&!z.disabled){at[sel]=+z.dataset.z;sel=-1;draw()}return}
+  const a=e.target.closest('[data-act]');if(!a||a.disabled)return;
+  const d=diff()[1];if(d>4)return;S.m.s=d===0?2:d<=2?1:0;gain('obro',1+S.m.s);next()};
+ draw()};
+
+const AL='K7R2VQ9XA4MZ1TB8EJ5WCN0YD3HSU6GPFLIO',KK=[11,29,5,17,23,2,31,8,19,13,34,26,3,21,16,9];
+function encode(){
+ const idx=k=>{const p=S.blk[k]||[0,1];return p[0]*2+(p[1]>p[0]?p[1]-1:p[1])},m=S.m,v=[];
+ for(let j=0;j<7;j++)v.push(idx(2*j)*6+idx(2*j+1));
+ v.push(m.n|0,(m.g|0)+4*(m.insp|0)+8*(m.ref|0),m.s|0,m.v|0,m.p|0,Math.min(7,S.chat.length),m.c|0,m.t|0);
+ let cs=0;v.forEach((x,i)=>cs+=(i+1)*x);v.push(cs%36);
+ return v.map((x,i)=>AL[(x+KK[i])%36]).join('').match(/.{4}/g).join('-')}
+
+R.end=()=>{
+ const code=encode();
+ scene.innerHTML=tx(card('8-manzil',"Koshg'ar",`<div class="fin">${flagSVG(S.flag,150)}<div><p><b>${esc(S.name)}</b> karvoni yetib keldi.${S.motto?` Bayroq ostidagi yozuv: «${esc(S.motto)}».`:''}</p><p>Uzoq yo'l ortda qoldi. Darvoza ochiq, bozor shovqini shu yergacha eshitilyapti. Tuyalar cho'kdi, hamrohlar bir-birini quchoqladi.</p></div></div>
+ <p class="stat">Xurjunda <b>${S.res.tanga}</b> tanga, meshlarda <b>${S.res.suv}</b> mesh suv, karvonning obro'si <b>${S.res.obro}</b>.</p>
+ <div class="codebox"><label for="code">Safar muhri</label><div class="row"><input id="code" readonly value="${code}"><button class="btn" data-act="copy">Nusxalash</button></div><p class="hint">Darvozabon butun safaringizni shu muhrga bitdi. Uni Claude'ga yuboring: u muhrni o'qib, bu yo'l siz haqingizda nima deyishini aytib beradi.</p></div>`));
+ scene.onclick=async e=>{const a=e.target.closest('[data-act]');if(!a)return;
+  try{await navigator.clipboard.writeText(code);a.textContent='Nusxalandi'}
+  catch(_){const i=$('#code');i.focus();i.select();let ok=false;try{ok=document.execCommand('copy')}catch(__){}a.textContent=ok?'Nusxalandi':'Belgilandi, endi nusxalang'}}};
+
+/* ---------- boot ---------- */
+let arm=0;const rs=$('#reset'),RSL=rs.textContent;
+rs.onclick=()=>{if(!arm){arm=1;rs.textContent='Rostdan ham boshidanmi? Yana bir bosing';setTimeout(()=>{arm=0;rs.textContent=RSL},4000);return}
+ arm=0;rs.textContent=RSL;S=fresh();save();render()};
+function start(d){
+ let sv=null;try{sv=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ const src=d&&typeof d.i==='number'?d:sv&&typeof sv.i==='number'?sv:null;
+ S=Object.assign(fresh(),src||{});
+ if(!(S.i>=0&&S.i<SEQ.length)||!S.m||!S.res||!S.flag)S=fresh();
+ size();render();
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw(performance.now()));
+ if(!RM)requestAnimationFrame(loop)}
+try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>S)}catch(e){}
+if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start({});
+})();
+</script>
+</body>
+</html>
