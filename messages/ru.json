@@ -1,0 +1,23 @@
+{
+  "Metadata": {
+    "siteName": "Polaris"
+  },
+  "LanguageSwitcher": {
+    "label": "Язык"
+  },
+  "Hub": {
+    "title": "Выберите мир"
+  },
+  "Play": {
+    "title": "Игра"
+  },
+  "Result": {
+    "title": "Ваш результат"
+  },
+  "About": {
+    "title": "О проекте"
+  },
+  "Common": {
+    "comingSoon": "Эта страница ещё в разработке."
+  }
+}

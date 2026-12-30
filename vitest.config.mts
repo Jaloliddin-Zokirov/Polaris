@@ -7,7 +7,5 @@ export default defineConfig({
   },
   test: {
     include: ["src/**/*.test.ts"],
-    // No tests exist until the engine arrives (T03); remove this then.
-    passWithNoTests: true,
   },
 });
