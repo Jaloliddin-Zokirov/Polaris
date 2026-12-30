@@ -1,7 +1,14 @@
 // Simulated players ("bots") for the fairness tests. Used by tests only, never by the game.
 
 import { TRIADS } from "./design";
-import { AXES, type Answers, type Axis, type MiniGameResult, type TriadAnswer } from "./types";
+import {
+  AXES,
+  type Answers,
+  type Axis,
+  type AxisTotals,
+  type MiniGameResult,
+  type TriadAnswer,
+} from "./types";
 
 // Returns a number from 0 (inclusive) to 1 (exclusive), like Math.random.
 export type Random = () => number;
@@ -49,6 +56,12 @@ export function listedOrderAnswers(): Answers {
     choices: TRIADS.map(([first, second]) => ({ first, second })),
     miniGames: { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 },
   };
+}
+
+// The axes that share the highest total (more than one when there is a tie).
+export function topAxes(totals: AxisTotals): Axis[] {
+  const highest = Math.max(...AXES.map((axis) => totals[axis]));
+  return AXES.filter((axis) => totals[axis] === highest);
 }
 
 function randomMiniGames(random: Random): Record<Axis, MiniGameResult> {

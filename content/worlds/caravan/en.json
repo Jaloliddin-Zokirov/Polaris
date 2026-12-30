@@ -1,0 +1,266 @@
+{
+  "title": "The Silk Road Caravan",
+  "resources": {
+    "coins": "Coins",
+    "water": "Water",
+    "trust": "Trust"
+  },
+  "scenes": {
+    "start": {
+      "title": "Samarkand, before dawn",
+      "text": "Forty camels kneel at the eastern gate, loaded with paper, dried fruit and copper. Twelve people are looking at you: this year you lead the caravan to Kashgar, across steppe, valley and snow. But first it needs a banner."
+    },
+    "samarkand": {
+      "title": "The eastern gate",
+      "text": "The banner goes up and the gate swings open. Tursun-ota, who has made this crossing thirty times, rides up beside you. “The road is never the same twice,” he says. “Neither is the one who leads.”"
+    },
+    "dawn": {
+      "title": "An hour before sunrise",
+      "text": "The caravan leaves when the sun clears the city wall. The camels grumble under their loads and half of your people are still yawning.",
+      "options": {
+        "girths": "Go down the line and pull every girth and knot tight with your own hands.",
+        "speech": "Gather everyone and say a few words that make them eager to set off.",
+        "tally": "Walk the line with the list and tick off every bale, skin and animal."
+      }
+    },
+    "campfire": {
+      "title": "The first night",
+      "text": "The lights of the city are gone. The fire is lit, the wind is rising and nobody is ready to sleep yet.",
+      "options": {
+        "tale": "Make up a story for the circle as you go, with a part in it for each of them.",
+        "newcomers": "Sit down with the three newcomers and ask each one how the first day went.",
+        "firewood": "Take the axe, cut dry saxaul in the dark and bank the fire to last till dawn."
+      }
+    },
+    "jizzakh": {
+      "title": "Jizzakh",
+      "text": "Three days later, the caravanserai of Jizzakh. The camels crowd to the water, the people to the shade. Only Salim, the youngest of you, cannot sit still. “They say the Kashgar market is so big that you cannot see where it ends!”"
+    },
+    "bazaar": {
+      "title": "The Jizzakh bazaar",
+      "text": "You stay here until noon. The lanes smell of cumin and hot bread, and from every side somebody calls you over.",
+      "options": {
+        "prices": "Go from stall to stall asking where each spice grows, until you see why prices differ.",
+        "stall": "Rearrange your own stall, its colours, heights and one lamp, until passers-by slow down.",
+        "spice": "Buy a sack of a spice that nobody here knows, betting you can sell it further east."
+      }
+    },
+    "wheel": {
+      "title": "The creaking wheel",
+      "text": "On the road east a wheel of the supply cart begins to creak. The line slows down and people start to mutter. Dark is an hour away.",
+      "options": {
+        "hub": "Take the wheel off, pack the hub with fat and drive the pin back in.",
+        "listen": "Walk beside the cart for a mile with your ear close to the turning wheel.",
+        "song": "Turn the creak into a walking song with a verse the whole line can join."
+      }
+    },
+    "steppe": {
+      "title": "The Hungry Steppe",
+      "text": "Ahead lies flat land to the horizon: wind, salt and a day’s walk from one well to the next. Aunt Oysha, who cooks for all of you, ties her scarf tighter. “Out here the finest meal is a piece of bread and a mouthful of water. Remember that.”"
+    },
+    "well": {
+      "title": "The bitter well",
+      "text": "The well you counted on is low and its water tastes bitter. Two older wells lie close by. People and animals are thirsty, and tempers are short.",
+      "options": {
+        "shares": "Measure out a share for every person and animal, and mark each skin with its owner.",
+        "taste": "Draw a cup from each of the three wells and compare their taste, smell and colour.",
+        "cups": "Carry the first cups to those who suffer most, and stay until they have drunk."
+      }
+    },
+    "stranger": {
+      "title": "A stranger at dusk",
+      "text": "A quiet woman with a locked chest is waiting by the road. She asks to travel with you as far as the valley. About herself she says almost nothing.",
+      "options": {
+        "tea": "Pour her tea and let her talk, until you understand what she is afraid of.",
+        "terms": "Name your terms at once: a place in the line for a tenth of her trade.",
+        "traces": "Study her boots and the seal on the chest to work out where she really came from."
+      }
+    },
+    "kokand": {
+      "title": "Kokand",
+      "text": "The Fergana valley opens before you: orchards, canals, mulberry trees along the road. At the gate of Kokand Tursun-ota lowers his voice. “Many people here, many eyes. Good trade and sharp rivals, all in one street.”"
+    },
+    "caravanserai": {
+      "title": "Evening in the caravanserai",
+      "text": "Trade went well today. The yard is quiet, the lamps are lit and there is still an hour before sleep.",
+      "options": {
+        "wall": "Paint the caravan’s sign on the yard wall, where every traveller leaves a mark.",
+        "scales": "Show Salim how to read the scales, so that nobody at a market can cheat him.",
+        "storeroom": "Restack the storeroom so that every bale has its place and is found in the dark."
+      }
+    },
+    "margilan": {
+      "title": "Margilan",
+      "text": "From every courtyard of Margilan comes the clack of a loom: this is where silk is woven. Salim shows you a strip of bright cloth. “A weaver gave it to me. I am taking it home to my mother.”"
+    },
+    "silk": {
+      "title": "Ten bales of silk",
+      "text": "The weavers of Margilan trust you with ten bales of their silk to sell in Kashgar. You sit with them in the workshop until the camels are ready.",
+      "options": {
+        "credit": "Talk them into twenty bales instead of ten, to be paid for when you return.",
+        "inspect": "Hold every bale to the light and enter its length, weave and flaws in the book.",
+        "pattern": "Work out with them a pattern and a pair of colours that no market has seen."
+      }
+    },
+    "osh": {
+      "title": "Osh",
+      "text": "Osh, the town at the foot of the mountains and the last great market of the valley. Beyond it the road only climbs. “Eat well today,” says Aunt Oysha. “On the pass the pot boils slowly.”"
+    },
+    "bridge": {
+      "title": "The rope bridge",
+      "text": "Above Osh a rope bridge crosses a gorge, and several of its boards are rotten. Another caravan is waiting on the far side. Some of your people will not look down.",
+      "options": {
+        "boards": "Tie on a rope, crawl out over the water and swap the rotten boards for new ones.",
+        "fearful": "Stay with those who fear the height and walk them across one at a time.",
+        "deal": "Call across to the other leader and settle who crosses first and who lends rope."
+      }
+    },
+    "pass": {
+      "title": "The pass",
+      "text": "The road turns steep. The air is thin and the wind smells of snow. Tursun-ota looks up at the ridge. “Whoever crosses this pass goes home a different person.”"
+    },
+    "snow": {
+      "title": "Snow on the pass",
+      "text": "Snow begins to fall and the camels slip on the stones. Kashgar lies on the other side, two days down.",
+      "options": {
+        "trail": "Take the lead camel’s rope and break a trail through the drifts, step by step.",
+        "groups": "Split the caravan into small groups and fix when each one walks and rests.",
+        "clouds": "Watch the clouds and the wind on the ridge until you can tell what they will do."
+      }
+    },
+    "kashgar": {
+      "title": "The gate of Kashgar",
+      "text": "Below the last slope lies Kashgar, and a market so wide that Salim was right: you cannot see where it ends. Your banner is still flying. Tursun-ota smiles. “The road is never the same twice. Shall I tell you what it saw in you?”"
+    }
+  },
+  "miniGames": {
+    "emblem": {
+      "title": "A banner for the caravan",
+      "intro": "Every caravan on this road flies a banner, so that friends know it from far away. Yours has none yet. Make one.",
+      "preview": "Your banner",
+      "nameLabel": "Name of your caravan",
+      "mottoLabel": "Motto, if you like",
+      "defaultName": "The caravan",
+      "field": "Cloth",
+      "symbol": "Sign",
+      "symbolColour": "Sign colour",
+      "edge": "Border",
+      "colourIndigo": "Indigo",
+      "colourCrimson": "Crimson",
+      "colourSaffron": "Saffron",
+      "colourEmerald": "Emerald",
+      "colourIvory": "Ivory",
+      "colourBlack": "Black",
+      "symbolStar": "Star",
+      "symbolMountain": "Mountain",
+      "symbolWaves": "Waves",
+      "symbolFlame": "Flame",
+      "symbolSun": "Sun",
+      "symbolLeaf": "Leaf",
+      "edgeNone": "Plain",
+      "edgeFrame": "Frame",
+      "edgeBands": "Bands",
+      "raise": "Raise the banner",
+      "keepPlain": "Leave with a plain banner"
+    },
+    "ledger": {
+      "title": "The old trader’s ledger",
+      "intro": "In the caravanserai an old trader opens his ledger for you. “Prices never move by chance,” he says. Which number comes next?",
+      "nextRow": "He turns the page.",
+      "lastRow": "The last page. The ink has faded, but the numbers can still be read.",
+      "choose": "Pick the number that follows.",
+      "correct": "“Just so,” says the trader.",
+      "wrong": "The ledger says {answer}.",
+      "next": "Next page",
+      "offer": "The trader starts to close the ledger, then stops. “There is one tangled row at the very end. Do you want to see it?”",
+      "more": "Show me",
+      "decline": "No, we must go",
+      "leave": "Close the ledger",
+      "continue": "Continue"
+    },
+    "cargo": {
+      "title": "Loading for the steppe",
+      "intro": "The steppe is long, and an overloaded camel falls behind. Pick a bale, then move it to another camel.",
+      "load": "Camel {number}",
+      "bale": "Bale weighing {weight}",
+      "moveHere": "Move here",
+      "difference": "Heaviest minus lightest: {value}.",
+      "tooUneven": "Too uneven for the steppe.",
+      "goodEnough": "You can set off like this.",
+      "depart": "Set off",
+      "leave": "Leave the loads as they are",
+      "sealIntro": "At the last toll post the keeper hands back the tags of your bales. A false seal is hidden among them. This is the true one.",
+      "trueSeal": "The true seal",
+      "showSeals": "Look at the tags",
+      "round": "Handful {number}: one of these twelve seals is false.",
+      "seal": "Tag {number}",
+      "found": "You found it.",
+      "missed": "The false one is marked in green.",
+      "nextRound": "Next handful",
+      "continue": "Continue",
+      "leaveSeals": "Leave the tags"
+    },
+    "repair": {
+      "title": "The coppersmith’s box",
+      "intro": "A coppersmith in Kokand puts a box in your hands: five levers, five dark lamps. It opens when every lamp is lit. He does not say how the levers work.",
+      "lever": "Lever {number}",
+      "lit": "{on} of {total} lamps are lit",
+      "leave": "Give the box back",
+      "opened": "The lid clicks open. Inside lies a second box, this one with nine buttons. The coppersmith only raises an eyebrow.",
+      "tryMore": "Try this one too",
+      "enough": "That is enough for today",
+      "gridIntro": "Nine lamps. Each button changes itself and its neighbours. Light them all.",
+      "cell": "Button {number}",
+      "solved": "All nine are lit. Inside is the coppersmith’s own mark: from now on you are welcome in his workshop.",
+      "continue": "Continue"
+    },
+    "conversation": {
+      "title": "Salim by the fire",
+      "line1": "Salim sits apart from the others, turning the strip of silk in his hands. “I wonder if I will ever hand this to my mother.”",
+      "reply1a": "“You will. Eat something and sleep, and it will pass.”",
+      "answer1a": "“Maybe.” He folds the silk away.",
+      "reply1b": "“That is a long way to carry a gift. What makes you doubt it?”",
+      "answer1b": "“The pass. Everyone speaks of it in a low voice. I have never even seen snow.”",
+      "reply1c": "“Of course you will! Kashgar is almost in sight.”",
+      "answer1c": "“It is twelve days away,” he says, but he tries to smile.",
+      "line2": "“The others have done this ten times. I am the only one who is afraid.”",
+      "reply2a": "“Walk beside Tursun-ota tomorrow and do what he does.”",
+      "answer2a": "“I can do that.”",
+      "reply2b": "“Afraid or not, the camels will never notice.”",
+      "answer2b": "He laughs under his breath. “True enough.”",
+      "reply2c": "“What is it like, being the only one?”",
+      "answer2c": "“Lonely. At home I was the brave one. Out here I do not know who I am.”",
+      "line3": "“Forgive me. I should not say such things to the head of the caravan.”",
+      "reply3a": "“I am glad you did. Tell me the rest, if there is more.”",
+      "answer3a": "He is quiet for a while. “No, that was all of it. It weighs less now.”",
+      "reply3b": "“Get some sleep. It will look smaller in the morning.”",
+      "answer3b": "“It usually does.”",
+      "reply3c": "“Forget it. Do you know the one about the camel and the judge?”",
+      "answer3c": "“Go on, then.” The joke is an old one, but it helps.",
+      "next": "Go on",
+      "leave": "Let Salim rest",
+      "fire": "Salim has fallen asleep. Two others are still awake by the fire.",
+      "chat1Button": "Sit with Aunt Oysha",
+      "chat1Line": "“I have fed twelve mouths since noon, and nobody noticed whether I ate. Well, now you have.”",
+      "chat2Button": "Sit with Tursun-ota",
+      "chat2Line": "“The first time I crossed that pass I walked behind my father’s camel. He stopped at the same rock every year.”",
+      "continue": "Continue"
+    },
+    "bargain": {
+      "title": "A price for the paper",
+      "intro": "A merchant from beyond the mountains wants your last bundle of Samarkand paper. Will you name a price first, or hear theirs?",
+      "listenFirst": "Hear their price first",
+      "speakFirst": "Name my price first",
+      "yourTurn": "The merchant waits for your price.",
+      "theirOffer": "“I can give {price} coins,” says the merchant.",
+      "ask": "Ask {price} coins",
+      "counter": "The merchant thinks it over: “{price} coins.”",
+      "accept": "Shake hands on {price}",
+      "push": "Show why it is worth more",
+      "raised": "The merchant holds a sheet up to the sun, smooth and even: “Very well, {price}.”",
+      "sold": "Sold for {price} coins. You part with a handshake, both content.",
+      "leave": "Keep the paper",
+      "continue": "Continue"
+    }
+  }
+}

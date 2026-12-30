@@ -5,6 +5,7 @@ import { AXES } from "@/engine/types";
 import { routing } from "@/i18n/routing";
 import { WORLDS } from "./index";
 import { loadStory } from "./loadStory";
+import { placeholderWorld } from "./placeholder/world";
 import type { MiniGameScene, MiniGameTexts, TriadScene, World } from "./types";
 
 const triadScenes = (world: World) =>
@@ -15,18 +16,25 @@ const miniGameScenes = (world: World) =>
 
 const unique = <T>(values: T[]) => new Set(values).size === values.length;
 
+// The worlds of the site plus the draft world that the tests and the styleguide use.
+const ALL_WORLDS = [...WORLDS, placeholderWorld];
+
 describe("world registry", () => {
   it("gives every world its own id and number", () => {
-    expect(unique(WORLDS.map((world) => world.id))).toBe(true);
-    expect(unique(WORLDS.map((world) => world.number))).toBe(true);
-    for (const world of WORLDS) {
+    expect(unique(ALL_WORLDS.map((world) => world.id))).toBe(true);
+    expect(unique(ALL_WORLDS.map((world) => world.number))).toBe(true);
+    for (const world of ALL_WORLDS) {
       expect(world.number).toBeGreaterThanOrEqual(0);
       expect(world.number).toBeLessThanOrEqual(MAX_WORLD_NUMBER);
     }
   });
+
+  it("shows no draft world to players", () => {
+    expect(WORLDS.filter((world) => world.isDraft)).toEqual([]);
+  });
 });
 
-describe.each(WORLDS.map((world) => [world.id, world]))("world %s", (_, world) => {
+describe.each(ALL_WORLDS.map((world) => [world.id, world]))("world %s", (_, world) => {
   it("starts with an intro and ends with a finale", () => {
     expect(world.scenes[0].type).toBe("intro");
     expect(world.scenes.at(-1)?.type).toBe("finale");
