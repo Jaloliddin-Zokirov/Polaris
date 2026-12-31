@@ -10,6 +10,12 @@ import { AXES, type Profile } from "./types";
 export const STRONG_MATCH_MIN_CORRELATION = 0.7;
 export const MODERATE_MATCH_MIN_CORRELATION = 0.4;
 
+// Two families are "neighbours" when their own prototypes correlate at least this much. Six axes
+// cannot tell such families apart, so the result page shows them as one direction, not as two
+// separate finds. In the current data: construction + trades, education + social care,
+// business + sales and marketing, transport + safety services.
+export const NEIGHBOUR_MIN_CORRELATION = 0.95;
+
 // ----------------------------------------------------------------------
 
 // One kind of work: its id, its typical interests in AXES order, and example O*NET occupation codes.
@@ -29,6 +35,12 @@ export type FieldMatch = {
   strength: MatchStrength;
 };
 
+// A match together with the families that are too close to it to count as separate matches.
+export type FieldGroup = FieldMatch & {
+  // Family ids, best fit first. Empty for most families.
+  neighbours: string[];
+};
+
 // The families built from the O*NET database by scripts/build-fields.mjs.
 export const FIELD_FAMILIES: readonly FieldFamily[] = fieldData.families;
 
@@ -46,6 +58,29 @@ export function rankFields(
   });
 
   return matches.sort((a, b) => b.correlation - a.correlation);
+}
+
+// Folds each family into the best-fitting family it is a neighbour of. The groups keep the order
+// of the matches, so the first three groups are three different directions.
+export function groupNeighbours(
+  matches: readonly FieldMatch[],
+  families: readonly FieldFamily[] = FIELD_FAMILIES,
+): FieldGroup[] {
+  const prototypeOf = (familyId: string) =>
+    families.find((family) => family.id === familyId)?.prototype ?? [];
+
+  const groups: FieldGroup[] = [];
+  for (const match of matches) {
+    const group = groups.find(
+      (candidate) =>
+        correlate(prototypeOf(candidate.familyId), prototypeOf(match.familyId)) >=
+        NEIGHBOUR_MIN_CORRELATION,
+    );
+
+    if (group) group.neighbours.push(match.familyId);
+    else groups.push({ ...match, neighbours: [] });
+  }
+  return groups;
 }
 
 // Turns a correlation into the word the result page shows.

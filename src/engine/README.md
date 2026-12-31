@@ -22,9 +22,9 @@ read and tested without opening the site.
 | --------------- | --------------------------------------------------------------------------- |
 | `types.ts`      | `Axis`, `TriadAnswer`, `MiniGameResult`, `Answers`, `AxisTotals`, `Profile` |
 | `design.ts`     | The ten triads and `assertValidAnswers`                                     |
-| `scoring.ts`    | `scoreAnswers` → `toProfile` → `isFlat`, and all weights                    |
+| `scoring.ts`    | `scoreAnswers` → `toProfile` → `isFlat`, `rankAxes`, and all weights        |
 | `codec.ts`      | `encode`, `decode`, `formatCode` for the result code                        |
-| `matching.ts`   | `rankFields`: profile → field families, best fit first, with a strength     |
+| `matching.ts`   | `rankFields`: profile → field families, best fit first; `groupNeighbours`   |
 | `simulation.ts` | Bots for the fairness tests (random, one favourite axis, listed order)      |
 
 Typical use: `rankFields(toProfile(scoreAnswers(answers)))`, and `decode(code)` on the result page.
@@ -34,6 +34,7 @@ Typical use: `rankFields(toProfile(scoreAnswers(answers)))`, and `decode(code)` 
 - **Weights and the flat threshold:** the block of constants at the top of `scoring.ts`.
 - **The scenes:** `TRIADS` in `design.ts`. `design.test.ts` fails if the set stops being balanced.
 - **The strength labels:** the two thresholds at the top of `matching.ts`.
+- **Which families count as one direction:** `NEIGHBOUR_MIN_CORRELATION` in `matching.ts`.
 - **The field families:** not here. Edit `scripts/field-families.mjs` and rebuild (`docs/DATA.md`).
 - **The code format:** the constants at the top of `codec.ts`.
 

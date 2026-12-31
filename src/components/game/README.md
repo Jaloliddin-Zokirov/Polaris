@@ -19,14 +19,14 @@ Start at `GameRunner.tsx`.
 
 Plain functions with tests, a small store and one hook.
 
-| File             | What it does                                                        |
-| ---------------- | ------------------------------------------------------------------- |
-| `gameState.ts`   | What is remembered: scene number, shuffle, picks, mini-game results |
-| `gameReducer.ts` | The state machine: which action ends which scene                    |
-| `useGame.ts`     | The hook that connects the reducer, saving and React                |
-| `gameStorage.ts` | Save and resume in localStorage, safe when storage is unavailable   |
-| `resources.ts`   | Counter values, worked out from the picks                           |
-| `optionOrder.ts` | On-screen order of the three actions                                |
-| `toAnswers.ts`   | A finished play → `Answers` for the engine                          |
+| File             | What it does                                                         |
+| ---------------- | -------------------------------------------------------------------- |
+| `gameState.ts`   | What is remembered: scene number, shuffle, picks, mini-game results  |
+| `gameReducer.ts` | The state machine: which action ends which scene                     |
+| `useGame.ts`     | The hook that connects the reducer, saving and React                 |
+| `gameStorage.ts` | Save, resume and reset in localStorage, safe when storage is missing |
+| `resources.ts`   | Counter values, worked out from the picks                            |
+| `optionOrder.ts` | On-screen order of the three actions                                 |
+| `toAnswers.ts`   | A finished play → `Answers` for the engine                           |
 
 Only scene and option ids are saved, so the browser storage says nothing about what is measured.

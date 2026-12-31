@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   FLAT_PROFILE_MAX_SPREAD,
   isFlat,
+  MAX_AXIS_TOTAL,
   MINI_GAME_WEIGHT,
   profileSpread,
+  rankAxes,
   scoreAnswers,
+  strongestAxes,
   toProfile,
 } from "./scoring";
 import { createRandom, favouriteAnswers, listedOrderAnswers, randomAnswers } from "./simulation";
@@ -47,6 +50,29 @@ describe("axis totals", () => {
 
   it("reach 13 for an axis that is always picked first and whose mini-game goes perfectly", () => {
     expect(scoreAnswers(favouriteAnswers("S", createRandom(3))).S).toBe(13);
+    expect(MAX_AXIS_TOTAL).toBe(13);
+  });
+});
+
+describe("ranking the axes", () => {
+  it("goes from strongest to weakest, and ties keep the order R I A S E C", () => {
+    expect(rankAxes({ R: 4, I: 9, A: 4, S: 7, E: 2, C: 4 })).toEqual([
+      "I",
+      "S",
+      "R",
+      "A",
+      "C",
+      "E",
+    ]);
+  });
+
+  it("names the top two as the strongest", () => {
+    expect(strongestAxes({ R: 4, I: 9, A: 4, S: 7, E: 2, C: 4 })).toEqual(["I", "S"]);
+  });
+
+  it("adds every axis that ties with the second", () => {
+    expect(strongestAxes({ R: 7, I: 9, A: 4, S: 7, E: 2, C: 4 })).toEqual(["I", "R", "S"]);
+    expect(strongestAxes({ R: 9, I: 9, A: 9, S: 1, E: 1, C: 1 })).toEqual(["R", "I", "A"]);
   });
 });
 

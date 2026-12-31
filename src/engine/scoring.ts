@@ -1,5 +1,5 @@
 import { assertValidAnswers } from "./design";
-import { AXES, type Answers, type AxisTotals, type Profile } from "./types";
+import { AXES, type Answers, type Axis, type AxisTotals, type Profile } from "./types";
 
 // ---- Weights and thresholds: change the model here, nowhere else. ----
 
@@ -9,6 +9,10 @@ export const SECOND_PICK_POINTS = 1;
 
 // Mini-games show ability as much as interest, so one mini-game point counts less than a choice point.
 export const MINI_GAME_WEIGHT = 0.75;
+
+// The most one axis can collect: first pick in all five of its scenes (10) plus a perfect
+// mini-game (4 x 0.75). The result page uses it as the outer edge of the star map.
+export const MAX_AXIS_TOTAL = 13;
 
 // A profile is "flat" when its strongest and weakest axis are less than this many points apart.
 // For scale: the widest possible gap is 13, and players who pick at random average about 5.8.
@@ -53,4 +57,17 @@ export function profileSpread(profile: Profile): number {
 // True when the profile has too little shape to name strong and weak sides honestly.
 export function isFlat(profile: Profile): boolean {
   return profileSpread(profile) < FLAT_PROFILE_MAX_SPREAD;
+}
+
+// The axes from strongest to weakest. Axes with the same total keep the order of AXES.
+export function rankAxes(totals: AxisTotals): Axis[] {
+  return [...AXES].sort((a, b) => totals[b] - totals[a]);
+}
+
+// The axes worth naming as a player's strongest: the top two, plus any that tie with the second,
+// because leaving out an axis with the very same total would be arbitrary.
+export function strongestAxes(totals: AxisTotals): Axis[] {
+  const ranked = rankAxes(totals);
+  const secondBest = totals[ranked[1]];
+  return ranked.filter((axis) => totals[axis] >= secondBest);
 }

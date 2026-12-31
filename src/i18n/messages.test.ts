@@ -15,15 +15,27 @@ function flatten(messages: Messages, prefix = ""): [string, string][] {
   );
 }
 
-const englishKeys = flatten(en)
-  .map(([key]) => key)
-  .sort();
+// Groups that only English has so far. The site shows them in English in every language
+// (request.ts). T12 translates them and empties this list.
+const NOT_TRANSLATED_YET = ["Result"];
+
+function withoutGroups(messages: Messages, groups: string[]): Messages {
+  return Object.fromEntries(Object.entries(messages).filter(([group]) => !groups.includes(group)));
+}
+
+// The keys a language must have: all of English, or all but the groups above.
+function expectedKeys(locale: string): string[] {
+  const required = locale === "en" ? en : withoutGroups(en, NOT_TRANSLATED_YET);
+  return flatten(required)
+    .map(([key]) => key)
+    .sort();
+}
 
 describe.each(routing.locales)("messages/%s.json", (locale) => {
   const entries = flatten(messagesByLocale[locale]);
 
   it("has exactly the same keys as English", () => {
-    expect(entries.map(([key]) => key).sort()).toEqual(englishKeys);
+    expect(entries.map(([key]) => key).sort()).toEqual(expectedKeys(locale));
   });
 
   it("has no empty strings", () => {
