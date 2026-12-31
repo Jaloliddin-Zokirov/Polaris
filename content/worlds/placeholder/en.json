@@ -89,6 +89,8 @@
       "leave": "Leave the loads as they are",
       "sealIntro": "At the gate the keeper hands you sealed tags. A false one is mixed among them. This is the true seal.",
       "trueSeal": "The true seal",
+      "sealShape": "Star points: {points}. Dots around it: {dots}.",
+      "sealTurned": "The star is turned.",
       "showSeals": "Look at the tags",
       "round": "Handful {number}: one of these twelve seals is false.",
       "seal": "Tag {number}",

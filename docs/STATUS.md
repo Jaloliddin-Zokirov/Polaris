@@ -2,7 +2,7 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** T14 (after the owner reviews T13)
+**Next ticket:** T15 (after the owner reviews T14)
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
@@ -18,8 +18,8 @@ Updated at the end of every ticket. A new chat reads this file first, then its o
 | T10 | Result experience | Fable 5.2 / high | done |
 | T11 | Hub and About pages | Sonnet 5.6 / high | done |
 | T12 | Translations (uz, ru) | Sonnet 5.6 / medium | done |
-| T13 | Share card and SEO | Sonnet 5.6 / medium | in review |
-| T14 | QA, accessibility, performance | Sonnet 5.6 / medium | todo |
+| T13 | Share card and SEO | Sonnet 5.6 / medium | done |
+| T14 | QA, accessibility, performance | Sonnet 5.6 / medium | in review |
 | T15 | Deploy guide and README | Haiku 5.5 / low | todo |
 
 Status values: `todo`, `in review` (work done, waiting for the owner), `done` (owner merged it).
@@ -147,6 +147,8 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - 2026-12-31 — T13 (owner's decision, replaces the T10 one): the shared link keeps the sender's
   language (`/<locale>/r/<code>`), so previews are in that language. `/r/<code>` still works and
   opens in the receiver's language.
+- 2026-12-31 — T14: end-to-end tests run in the installed Google Chrome (no browser download).
+  Lighthouse is run with `npx`, not added to the project. Numbers are in `docs/QA.md`.
 
 ## Deviations from the plan
 
@@ -248,6 +250,8 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - 2026-12-31, T13: previews were checked by opening the images and reading the page source of a local
   production build. No real Telegram, X or LinkedIn preview yet (needs a public address); the steps
   are in `src/seo/README.md`.
+- 2026-12-31, T14: additions the ticket did not list: `@playwright/test` as a dev dependency, the
+  `npm run test:e2e` command, the `Game.loading` message and two seal texts per world.
 
 ## Follow-ups noticed but not done
 
@@ -266,32 +270,23 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   handfuls of seals instead of three (`cargo/`) and shorter arrival texts.
 - Owner or T14: ask two or three people after a play what they think the game was recording. This
   is the real version of the blind check (see Deviations, T09).
-- T14: in the loads mini-game the first instruction ("Pick a bale…") stays on screen during the
-  seals part.
-- T14: the seals can only be told apart by sight. A screen reader user can leave them, but cannot
-  earn their 2 points.
-- T14: `play/[world]` shows nothing for a moment while the saved game is read. If that is visible on a
-  slow phone, add a skeleton.
-- T14: both subsets (Latin, Cyrillic) of both fonts are preloaded for every language; preload per
-  language if the Lighthouse score needs it. Also test reduced motion on a real device: here only the
-  CSS rule was checked, the setting itself was not switched on.
 - Dev server: after a new CSS file is imported in `globals.css`, a running `npm run dev` may keep the
   old styles (Turbopack cache). Restarting it, or saving `globals.css` with a change, fixes it.
-- T14: every page sends all messages to the browser, now including the whole `Result` group. Pass
-  only the needed groups to `NextIntlClientProvider` if the page weight matters.
 - T14: after a reload, the owner of a result sees the visitor's banner and invitation until the
   browser has checked the saved play (a moment; longer on a slow phone). Showing nothing first would
   move the page for every visitor instead.
-- T14: test the result page with a screen reader (the star map is one image with a label; the
-  reveal moves the focus to each new heading) and with the system's reduced-motion setting on.
 - The sentence about picks reads a little stiffly when every pick was a first pick ("in 5 of them,
   5 times as your very first move"). A separate wording for that case would fix it.
 - A profile with a shape can still get "Faint match" for its second and third field (seen with
   Maker + Helper). It is honest, but the owner may prefer to show fewer cards in that case.
 - `docs/figma-diagram/code.js` was not updated with the new "Inside the result page" diagram.
-- T14: on a 360 px screen the pole star of the sky sits close behind the hub's promise line.
 - Owner: review the Uzbek and Russian texts (T12).
 - T15: the deploy guide must set `SITE_URL` before the build.
 - A code where one axis is high and the other five are equal names all six stars as "brightest"
   (page and share image alike), because ties with the second are included.
 - `docs/figma-diagram/code.js` does not know about the share image and SEO files.
+- LCP is 3.2-3.3 s on mobile: preload fonts per language, and pass only the needed message groups
+  to `NextIntlClientProvider`, if it should go under 2.5 s.
+- Test the result page with a screen reader, and the site on a real phone and in Safari.
+- On a 360 px screen the pole star of the sky sits behind the hub's promise line.
+- Owner: review the new short texts in `uz` and `ru` (`Game.loading`, `sealShape`, `sealTurned`).

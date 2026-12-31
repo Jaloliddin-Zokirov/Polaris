@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { encode } from "@/engine/codec";
 import { useRouter } from "@/i18n/navigation";
 import type { World, WorldStory } from "@/worlds/types";
@@ -21,9 +22,19 @@ const ENTER = "transition duration-slow starting:translate-y-6 starting:opacity-
 export function GameRunner({ world, story }: GameRunnerProps) {
   const { game, send, hasMoved } = useGame(world);
   const router = useRouter();
+  const t = useTranslations("Game");
 
-  // The saved play is not read yet. This lasts a moment, so nothing is shown.
-  if (!game) return null;
+  // The saved play is not read yet. The line fades in late, so a fast device never shows it.
+  if (!game) {
+    return (
+      <p
+        role="status"
+        className="py-10 text-center text-star-muted transition delay-500 starting:opacity-0"
+      >
+        {t("loading")}
+      </p>
+    );
+  }
 
   const scene = world.scenes[game.sceneIndex];
 

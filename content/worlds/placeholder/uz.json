@@ -89,6 +89,8 @@
       "leave": "Yukni şundayligiça qoldiraman",
       "sealIntro": "Darvozada qorovul muhrlangan yorliqlarni uzatadi. Orasiga soxtasi aralaşgan. Mana haqiqiy muhr.",
       "trueSeal": "Haqiqiy muhr",
+      "sealShape": "Yulduz qirralari: {points}. Atrofidagi nuqtalar: {dots}.",
+      "sealTurned": "Yulduz burilgan.",
       "showSeals": "Yorliqlarni köriş",
       "round": "{number}-hovuç: ön ikki muhrdan bittasi soxta.",
       "seal": "{number}-yorliq",

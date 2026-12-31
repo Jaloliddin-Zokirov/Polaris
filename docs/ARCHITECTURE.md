@@ -54,6 +54,7 @@ src/
     modal.css                   enter and leave animation of the Modal
   i18n/                         locale config and helpers (next-intl)
   proxy.ts                      locale redirect, language cookie, hreflang headers
+e2e/                            Playwright tests of the built site (README.md: how to run)
 messages/                       UI strings: en.json, ru.json, uz.json
 content/
   worlds/<id>/                  story texts: en.json, ru.json, uz.json
@@ -65,7 +66,7 @@ scripts/
   fields-report.mjs             the sanity report printed by the build
   onet-files.mjs                O*NET version, download and CSV reading
   onet-data/                    downloaded O*NET files (git-ignored)
-docs/                           PLAN.md, ARCHITECTURE.md, DATA.md, STATUS.md, tickets/
+docs/                           PLAN.md, ARCHITECTURE.md, DATA.md, QA.md, STATUS.md, tickets/
 prototype/                      the original single-file Caravan game (reference only)
 ```
 
