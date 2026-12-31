@@ -192,6 +192,8 @@
       "leave": "Yukni şundayligiça qoldiraman",
       "sealIntro": "Oxirgi boj postida nazoratçi toylaringiz yorliqlarini qaytaradi. Orasiga soxta muhr aralaşgan. Mana haqiqiysi.",
       "trueSeal": "Haqiqiy muhr",
+      "sealShape": "Yulduz qirralari: {points}. Atrofidagi nuqtalar: {dots}.",
+      "sealTurned": "Yulduz burilgan.",
       "showSeals": "Yorliqlarni köriş",
       "round": "{number}-hovuç: ön ikki muhrdan bittasi soxta.",
       "seal": "{number}-yorliq",

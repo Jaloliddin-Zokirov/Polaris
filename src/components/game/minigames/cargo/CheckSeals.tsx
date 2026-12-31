@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { MiniGameTexts } from "@/worlds/types";
 import { fillText } from "../fillText";
+import { describeSeal } from "./describeSeal";
 import { SealRound } from "./SealRound";
 import { Seal } from "./Seal";
 import { FALSE_SEALS, SEALS_PER_ROUND, TRUE_SEAL } from "./seals";
@@ -25,6 +26,12 @@ export function CheckSeals({ texts, onDone }: CheckSealsProps) {
   const [found, setFound] = useState(0);
   const isLastRound = round === FALSE_SEALS.length - 1;
 
+  // The button that started the round is gone, so the focus moves to the round's question.
+  const questionRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (round >= 0) questionRef.current?.focus();
+  }, [round]);
+
   const nextRound = () => {
     setRound(round + 1);
     setFalsePlace(randomPlace());
@@ -41,20 +48,24 @@ export function CheckSeals({ texts, onDone }: CheckSealsProps) {
     <>
       {round < 0 ? (
         <>
-          <p>{texts.sealIntro}</p>
           <figure className="grid justify-items-center gap-2">
             <Seal {...TRUE_SEAL} />
-            <figcaption className="text-sm text-star-soft">{texts.trueSeal}</figcaption>
+            <figcaption className="text-sm text-star-soft">
+              {texts.trueSeal}
+              <span className="sr-only">. {describeSeal(texts, TRUE_SEAL)}</span>
+            </figcaption>
           </figure>
         </>
       ) : (
         <>
-          <p>{fillText(texts.round, { number: round + 1 })}</p>
+          <p ref={questionRef} tabIndex={-1} className="rounded-sm">
+            {fillText(texts.round, { number: round + 1 })}
+          </p>
           <SealRound
             falseSeal={FALSE_SEALS[round]}
             falsePlace={falsePlace}
             answer={answer}
-            sealLabel={texts.seal}
+            texts={texts}
             onPick={pick}
           />
           <p role="status">

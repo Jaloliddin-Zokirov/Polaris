@@ -13,7 +13,11 @@ export function Cargo({ texts, takeFocus, onComplete }: MiniGameProps<"cargo">) 
   const [departedWith, setDepartedWith] = useState<number | null>(null);
 
   return (
-    <SceneCard title={texts.title} text={texts.intro} takeFocus={takeFocus}>
+    <SceneCard
+      title={texts.title}
+      text={departedWith === null ? texts.intro : texts.sealIntro}
+      takeFocus={takeFocus}
+    >
       {departedWith === null ? (
         <BalanceLoads texts={texts} onDepart={setDepartedWith} onLeave={() => onComplete(0)} />
       ) : (

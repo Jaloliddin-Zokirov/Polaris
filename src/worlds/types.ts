@@ -113,6 +113,10 @@ export type MiniGameTexts = {
     leave: string;
     sealIntro: string;
     trueSeal: string;
+    // What a screen reader says about a seal. With {points} and {dots}.
+    sealShape: string;
+    // Added for a seal whose star is turned.
+    sealTurned: string;
     showSeals: string;
     round: string;
     seal: string;
