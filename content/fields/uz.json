@@ -1,0 +1,259 @@
+{
+  "health": {
+    "name": "Soğliqni saqlaş",
+    "description": "Ilk körikdan tuzalguniça odamlarning tanasi va salomatligiga qaraş.",
+    "occupations": {
+      "29-1141.00": "Hamşira",
+      "29-1215.00": "Oilaviy şifokor",
+      "29-1021.00": "Stomatolog",
+      "29-1051.00": "Farmatsevt",
+      "29-1123.00": "Fizioterapevt",
+      "29-2043.00": "Feldşer",
+      "31-1131.00": "Kiçik hamşira"
+    }
+  },
+  "education": {
+    "name": "Taʼlim",
+    "description": "Bolalar va kattalarga örganişda yordam beriş va ösişida yöl körsatiş.",
+    "occupations": {
+      "25-2021.00": "Boşlanğiç sinf öqituvçisi",
+      "25-2031.00": "Yuqori sinf öqituvçisi",
+      "25-2011.00": "Boğça tarbiyaçisi",
+      "25-2056.00": "Maxsus taʼlim öqituvçisi",
+      "21-1012.00": "Maktab va kasb maslahatçisi",
+      "25-9031.00": "Öquv dasturlari muallifi",
+      "25-4022.00": "Kutubxonaçi"
+    }
+  },
+  "social-care": {
+    "name": "Psixologik va ijtimoiy yordam",
+    "description": "Qiyin paytlarda odamlarni qöllaş va har kuni yordamga muhtojlarga qaraş.",
+    "occupations": {
+      "21-1021.00": "Bola va oila bilan işlovçi ijtimoiy xodim",
+      "21-1014.00": "Ruhiy salomatlik maslahatçisi",
+      "19-3033.00": "Klinik psixolog",
+      "21-1093.00": "Ijtimoiy xizmat yordamçisi",
+      "21-1015.00": "Reabilitatsiya maslahatçisi",
+      "39-9011.00": "Bola parvarişi xodimi",
+      "31-1122.00": "Parvarişçi"
+    }
+  },
+  "science": {
+    "name": "Fan va tadqiqot",
+    "description": "Dunyo qanday tuzilganini söraş va javob mustahkam bölguniça ğoyalarni sinaş.",
+    "occupations": {
+      "19-1029.04": "Biolog",
+      "19-2031.00": "Kimyogar",
+      "19-2012.00": "Fizik",
+      "19-2041.00": "Ekolog olim",
+      "19-1042.00": "Tibbiyot tadqiqotçisi",
+      "19-2042.00": "Geolog",
+      "15-2021.00": "Matematik"
+    }
+  },
+  "engineering": {
+    "name": "Muhandislik",
+    "description": "Haqiqiy dunyoda işlaşi şart bölgan maşina, inşoot va tizimlarni loyihalaş.",
+    "occupations": {
+      "17-2141.00": "Mexanik muhandis",
+      "17-2051.00": "Quruvçi muhandis",
+      "17-2071.00": "Elektr muhandisi",
+      "17-2011.00": "Aviakosmik muhandis",
+      "17-2041.00": "Kimyo muhandisi",
+      "17-2112.00": "Sanoat muhandisi"
+    }
+  },
+  "software-data": {
+    "name": "Dasturlar va maʼlumotlar",
+    "description": "Dastur tuziş, kompyuter tizimlarini işlatib turiş va maʼlumotlardan javob topiş.",
+    "occupations": {
+      "15-1252.00": "Dasturçi",
+      "15-1254.00": "Veb-dasturçi",
+      "15-2051.00": "Maʼlumotlar olimi",
+      "15-1212.00": "Axborot xavfsizligi mutaxassisi",
+      "15-1244.00": "Tarmoq va server administratori",
+      "15-1232.00": "IT yordam mutaxassisi",
+      "15-1211.00": "Tizim tahlilçisi"
+    }
+  },
+  "construction": {
+    "name": "Quriliş",
+    "description": "Bino, yöl va ularning içidagi hamma narsani qöl va oğir texnika bilan barpo etiş.",
+    "occupations": {
+      "47-2031.00": "Duradgor",
+      "47-2111.00": "Elektrik",
+      "47-2152.00": "Santexnik",
+      "47-2061.00": "Quriliş işçisi",
+      "47-2073.00": "Quriliş texnikasi haydovçisi",
+      "47-2021.00": "Ğişt teruvçi",
+      "11-9021.00": "Quriliş boşqaruvçisi"
+    }
+  },
+  "trades": {
+    "name": "Taʼmirlaş va hunarlar",
+    "description": "Mohir qöllar va töğri asbob bilan buyum yasaş, tuzatiş va sozlab turiş.",
+    "occupations": {
+      "49-3023.00": "Avtomexanik",
+      "51-4121.00": "Payvandçi",
+      "51-4041.00": "Tokar-frezerçi",
+      "49-9021.00": "Isitiş va sovitiş ustasi",
+      "49-9041.00": "Sanoat uskunalari mexanigi",
+      "49-9071.00": "Taʼmirlaş ustasi",
+      "51-6052.00": "Tikuvçi"
+    }
+  },
+  "nature": {
+    "name": "Dehqonçilik, hayvonlar va tabiat",
+    "description": "Oçiq havoda yer, ösimlik va hayvonlar bilan işlaş.",
+    "occupations": {
+      "11-9013.00": "Fermer",
+      "29-1131.00": "Veterinar",
+      "19-1032.00": "Örmonçi",
+      "45-2092.00": "Dala va issiqxona işçisi",
+      "45-2093.00": "Çorvaçilik işçisi",
+      "37-3011.00": "Boğbon va landşaft ustasi",
+      "19-1023.00": "Yovvoyi tabiat biologi"
+    }
+  },
+  "transport": {
+    "name": "Transport va logistika",
+    "description": "Odam va yukni yöl, temiryöl, dengiz va havo orqali xavfsiz yetkaziş.",
+    "occupations": {
+      "53-3032.00": "Yuk maşinasi haydovçisi",
+      "53-2011.00": "Fuqaro aviatsiyasi uçuvçisi",
+      "53-2021.00": "Aviadispetçer",
+      "53-4011.00": "Poyezd maşinisti",
+      "53-5021.00": "Kema kapitani",
+      "53-3052.00": "Avtobus haydovçisi",
+      "13-1081.00": "Logistika mutaxassisi"
+    }
+  },
+  "design": {
+    "name": "Dizayn",
+    "description": "Logotipdan binogaça — narsalarning körinişi, hissi va işlaşini şakllantiriş.",
+    "occupations": {
+      "27-1024.00": "Grafik dizayner",
+      "27-1025.00": "Interyer dizayneri",
+      "27-1022.00": "Kiyim dizayneri",
+      "17-1011.00": "Meʼmor",
+      "27-1021.00": "Sanoat dizayneri",
+      "15-1255.00": "Veb va ilova interfeysi dizayneri",
+      "27-1014.00": "Animator va vizual effektlar ustasi"
+    }
+  },
+  "media": {
+    "name": "Media va ijodiy yozuv",
+    "description": "Voqea va hikoyalarni topib, söz, surat va video bilan yetkaziş.",
+    "occupations": {
+      "27-3023.00": "Jurnalist",
+      "27-3041.00": "Muharrir",
+      "27-3043.00": "Yozuvçi",
+      "27-4021.00": "Fotograf",
+      "27-4032.00": "Video montajçi",
+      "27-3091.00": "Tarjimon",
+      "27-3031.00": "Jamoatçilik bilan aloqalar mutaxassisi"
+    }
+  },
+  "performing-arts": {
+    "name": "Sahna sanʼati",
+    "description": "Musiqa, teatr, kino va raqsni tomoşabinga yetkaziş.",
+    "occupations": {
+      "27-2011.00": "Aktyor",
+      "27-2042.00": "Musiqaçi va xonanda",
+      "27-2031.00": "Raqqos",
+      "27-2012.00": "Kino va teatr rejissyori",
+      "27-2041.00": "Bastakor va musiqa rahbari",
+      "27-2032.00": "Baletmeyster"
+    }
+  },
+  "business": {
+    "name": "Biznes va boşqaruv",
+    "description": "Taşkilotlarni yuritiş: yönaliş belgilaş, odamlarga boşçilik qiliş va loyihalarni yakunlaş.",
+    "occupations": {
+      "11-1021.00": "Operatsion menejer",
+      "11-1011.00": "Boş direktor",
+      "13-1111.00": "Boşqaruv maslahatçisi",
+      "13-1071.00": "Kadrlar mutaxassisi",
+      "13-1082.00": "Loyiha menejeri",
+      "11-3121.00": "Kadrlar bölimi rahbari"
+    }
+  },
+  "sales-marketing": {
+    "name": "Savdo va marketing",
+    "description": "Odamlar nimani xohlaşini tuşunib, ularni mahsulot yoki ğoyani tanlaşga köndiriş.",
+    "occupations": {
+      "41-2031.00": "Sotuvçi-maslahatçi",
+      "41-4012.00": "Savdo vakili",
+      "11-2021.00": "Marketing menejeri",
+      "13-1161.00": "Bozor tahlilçisi",
+      "41-9022.00": "Köçmas mulk agenti",
+      "11-2022.00": "Savdo menejeri",
+      "41-3011.00": "Reklama sotuvi agenti"
+    }
+  },
+  "finance": {
+    "name": "Moliya va buxgalteriya",
+    "description": "Pulni tartibda saqlaş: sanaş, tekşiriş, rejalaş va maslahat beriş.",
+    "occupations": {
+      "13-2011.00": "Buxgalter",
+      "13-2051.00": "Moliyaviy tahlilçi",
+      "13-2052.00": "Şaxsiy moliya maslahatçisi",
+      "13-2072.00": "Kredit mutaxassisi",
+      "43-3031.00": "Hisobçi",
+      "15-2011.00": "Aktuariy",
+      "43-3071.00": "Bank kassiri"
+    }
+  },
+  "law-public": {
+    "name": "Huquq va davlat xizmati",
+    "description": "Qoidalar tuziş, ularni adolatli qöllaş va jamiyatning umumiy xizmatlarini yuritiş.",
+    "occupations": {
+      "23-1011.00": "Advokat",
+      "23-1023.00": "Sudya",
+      "23-2011.00": "Yurist yordamçisi",
+      "19-3051.00": "Şaharsozlik rejalovçisi",
+      "13-1041.00": "Komplaens mutaxassisi",
+      "19-3094.00": "Siyosatşunos",
+      "13-2081.00": "Soliq inspektori"
+    }
+  },
+  "safety": {
+    "name": "Xavfsizlik va favqulodda xizmatlar",
+    "description": "Odamlarni himoya qiliş va biror işkal çiqqanda yordamga keliş.",
+    "occupations": {
+      "33-3051.00": "Politsiya xodimi",
+      "33-2011.00": "Ört öçiruvçi",
+      "33-3021.00": "Tergovçi",
+      "33-9032.00": "Qöriqçi",
+      "33-3012.00": "Qamoqxona nazoratçisi",
+      "43-5031.00": "Tez yordam dispetçeri",
+      "33-9092.00": "Qutqaruvçi"
+    }
+  },
+  "hospitality": {
+    "name": "Mehmondöstlik, taom va sayohat",
+    "description": "Mehmonlar özini yaxşi his qilişi uçun ularni ovqatlantiriş, kutib oliş va boşlab yuriş.",
+    "occupations": {
+      "35-1011.00": "Boş oşpaz",
+      "35-2014.00": "Restoran oşpazi",
+      "35-3031.00": "Ofitsiant",
+      "11-9081.00": "Mehmonxona boşqaruvçisi",
+      "43-4081.00": "Mehmonxona administratori",
+      "39-7011.00": "Gid",
+      "51-3011.00": "Novvoy",
+      "53-2031.00": "Styuard"
+    }
+  },
+  "sports": {
+    "name": "Sport va fitnes",
+    "description": "Musobaqalaşiş, murabbiylik va odamlarga faol hamda baquvvat bölişda yordam beriş.",
+    "occupations": {
+      "27-2021.00": "Sportçi",
+      "27-2022.00": "Murabbiy",
+      "39-9031.00": "Fitnes treneri",
+      "27-2023.00": "Hakam",
+      "29-9091.00": "Sport jarohatlari mutaxassisi",
+      "39-9032.00": "Dam oliş maşğulotlari taşkilotçisi"
+    }
+  }
+}

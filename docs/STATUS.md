@@ -2,7 +2,7 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** T12 (after the owner reviews T11)
+**Next ticket:** T13 (after the owner reviews T12)
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
@@ -16,8 +16,8 @@ Updated at the end of every ticket. A new chat reads this file first, then its o
 | T08 | Mini-games II (emblem, conversation, bargain) | Sonnet 5.6 / high | done |
 | T09 | Caravan world | Fable 5.2 / high | done |
 | T10 | Result experience | Fable 5.2 / high | done |
-| T11 | Hub and About pages | Sonnet 5.6 / high | in review |
-| T12 | Translations (uz, ru) | Sonnet 5.6 / medium | todo |
+| T11 | Hub and About pages | Sonnet 5.6 / high | done |
+| T12 | Translations (uz, ru) | Sonnet 5.6 / medium | in review |
 | T13 | Share card and SEO | Sonnet 5.6 / medium | todo |
 | T14 | QA, accessibility, performance | Sonnet 5.6 / medium | todo |
 | T15 | Deploy guide and README | Haiku 5.5 / low | todo |
@@ -132,6 +132,11 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   the languages show as EN, UZ, RU.
 - 2026-12-31 — T11: "who made it" links to the owner's portfolio, https://jzzdev.uz. The owner wants no
   name and no GitHub link on the site.
+- 2026-12-31 — T12: Uzbek axis names: Usta, Izlovçi, Ijodkor, Hamdard, Yetakçi, Tartibçi.
+- 2026-12-31 — T12: the O\*NET attribution stays in its English licence wording, after a translated
+  introduction, in `uz` and `ru`.
+- 2026-12-31 — T12: lists are written with `useListFormat` (`src/i18n/`), not the browser's list
+  format: Chrome has no Uzbek data, and Russian "unit" lists lost their commas.
 
 ## Deviations from the plan
 
@@ -220,6 +225,13 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   `Common.comingSoon` were removed because nothing uses them now.
 - 2026-12-31, T11: screenshots and the flow hub -> game -> hub were checked with a headless Chrome
   script at 360 px and 1280 px against a production build. No real phone was used.
+- 2026-12-31, T12: additions the ticket did not list: `src/i18n/useListFormat.ts`, a test against the
+  dotted capital İ in Uzbek (the placeholder world had it), and a layout fix in the game's top bar
+  (the Uzbek "Start over" pushed the page 17 px wide).
+- 2026-12-31, T12: both languages were played to the result by a headless Chrome script at 360 px
+  that checked every step for overflow and English words. No person played them, and no real phone
+  was used. The coppersmith's box was opened or given back by trial, so not every text of it was
+  necessarily on screen.
 
 ## Follow-ups noticed but not done
 
@@ -227,7 +239,6 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   of `eslint-config-next` only declare ESLint 9. Lint works; revisit when they update.
 - `prototype/.kalit/` holds the answer key of the Caravan test. Resolved: it is in `.gitignore`.
 - No localized 404 page yet: an unknown address shows the Next.js default.
-- T12: add `content/fields/ru.json` and `uz.json`, and extend `src/data/fields.test.ts` to check them.
 - Owner: O\*NET asks developers who use the database to fill in an optional registration form
   (https://www.onetcenter.org/register). Not a licence condition.
 - When Motion is installed, keep its durations and easings equal to the tokens (one small file
@@ -239,27 +250,17 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   handfuls of seals instead of three (`cargo/`) and shorter arrival texts.
 - Owner or T14: ask two or three people after a play what they think the game was recording. This
   is the real version of the blind check (see Deviations, T09).
-- T12: `content/worlds/caravan/uz.json` and `ru.json`. The length rule of `caravan.test.ts` runs for
-  every language. Keep each axis free of a repeated verb or ending (`src/worlds/README.md`).
 - T14: in the loads mini-game the first instruction ("Pick a bale…") stays on screen during the
   seals part.
-- T12: review the Uzbek and Russian mini-game words of the placeholder world (T08 added many).
 - T14: the seals can only be told apart by sight. A screen reader user can leave them, but cannot
   earn their 2 points.
 - T14: `play/[world]` shows nothing for a moment while the saved game is read. If that is visible on a
   slow phone, add a skeleton.
-- T12: review the Uzbek and Russian `Common.close` and, if useful, the styleguide samples.
 - T14: both subsets (Latin, Cyrillic) of both fonts are preloaded for every language; preload per
   language if the Lighthouse score needs it. Also test reduced motion on a real device: here only the
   CSS rule was checked, the setting itself was not switched on.
 - Dev server: after a new CSS file is imported in `globals.css`, a running `npm run dev` may keep the
   old styles (Turbopack cache). Restarting it, or saving `globals.css` with a change, fixes it.
-- T12: translate the `Result` group of `messages/en.json` into `uz.json` and `ru.json`, then empty
-  `NOT_TRANSLATED_YET` in `src/i18n/messages.test.ts`. The six star names must stay short (they are
-  written inside the star map; about 9 letters fit at 360 px). The sentences of `Result.challenge`
-  must stay true for every play with a mini-game result of 3 or 4.
-- T12: the list of example jobs and "Coins, Water, and Trust" in the reveal are joined by the
-  browser's own list format, so check how they read in Uzbek and Russian.
 - T13: the share image can reuse `readResult` and `StarMap`. The page has no `noindex` and no
   description yet.
 - T14: every page sends all messages to the browser, now including the whole `Result` group. Pass
@@ -274,8 +275,6 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - A profile with a shape can still get "Faint match" for its second and third field (seen with
   Maker + Helper). It is honest, but the owner may prefer to show fewer cards in that case.
 - `docs/figma-diagram/code.js` was not updated with the new "Inside the result page" diagram.
-- T12: translate the `Hub`, `About` and `Site` groups and the caravan's `teaser`, then empty
-  `NOT_TRANSLATED_YET`. The O\*NET attribution sentence is licence wording: consider keeping it in
-  English under a translated introduction.
 - T13: the hub and About pages have no description or share image yet.
 - T14: on a 360 px screen the pole star of the sky sits close behind the hub's promise line.
+- Owner: review the Uzbek and Russian texts (T12).

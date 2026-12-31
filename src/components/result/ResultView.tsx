@@ -1,4 +1,5 @@
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useListFormat } from "@/i18n/useListFormat";
 import { FIELD_FAMILIES } from "@/engine/matching";
 import { AXES, type Axis } from "@/engine/types";
 import type { WorldStory } from "@/worlds/types";
@@ -27,7 +28,7 @@ type ResultViewProps = {
 // parts that depend on who is looking (ViewerBanner, ShareActions, NextSteps) run in the browser.
 export function ResultView({ result, story, fieldNames }: ResultViewProps) {
   const t = useTranslations("Result");
-  const format = useFormatter();
+  const formatList = useListFormat();
   const { world, totals, brightest, isFlat } = result;
 
   const starNames = Object.fromEntries(
@@ -35,7 +36,7 @@ export function ResultView({ result, story, fieldNames }: ResultViewProps) {
   ) as Record<Axis, string>;
   const mapLabel = isFlat
     ? t("sky.mapLabelEven")
-    : t("sky.mapLabel", { stars: format.list(brightest.map((axis) => starNames[axis])) });
+    : t("sky.mapLabel", { stars: formatList(brightest.map((axis) => starNames[axis])) });
 
   return (
     <div className="grid gap-12">

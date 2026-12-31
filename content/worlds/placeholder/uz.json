@@ -53,12 +53,12 @@
       "lever": "{number}-dastak",
       "lit": "Yonib turgan çiroqlar: {total} tadan {on} tasi",
       "leave": "Qutini qaytarib beraman",
-      "opened": "Qopqoq şiq etib oçildi. İçida yana bir quti bor, bunisi töqqiz tugmali.",
+      "opened": "Qopqoq şiq etib oçildi. Içida yana bir quti bor, bunisi töqqiz tugmali.",
       "tryMore": "Buni ham oçib köraman",
       "enough": "Yetar, yölga tuşamiz",
       "gridIntro": "Töqqizta çiroq. Har bir tugma özini va qöşnilarini özgartiradi. Hammasini yoqing.",
       "cell": "{number}-tugma",
-      "solved": "Töqqizalasi yondi. İçidan misgarning öz tamğasi çiqdi: ustaxonada doim aziz mehmonsiz.",
+      "solved": "Töqqizalasi yondi. Içidan misgarning öz tamğasi çiqdi: ustaxonada doim aziz mehmonsiz.",
       "continue": "Davom etiş"
     },
     "ledger": {
@@ -133,10 +133,10 @@
       "reply1a": "«Etigingni qayta boğlab, suv iç. Ötib ketadi».",
       "answer1a": "«Balki. Mayli». Dana etigiga qöl çözadi.",
       "reply1b": "«Uzun kun böldi. Eng qiyini nima?»",
-      "answer1b": "«Aslida oyoq emas. İkkovingizni sekinlatyapman, deb öylayveraman».",
+      "answer1b": "«Aslida oyoq emas. Ikkovingizni sekinlatyapman, deb öylayveraman».",
       "reply1c": "«Qani, darvoza yaqin! Töxtamaymiz».",
       "answer1c": "«Senga aytişga oson». Dana kulişga urinadi.",
-      "line2": "«İkkovingiz yengil yurasiz. Men doim oxirida qolaman».",
+      "line2": "«Ikkovingiz yengil yurasiz. Men doim oxirida qolaman».",
       "reply2a": "«Ertaga oldinda yur, qadamingga moslaşamiz».",
       "answer2a": "«Bölişi mumkin. Urinib köraman».",
       "reply2b": "«Oxirgimi, birinçimi, keçki oş hammaga barobar».",
@@ -171,7 +171,7 @@
       "accept": "{price} tangaga kelişaman",
       "push": "Nega qimmatroq turişini körsataman",
       "raised": "Yölovçi çiroqning misi bilan şişasiga qaraydi: «Mayli, {price}».",
-      "sold": "Çiroq {price} tangaga sotildi. İkkalangiz ham rozi bölib yölga tuşasiz.",
+      "sold": "Çiroq {price} tangaga sotildi. Ikkalangiz ham rozi bölib yölga tuşasiz.",
       "leave": "Çiroq özimda qoladi",
       "continue": "Davom etiş"
     }

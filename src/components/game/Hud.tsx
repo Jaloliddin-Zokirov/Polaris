@@ -41,7 +41,7 @@ export function Hud({ world, story, game, onRestart }: HudProps) {
           </p>
         </div>
       )}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3">
         <ProgressDots
           total={total}
           current={current}

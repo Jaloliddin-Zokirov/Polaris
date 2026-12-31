@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useListFormat } from "@/i18n/useListFormat";
 import { Button } from "@/components/ui/Button";
 import { ProgressDots } from "@/components/ui/ProgressDots";
 
@@ -26,7 +27,7 @@ const ENTER = "transition duration-slow starting:translate-y-6 starting:opacity-
 // nothing advances by itself, and "Skip" leads straight to the result.
 export function Reveal({ supplies, onDone }: RevealProps) {
   const t = useTranslations("Result.reveal");
-  const format = useFormatter();
+  const formatList = useListFormat();
   const [index, setIndex] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const part = PARTS[index];
@@ -50,9 +51,7 @@ export function Reveal({ supplies, onDone }: RevealProps) {
         <h1 ref={titleRef} tabIndex={-1} className="rounded-sm text-3xl">
           {t(part.title)}
         </h1>
-        <p className="text-lg">
-          {t(part.text, { supplies: format.list(supplies, { type: "conjunction" }) })}
-        </p>
+        <p className="text-lg">{t(part.text, { supplies: formatList(supplies) })}</p>
       </div>
 
       {/* Tall enough for both buttons, so the main one does not move when "Skip" goes away. */}
