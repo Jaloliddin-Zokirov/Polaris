@@ -115,6 +115,7 @@
       "title": "Your brightest stars",
       "text": "These came forward most often when you had to choose.",
       "picked": "It was on offer in {offered} decisions. You made time for it in {picked} of them{first, plural, =0 {.} one {, once as your very first move.} =2 {, twice as your very first move.} other {, # times as your very first move.}}",
+      "pickedAlwaysFirst": "It was on offer in {offered} decisions. You made time for it in {picked} of them, every time as your very first move.",
       "actions": "From your journey"
     },
     "challenge": {
@@ -256,5 +257,10 @@
     "brightest": "Brightest stars",
     "field": "Closest kind of work",
     "invite": "What would yours look like?"
+  },
+  "NotFound": {
+    "title": "This page is not on the map",
+    "text": "The address may be mistyped, or the page may have moved.",
+    "home": "Choose a world"
   }
 }

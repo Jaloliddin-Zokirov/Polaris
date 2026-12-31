@@ -173,6 +173,8 @@
       "accept": "{price} tangaga kelişaman",
       "push": "Nega qimmatroq turişini körsataman",
       "raised": "Yölovçi çiroqning misi bilan şişasiga qaraydi: «Mayli, {price}».",
+      "pushAgain": "Yana biroz savdolaşiş",
+      "final": "Savdogar kulib, ikki qölini kötaradi: «{price}, bir tanga ham ortiq emas».",
       "sold": "Çiroq {price} tangaga sotildi. Ikkalangiz ham rozi bölib yölga tuşasiz.",
       "leave": "Çiroq özimda qoladi",
       "continue": "Davom etiş"

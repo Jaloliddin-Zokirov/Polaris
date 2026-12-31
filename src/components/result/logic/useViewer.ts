@@ -31,7 +31,11 @@ function createViewerStore(world: World, code: string) {
   const listeners = new Set<() => void>();
 
   return {
+    // Runs when the page appears, also when Next.js shows a kept page again after a navigation.
+    // By then the player may have started a new journey, and the result is no longer theirs.
     subscribe(listener: () => void) {
+      const current = readViewer(world, code);
+      if (viewer && viewer.isOwner !== current.isOwner) viewer = current;
       listeners.add(listener);
       return () => void listeners.delete(listener);
     },

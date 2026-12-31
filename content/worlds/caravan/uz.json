@@ -20,13 +20,13 @@
       "text": "Quyoş şahar devoridan körinişi bilan karvon yölga çiqadi. Tuyalar yuk ostida pişqiradi, odamlaringizning yarmi hali esnayapti.",
       "options": {
         "girths": "Saf boylab yurib, har bir ayil va tugunni öz qölingiz bilan tortasiz.",
-        "speech": "Hammani yiğib, yölga işqiboz qiladigan bir neça oğiz söz aytasiz.",
+        "speech": "Hammani yiğib, ularni yölga ruhlantiradigan bir neça oğiz söz aytasiz.",
         "tally": "Röyxat bilan safni aylanib, har bir toy, meş va jonivorni belgilaysiz."
       }
     },
     "campfire": {
       "title": "Birinçi keça",
-      "text": "Şahar çiroqlari körinmay qoldi. Gulxan yoqildi, şamol turyapti, hali heç kim uxlagisi kelmaydi.",
+      "text": "Şahar çiroqlari körinmay qoldi. Gulxan yoqildi, şamol turyapti, hali heç kimning uxlagisi yöq.",
       "options": {
         "tale": "Davradagilarning har biriga rol berib, yöl-yölakay ertak töqiysiz.",
         "newcomers": "Uç yangi hamroh yoniga ötirib, birinçi kun qanday ötganini söraysiz.",
@@ -41,14 +41,14 @@
       "title": "Jizzax bozori",
       "text": "Tuşgaça şu yerdasiz. Rastalardan zira va issiq non hidi keladi, har tomondan kimdir sizni çaqiradi.",
       "options": {
-        "prices": "Rastama-rasta yurib, har ziravor qayerda ösişini sörab, narx sirini tuşunasiz.",
-        "stall": "Öz rastangizning rangi, balandligi va çiroğini ötganlar sekinlaydigan qilasiz.",
-        "spice": "Bu yerda heç kim bilmaydigan ziravordan bir qop olib, şarqda sotişga tikasiz."
+        "prices": "Rastama-rasta yurib, har ziravor qayerda ösişini sörab, narxlar nega har xilligini tuşunasiz.",
+        "stall": "Rastangiz rangi, balandligi va çiroğini ötganlar qadamini sekinlatadigan qilib özgartirasiz.",
+        "spice": "Bu yerda heç kim bilmaydigan ziravordan bir qop olib, uni şarqda sotişga tavakkal qilasiz."
       }
     },
     "wheel": {
       "title": "Ğiçirlayotgan ğildirak",
-      "text": "Şarqqa ketayotgan yölda yuk aravasining ğildiragi ğiçirlay boşladi. Saf sekinlaşib, odamlar ğöldiray boşladi. Qoronği tuşişiga bir soat bor.",
+      "text": "Şarqqa ketayotgan yölda yuk aravasining ğildiragi ğiçirlay boşladi. Saf sekinlaşib, odamlar noliy boşladi. Qoronği tuşişiga bir soat bor.",
       "options": {
         "hub": "Ğildirakni yeçib, göpçagiga yoğ tiqasiz va çivini joyiga qoqasiz.",
         "listen": "Arava yonida bir çaqirim yurib, aylanayotgan ğildirakka quloq tutasiz.",
@@ -86,8 +86,8 @@
       "text": "Bugun savdo yaxşi ötdi. Hovli tinç, çiroqlar yoqilgan, uyqugaça yana bir soat bor.",
       "options": {
         "wall": "Har bir yölovçi iz qoldiradigan hovli devoriga karvon belgisini çizasiz.",
-        "scales": "Salimga tarozi öqişni örgatasiz, bozorda uni heç kim aldolmasin.",
-        "storeroom": "Omborni har toyning öz joyi bölib, qoronğida ham topiladigan qilasiz."
+        "scales": "Salimga tarozi öqişni örgatasiz, bozorda uni heç kim alday olmasin.",
+        "storeroom": "Omborni qayta terasiz: har toyning öz joyi bölsin va qoronğida ham topilsin."
       }
     },
     "margilan": {
@@ -99,7 +99,7 @@
       "text": "Marğilon töquvçilari Koşğarda sotişga sizga ön toy ipak işonib topşiradi. Tuyalar tayyor bölguniça ular bilan ustaxonada ötirasiz.",
       "options": {
         "credit": "Ön emas, yigirma toy berişga köndirasiz: pulini qaytişda tölaysiz.",
-        "inspect": "Har toyni yoruğga tutib, uzunligi, töqilişi va nuqsonini yozasiz.",
+        "inspect": "Har toyni yoruğga tutib, uzunligi, töqilişi va nuqsonini daftarga yozasiz.",
         "pattern": "Ular bilan heç bir bozor körmagan naqş va rang juftligini öylab topasiz."
       }
     },
@@ -113,7 +113,7 @@
       "options": {
         "boards": "Arqonga boğlanib, suv ustiga emaklaysiz va çirik taxtani almaştirasiz.",
         "fearful": "Balandlikdan qörqqanlar yonida qolib, ularni bittalab olib ötasiz.",
-        "deal": "Narigi karvon boşi bilan kim avval ötişi va arqon berişini kelişasiz."
+        "deal": "Narigi karvonboşi bilan kim avval ötişi va kim arqon berişini kelişasiz."
       }
     },
     "pass": {
@@ -148,7 +148,7 @@
       "edge": "Hoşiya",
       "colourIndigo": "Nilrang",
       "colourCrimson": "Qirmizi",
-      "colourSaffron": "Zafaron",
+      "colourSaffron": "Zaʼfaron",
       "colourEmerald": "Zumrad",
       "colourIvory": "Fil suyagi rangi",
       "colourBlack": "Qora",
@@ -160,7 +160,7 @@
       "symbolLeaf": "Barg",
       "edgeNone": "Oddiy",
       "edgeFrame": "Ramka",
-      "edgeBands": "Yöllar",
+      "edgeBands": "Yöl-yöl",
       "raise": "Bayroqni kötariş",
       "keepPlain": "Oddiy bayroq bilan ketaman"
     },
@@ -222,7 +222,7 @@
       "line1": "Salim boşqalardan çetda, ipak parçasini qölida aylantirib ötiribdi. «Buni onamga bera olarmikanman?»",
       "reply1a": "«Berasan. Ovqatlanib uxla, ötib ketadi».",
       "answer1a": "«Balki». U ipakni taxlab qöyadi.",
-      "reply1b": "«Sovğani juda uzoqqa olib kelyapsan. Nega şubhalanyapsan?»",
+      "reply1b": "«Sovğani juda uzoqqa olib boryapsan. Nega şubhalanyapsan?»",
       "answer1b": "«Dovon. Hamma uni past ovozda gapiradi. Men hatto qor körmaganman».",
       "reply1c": "«Albatta berasan! Koşğar körinib qoldi».",
       "answer1c": "«Yana ön ikki kunlik yöl», — deydi u, lekin jilmayişga urinadi.",
@@ -261,6 +261,8 @@
       "accept": "{price} tangaga qöl beriş",
       "push": "Nega qimmatroqligini körsatiş",
       "raised": "Savdogar silliq va tekis varaqni quyoşga tutadi: «Mayli, {price}».",
+      "pushAgain": "Yana biroz savdolaşiş",
+      "final": "Savdogar kulib, ikki qölini kötaradi: «{price}, bir tanga ham ortiq emas».",
       "sold": "{price} tangaga sotildi. Qöl berişib, ikkalangiz ham rozi ayrilasiz.",
       "leave": "Qoğoz özimda qoladi",
       "continue": "Davom etiş"

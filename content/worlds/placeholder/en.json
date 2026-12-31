@@ -173,6 +173,8 @@
       "accept": "Shake hands on {price}",
       "push": "Show why it is worth more",
       "raised": "The traveller turns the lantern over, looking at the brass and the glass: “All right, {price}.”",
+      "pushAgain": "Hold out a little longer",
+      "final": "The merchant laughs and throws up both hands: “{price}, and not a coin more.”",
       "sold": "Sold for {price} coins. You both go on your way content.",
       "leave": "Keep the lantern",
       "continue": "Continue"

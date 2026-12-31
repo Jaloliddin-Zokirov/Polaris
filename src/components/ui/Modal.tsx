@@ -34,6 +34,15 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
+  // Next.js keeps a page it has navigated away from, hidden. A dialog left open there would still
+  // cover the next page and stop it from scrolling, so the dialog closes when its page is hidden.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    return () => {
+      if (dialog?.open) dialog.close();
+    };
+  }, []);
+
   return (
     <dialog
       ref={dialogRef}

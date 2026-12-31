@@ -19,7 +19,12 @@ export function Cargo({ texts, takeFocus, onComplete }: MiniGameProps<"cargo">) 
       takeFocus={takeFocus}
     >
       {departedWith === null ? (
-        <BalanceLoads texts={texts} onDepart={setDepartedWith} onLeave={() => onComplete(0)} />
+        <BalanceLoads
+          texts={texts}
+          onDepart={setDepartedWith}
+          // Leaving keeps what the balance earned; the seals were not looked at.
+          onLeave={(difference) => onComplete(scoreCargo({ difference, sealsFound: 0 }))}
+        />
       ) : (
         <CheckSeals
           texts={texts}

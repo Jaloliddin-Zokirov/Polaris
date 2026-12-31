@@ -199,6 +199,8 @@ export type MiniGameTexts = {
     accept: string;
     push: string;
     raised: string;
+    pushAgain: string;
+    final: string;
     sold: string;
     leave: string;
     continue: string;

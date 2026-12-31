@@ -86,7 +86,9 @@ const PLAYERS: Record<string, (page: Page) => Promise<void>> = {
       if (START_PLACES[bale] === load) continue;
       const name = games.cargo.bale.replace("{weight}", String(WEIGHTS[bale]));
       await press(page, button(page, name).first());
-      await press(page, button(page, games.cargo.moveHere).nth(load));
+      // Each "Move here" button also names its load.
+      const loadName = games.cargo.load.replace("{number}", String(load + 1));
+      await press(page, button(page, `${games.cargo.moveHere}: ${loadName}`));
     }
     await press(page, button(page, games.cargo.depart));
     await press(page, button(page, games.cargo.showSeals));

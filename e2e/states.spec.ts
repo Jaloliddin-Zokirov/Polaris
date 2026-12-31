@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { playStep, playToResult } from "./play";
 import { uiTexts } from "./texts";
 
-const { Result, Game } = uiTexts("en");
+const { Result, Game, NotFound } = uiTexts("en");
 
 test("a broken result code gets a friendly page", async ({ page }) => {
   await page.goto("/en/r/ABC");
@@ -11,9 +11,17 @@ test("a broken result code gets a friendly page", async ({ page }) => {
   await expect(page.getByText(Result.invalid["wrong-length"])).toBeVisible();
 });
 
-test("an unknown world is a 404", async ({ page }) => {
+// Only the page is checked here, not the status code: the game page streams, so under load its
+// first bytes can leave before the world is looked up, and the code is then 200.
+test("an unknown world gets the not-found page", async ({ page }) => {
   await page.goto("/en/play/nowhere");
-  await expect(page.getByText("404")).toBeVisible();
+  await expect(page.getByRole("heading", { name: NotFound.title })).toBeVisible();
+});
+
+test("an unknown address gets the site's own page, in its language", async ({ page }) => {
+  const response = await page.goto("/uz/no-such-page");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: uiTexts("uz").NotFound.title })).toBeVisible();
 });
 
 test("the game can be played with storage blocked", async ({ page }) => {

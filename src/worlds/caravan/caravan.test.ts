@@ -10,7 +10,7 @@ import { scoreAnswers } from "@/engine/scoring";
 import { createRandom, favouriteAnswers, randomAnswers, topAxes } from "@/engine/simulation";
 import { AXES, type Answers, type Axis } from "@/engine/types";
 import { routing } from "@/i18n/routing";
-import { loadStory } from "../loadStory";
+import { loadStoryFile } from "../loadStory";
 import type { Scene, TriadScene } from "../types";
 import { caravanWorld as world } from "./world";
 
@@ -124,7 +124,7 @@ describe("the counters", () => {
 
 describe.each(routing.locales)("the texts in %s", (locale) => {
   it("write the three actions of a scene at a similar length", async () => {
-    const story = await loadStory(world.id, locale);
+    const story = await loadStoryFile(world.id, locale);
 
     for (const scene of triadScenes) {
       const texts = story.scenes[scene.id].options ?? {};

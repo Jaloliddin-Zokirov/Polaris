@@ -40,8 +40,11 @@ export function ShareActions({ code }: { code: string }) {
   async function shareLink() {
     try {
       await navigator.share({ text: t("shareText"), url: currentLink() });
-    } catch {
-      // The player closed the share sheet. Nothing to do.
+    } catch (error) {
+      // The player closed the share sheet: nothing to do. Any other failure (an embedded browser
+      // that refuses to share) falls back to copying the link.
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      await copyLink();
     }
   }
 

@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 import { allLit, flip, GRID_SIDE, gridTargets, LEVERS } from "./puzzles";
 import { scoreRepair } from "./scoreRepair";
 
-const nothing = { presses: 0, openedFirst: false, tookSecond: false, openedSecond: false };
+const nothing = {
+  presses: 0,
+  openedFirst: false,
+  tookSecond: false,
+  secondPresses: 0,
+  openedSecond: false,
+};
 
 describe("scoreRepair", () => {
   it("gives 0 for leaving without a real try", () => {
@@ -19,6 +25,12 @@ describe("scoreRepair", () => {
     expect(scoreRepair(opened)).toBe(2);
     expect(scoreRepair({ ...opened, tookSecond: true })).toBe(3);
     expect(scoreRepair({ ...opened, tookSecond: true, openedSecond: true })).toBe(4);
+  });
+
+  it("rewards a real try at the second box, even when it stays shut", () => {
+    const second = { ...nothing, presses: 2, openedFirst: true, tookSecond: true };
+    expect(scoreRepair({ ...second, secondPresses: 8 })).toBe(3);
+    expect(scoreRepair({ ...second, secondPresses: 9 })).toBe(4);
   });
 });
 

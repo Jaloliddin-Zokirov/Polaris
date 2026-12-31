@@ -35,7 +35,7 @@
       },
       "island": {
         "title": "Orol",
-        "text": "Sizlarni birga qirğoqqa çiqarib taşladi. Avval nima qurilişini özingiz hal qilasiz."
+        "text": "Tölqin hammangizni birga qirğoqqa çiqarib taşladi. Avval nima qurilişini özingiz hal qilasiz."
       }
     }
   },
@@ -66,11 +66,11 @@
     "reveal": {
       "progress": "{total} qismdan {current}-qism",
       "title1": "Yöl şu yerda tugadi.",
-      "text1": "U qayerga olib kelganini körişdan oldin biz sizdan yaşirgan bir narsa bor.",
+      "text1": "Yöl qayerga olib kelganini körişdan oldin tan olamiz: sizdan bir narsani yaşirgan edik.",
       "title2": "Gap zaxiralarda emas edi.",
       "text2": "{supplies} yöl davomida goh köpaydi, goh kamaydi. Ularning heç biri natijangizga kirmaydi.",
       "title3": "Biz qanday qaror qilişingizni kuzatdik.",
-      "text3": "Faqat ikkitasiga vaqt bölganda qaysi ikki işni tanladingiz. Keragidan ortiq qayerda qoldingiz. Mana, bundan nima körindi.",
+      "text3": "Faqat ikkitasiga vaqt yetganda qaysi ikki işni tanladingiz. Keragidan ortiq qayerda qoldingiz. Mana, bu nimani körsatdi.",
       "continue": "Davom etiş",
       "show": "Körsating",
       "skip": "Ötkazib yuboriş"
@@ -114,14 +114,15 @@
     "brightest": {
       "title": "Eng yorqin yulduzlaringiz",
       "text": "Tanlaş kerak bölganda aynan şular köproq oldinga çiqdi.",
-      "picked": "Bu yönaliş {offered} ta qarorda taklif qilindi. Siz unga {picked} tasida vaqt ajratdingiz{first, plural, =0 {.} =1 {, bir marta esa eng birinçi qadam qilib.} =2 {, ikki marta esa eng birinçi qadam qilib.} other {, # marta esa eng birinçi qadam qilib.}}",
+      "picked": "Bu yulduz {offered} ta qarorda uçradi. Siz unga {picked} tasida vaqt ajratdingiz{first, plural, =0 {.} =1 {, bir marta esa eng birinçi qadam qilib.} =2 {, ikki marta esa eng birinçi qadam qilib.} other {, # marta esa eng birinçi qadam qilib.}}",
+      "pickedAlwaysFirst": "Bu yulduz {offered} ta qarorda uçradi. Siz unga {picked} tasida vaqt ajratdingiz, har safar eng birinçi qadam qilib.",
       "actions": "Safaringizdan"
     },
     "challenge": {
       "repair": "«{title}» sinovida qutini oçdingiz va keyin qiyinroğini söradingiz.",
       "ledger": "«{title}» sinovida keragidan bitta ortiq qatorni ham zimmangizga oldingiz.",
       "cargo": "«{title}» sinovida yukni puxta taqsimladingiz va tekşirişga ham qoldingiz.",
-      "emblem": "«{title}» işida ular yetarli darajada yaxşi bölgandan keyin ham bezagingiz ustida işladingiz.",
+      "emblem": "«{title}» işida bezagingiz yetarliça yaxşi bölganidan keyin ham uning ustida işlaşda davom etdingiz.",
       "conversation": "«{title}» suhbatida ötib ketişingiz mumkin edi, lekin vaqt va eʼtibor ajratdingiz.",
       "bargain": "«{title}» savdosida taklif qilinganini olmay, özingiz savdolaşdingiz."
     },
@@ -137,7 +138,7 @@
     "fields": {
       "title": "Bu osmon qayoqqa işora qiladi",
       "text": "{count} xil iş orasidan osmoningiz şakliga eng yaqinlari mana şular. Bular hukm emas, bir nazar taşlaşga arziydigan yönalişlar.",
-      "evenNote": "Osmon tekis bölgani uçun tartib odatdagidan noaniqroq. Uni izlaşni boşlaş joyi deb öqing.",
+      "evenNote": "Osmon tekis bölgani uçun tartib odatdagidan noaniqroq. Buni izlanişni boşlaş nuqtasi deb qabul qiling.",
       "evenNone": "Bu osmon şunçalik tekiski, heç bir iş turi unga boşqalaridan yaqin emas. Boşqa safar tarozini bir tomonga oğdirişi mumkin.",
       "examples": "Masalan",
       "neighbours": "Deyarli öşa yönaliş: {fields}."
@@ -219,7 +220,7 @@
       "interestsOnly": "U faqat qiziqişlarga qaraydi. Qobiliyat, könikma, qadriyat yoki şaroitingiz haqida heç narsa demaydi.",
       "noMarket": "U yaşaydigan joyingizdagi iş örinlari, maoş yoki öqiş haqida heç narsa bilmaydi. Kasb maʼlumotlari AQŞdagi işni tasvirlaydi.",
       "oneEvening": "Ön qaror — juda kiçik namuna. Boşqa kuni siz boşqaça tanlab, boşqa manzara olişingiz mumkin.",
-      "steerable": "Harakat nimani anglatişini tahmin qilsangiz, natijani boşqara olasiz. U faqat çindan qilgan bölardingizdek tanlaganingizda foydali.",
+      "steerable": "Harakat nimani anglatişini tahmin qilsangiz, natijani boşqara olasiz. U faqat hayotda qanday yöl tutsangiz, şunday tanlaganingizda foydali.",
       "coarse": "Olti xil qiziqiş barça işlarni bir-biridan ajrata olmaydi, sanab ötilgan yönalişlar esa töliq röyxat emas, misollar.",
       "advice": "Bundan boşqa odam haqida qaror qilişda foydalanmang va u siz uçun qaror qilişiga yöl qöymang. Katta tanlov oldidan öşa işni qiladiganlar yoki kasb maslahatçisi bilan gaplaşing."
     },
@@ -256,5 +257,10 @@
     "brightest": "Eng yorqin yulduzlar",
     "field": "Eng yaqin iş turi",
     "invite": "Sizniki qanday böladi?"
+  },
+  "NotFound": {
+    "title": "Bu sahifa xaritada yöq",
+    "text": "Manzil xato yozilgan yoki sahifa köçirilgan bölişi mumkin.",
+    "home": "Dunyoni tanlaş"
   }
 }

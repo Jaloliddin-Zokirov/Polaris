@@ -208,7 +208,7 @@
     "name": "Huquq va davlat xizmati",
     "description": "Qoidalar tuziş, ularni adolatli qöllaş va jamiyatning umumiy xizmatlarini yuritiş.",
     "occupations": {
-      "23-1011.00": "Advokat",
+      "23-1011.00": "Yurist",
       "23-1023.00": "Sudya",
       "23-2011.00": "Yurist yordamçisi",
       "19-3051.00": "Şaharsozlik rejalovçisi",
@@ -226,7 +226,7 @@
       "33-3021.00": "Tergovçi",
       "33-9032.00": "Qöriqçi",
       "33-3012.00": "Qamoqxona nazoratçisi",
-      "43-5031.00": "Tez yordam dispetçeri",
+      "43-5031.00": "Favqulodda xizmatlar dispetçeri",
       "33-9092.00": "Qutqaruvçi"
     }
   },
@@ -241,7 +241,7 @@
       "43-4081.00": "Mehmonxona administratori",
       "39-7011.00": "Gid",
       "51-3011.00": "Novvoy",
-      "53-2031.00": "Styuard"
+      "53-2031.00": "Bortkuzatuvçi"
     }
   },
   "sports": {
