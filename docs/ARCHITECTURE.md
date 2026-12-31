@@ -12,9 +12,11 @@ src/
     play/[world]/page.tsx       the game
     r/[code]/page.tsx           result (shareable)
     r/[code]/opengraph-image.tsx  share image for a result
+    opengraph-image.tsx         default share image, one per language
     about/page.tsx              method, limits, credits, privacy
     styleguide/                 dev-only reference: every token and component (404 when built)
   app/fonts.ts                  the two typefaces, loaded with next/font
+  app/sitemap.ts, robots.ts, manifest.ts, icons   files for search engines and phones
   app/globals.css               imports Tailwind and the files of styles/
   components/
     ui/                         generic building blocks (Button, Card, Modal, StarField, ...)
@@ -26,6 +28,8 @@ src/
     hub/                        world cards, the start / continue / result button
     about/                      the parts of the About page
     site/                       header and footer of every page
+    share/                      the cards drawn as share images
+  seo/                          site address, page metadata, hreflang (README.md: check previews)
   engine/                       pure TypeScript, no React, no browser APIs
     types.ts                    Axis, Answers, Profile, ...
     design.ts                   the 10 balanced triads
@@ -55,6 +59,7 @@ content/
   worlds/<id>/                  story texts: en.json, ru.json, uz.json
   fields/                       field and occupation names: en.json, ru.json, uz.json
 scripts/
+  build-icons.mjs               icon.svg -> PNG and ICO icons
   build-fields.mjs              O*NET files -> src/data/fields.json, plus a sanity report
   field-families.mjs            curated list: each field family and its O*NET occupation codes
   fields-report.mjs             the sanity report printed by the build
@@ -77,7 +82,9 @@ flowchart LR
   Play["/[locale]/play/[world]"]:::page
   Result["/[locale]/r/[code]"]:::page
   About["/[locale]/about"]:::page
-  OG["opengraph-image"]:::page
+  OG["opengraph-image (site and result)"]:::page
+  ShareUI["components/share"]:::comp
+  SEO["seo/* + sitemap, robots"]:::comp
 
   HubUI["components/hub"]:::comp
   GameUI["components/game"]:::comp
@@ -116,7 +123,9 @@ flowchart LR
   ResultUI -- which world, quoted actions --> Worlds
   Result -- texts of the world --> Content
   ResultUI -- saved play: owner, flag --> GameUI
-  OG --> Codec
+  OG --> ShareUI
+  OG -- readResult --> Codec
+  Hub & Play & About --> SEO
   Scoring --> Design
   Codec --> Design
   Worlds --> Design

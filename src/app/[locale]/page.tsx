@@ -3,11 +3,22 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { UpcomingWorlds } from "@/components/hub/UpcomingWorlds";
 import { WorldCard } from "@/components/hub/WorldCard";
 import { WORLDS } from "@/worlds";
+import { pageMetadata } from "@/seo/pageMetadata";
 import { loadStory } from "@/worlds/loadStory";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Hub");
-  return { title: t("title") };
+  const meta = await getTranslations("Metadata");
+
+  const page = await pageMetadata({
+    locale: await getLocale(),
+    path: "",
+    title: t("title"),
+    description: meta("description.hub"),
+  });
+
+  // The title template of the layout reaches only the pages below the hub.
+  return { ...page, title: { absolute: `${t("title")} · ${meta("siteName")}` } };
 }
 
 export default async function HubPage() {

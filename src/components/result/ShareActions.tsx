@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { formatCode } from "@/engine/codec";
+import { getPathname } from "@/i18n/navigation";
 import { ResultSection } from "./ResultSection";
 
 // Whether the browser has its own share sheet (phones, mostly). It never changes while the page
@@ -14,15 +15,16 @@ const noShareSheet = () => false;
 
 type CopyState = "idle" | "copied" | "failed";
 
-// Copy the link, or hand it to the phone's share sheet. The link has no language in it, so the
-// site opens it in the language of whoever receives it (src/proxy.ts).
+// Copy the link, or hand it to the phone's share sheet. The link keeps the sender's language
+// (/uz/r/<code>): link previews have no language of their own and would otherwise be English.
 export function ShareActions({ code }: { code: string }) {
   const t = useTranslations("Result.share");
+  const locale = useLocale();
   const canShare = useSyncExternalStore(neverChanges, hasShareSheet, noShareSheet);
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const [link, setLink] = useState("");
 
-  const currentLink = () => `${window.location.origin}/r/${code}`;
+  const currentLink = () => window.location.origin + getPathname({ href: `/r/${code}`, locale });
 
   async function copyLink() {
     setLink(currentLink());
