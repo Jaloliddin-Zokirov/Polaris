@@ -14,10 +14,9 @@ See every one of them, in all states, at `/en/styleguide` (dev server only).
 | `Tooltip`          | A short explanation of a word or icon. Opens on hover, focus and tap.                               |
 | `LanguageSwitcher` | The three language links in the header.                                                             |
 | `StarField`        | The shared night-sky background. Rendered once, in the root layout.                                 |
-| `PlaceholderPage`  | Stand-in for pages that later tickets build.                                                        |
 
 Helpers: `buttonStyles.ts` (the look shared by Button and ButtonLink), `classNames.ts`
-(`joinClasses`), `starPositions.ts` (where the stars are).
+(`joinClasses`), `starPositions.ts` (where the stars are), `linkStyles.ts` (a link inside running text).
 
 ## Rules for a component
 

@@ -5,9 +5,6 @@
   "LanguageSwitcher": {
     "label": "Til"
   },
-  "Hub": {
-    "title": "Olamni tanlang"
-  },
   "Game": {
     "begin": "Boşlaş",
     "continue": "Davom etiş",
@@ -28,11 +25,7 @@
     "cancel": "Bekor qiliş",
     "miniGameNotReady": "Bu sinov hali tayyor emas."
   },
-  "About": {
-    "title": "Loyiha haqida"
-  },
   "Common": {
-    "comingSoon": "Bu sahifa hali tayyorlanmoqda.",
     "close": "Yopiş"
   }
 }

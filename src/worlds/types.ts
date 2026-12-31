@@ -204,6 +204,8 @@ export type MiniGameTexts = {
 // The shape of content/worlds/<id>/<locale>.json.
 export type WorldStory = {
   title: string;
+  // One or two sentences for the world's card on the hub. Every listed world needs one.
+  teaser?: string;
   resources: Record<string, string>;
   // By scene id.
   scenes: Record<string, SceneStory>;

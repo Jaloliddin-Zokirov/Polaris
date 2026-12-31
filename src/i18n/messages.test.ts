@@ -17,7 +17,7 @@ function flatten(messages: Messages, prefix = ""): [string, string][] {
 
 // Groups that only English has so far. The site shows them in English in every language
 // (request.ts). T12 translates them and empties this list.
-const NOT_TRANSLATED_YET = ["Result"];
+const NOT_TRANSLATED_YET = ["Hub", "Result", "About", "Site"];
 
 function withoutGroups(messages: Messages, groups: string[]): Messages {
   return Object.fromEntries(Object.entries(messages).filter(([group]) => !groups.includes(group)));
