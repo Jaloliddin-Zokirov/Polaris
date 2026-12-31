@@ -5,9 +5,6 @@
   "LanguageSwitcher": {
     "label": "Язык"
   },
-  "Hub": {
-    "title": "Выберите мир"
-  },
   "Game": {
     "begin": "Начать",
     "continue": "Продолжить",
@@ -28,11 +25,7 @@
     "cancel": "Отмена",
     "miniGameNotReady": "Это испытание ещё не готово."
   },
-  "About": {
-    "title": "О проекте"
-  },
   "Common": {
-    "comingSoon": "Эта страница ещё в разработке.",
     "close": "Закрыть"
   }
 }

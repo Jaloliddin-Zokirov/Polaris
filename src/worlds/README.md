@@ -45,6 +45,7 @@ Scenes are played in the order of the `scenes` list. The first is an `intro`, th
 ```json
 {
   "title": "World name",
+  "teaser": "One or two sentences for the card on the hub",
   "resources": { "water": "Water" },
   "scenes": {
     "bridge": { "title": "...", "text": "...", "options": { "planks": "..." } }

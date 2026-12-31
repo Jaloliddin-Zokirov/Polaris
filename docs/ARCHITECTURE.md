@@ -7,7 +7,7 @@ Planned structure. Each ticket updates this file (and the diagrams) if it change
 ```
 src/
   app/[locale]/                 pages (one folder per route)
-    layout.tsx                  root layout: <html lang>, fonts, star field, language switcher
+    layout.tsx                  root layout: <html lang>, fonts, star field, header and footer
     page.tsx                    hub: choose a world
     play/[world]/page.tsx       the game
     r/[code]/page.tsx           result (shareable)
@@ -23,7 +23,9 @@ src/
     game/minigames/             one folder per mini-game
     result/                     the result page: reveal, star map, field cards, share
     result/logic/               code -> what to show, moments of the play, owner or visitor
-    hub/                        world cards
+    hub/                        world cards, the start / continue / result button
+    about/                      the parts of the About page
+    site/                       header and footer of every page
   engine/                       pure TypeScript, no React, no browser APIs
     types.ts                    Axis, Answers, Profile, ...
     design.ts                   the 10 balanced triads
@@ -81,6 +83,8 @@ flowchart LR
   GameUI["components/game"]:::comp
   Minis["components/game/minigames"]:::comp
   ResultUI["components/result"]:::comp
+  AboutUI["components/about"]:::comp
+  SiteUI["components/site (header, footer)"]:::comp
   UI["components/ui"]:::comp
   Tokens["styles/* (design tokens)"]:::data
 
@@ -98,6 +102,10 @@ flowchart LR
   Families["scripts/field-families (curated list)"]:::data
 
   Hub --> HubUI --> Worlds
+  Hub -- title and teaser --> Content
+  HubUI -- saved play: continue or result --> GameUI
+  About --> AboutUI --> Matching
+  SiteUI -- links --> Hub & About
   Play --> GameUI --> Minis
   GameUI --> Worlds
   GameUI --> Content
@@ -115,7 +123,7 @@ flowchart LR
   ONET -- scripts/build-fields --> Fields
   Families -- scripts/build-fields --> Fields
   ResultUI --> FieldNames
-  HubUI & GameUI & ResultUI --> UI
+  HubUI & GameUI & ResultUI & AboutUI & SiteUI --> UI
   UI --> Tokens
   Hub & Play & Result & About --> Messages
 ```

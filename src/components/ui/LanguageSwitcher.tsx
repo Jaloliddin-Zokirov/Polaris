@@ -7,6 +7,8 @@ import { joinClasses } from "./classNames";
 
 // Each language names itself, so these are not translated.
 const LANGUAGE_NAMES = { en: "English", uz: "Özbekça", ru: "Русский" } as const;
+// Phones have no room for the full names next to the site name.
+const SHORT_NAMES = { en: "EN", uz: "UZ", ru: "RU" } as const;
 
 const LINK = "flex min-h-9 items-center rounded-pill px-3 text-sm font-medium transition";
 
@@ -33,7 +35,10 @@ export function LanguageSwitcher() {
                   isCurrent ? "bg-raised text-star" : "text-star-muted hover:text-star",
                 )}
               >
-                {LANGUAGE_NAMES[locale]}
+                <span aria-hidden="true" className="sm:hidden">
+                  {SHORT_NAMES[locale]}
+                </span>
+                <span className="max-sm:sr-only">{LANGUAGE_NAMES[locale]}</span>
               </Link>
             </li>
           );

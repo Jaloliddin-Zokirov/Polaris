@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { locale } from "next/root-params";
-import { Suspense } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { StarField } from "@/components/ui/StarField";
 import { routing } from "@/i18n/routing";
 import { bodyFont, displayFont } from "../fonts";
@@ -26,13 +26,9 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       <body className="flex min-h-dvh flex-col">
         <StarField />
         <NextIntlClientProvider>
-          <header className="flex justify-end p-4">
-            {/* On dynamic routes the current path is only known at request time. */}
-            <Suspense>
-              <LanguageSwitcher />
-            </Suspense>
-          </header>
+          <SiteHeader />
           {children}
+          <SiteFooter />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -33,9 +33,10 @@ The site does not show O\*NET data as it is. `scripts/build-fields.mjs` makes th
 The result is `src/data/fields.json`: for every family its id, its six-number prototype in the order
 R I A S E C, and the O\*NET-SOC codes of its occupations.
 
-## Attribution (for the About page, T11)
+## Attribution (on the About page)
 
-The licence asks for this wording when the data was modified. Put it on the About page, with
+The licence asks for this wording when the data was modified. It is on the About page
+(`About.data` in `messages/`, links in `src/components/about/DataSource.tsx`), with
 "O\*NET 31.1 Database" linked to https://www.onetcenter.org/database.html and "CC BY 4.0" linked to
 https://creativecommons.org/licenses/by/4.0/:
 
@@ -50,11 +51,11 @@ Rules that come with it:
 - Write O\*NET with the ® sign at least once and use it as an adjective ("the O\*NET database"),
   never as a plural or possessive.
 - The licence also asks to show where changes were made. The About page should summarise
-  "What we changed" above or link to this file.
+  "What we changed" above or link to this file. It has a summary (`About.data`): keep the two in step.
 - Replace "Polaris" if the product name changes.
 
-This wording was put together from the licence page on 2026-12-31. Compare it with the page once
-more when the About page is written.
+The wording was compared with the licence page again on 2026-12-31, when the About page was
+written.
 
 **Not covered by this licence, and not used:** the O\*NET Career Exploration Tools (Interest Profiler,
 Work Importance Locator) have a separate licence. Our scenes, mini-games and scoring are our own.

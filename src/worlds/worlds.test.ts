@@ -67,6 +67,12 @@ describe.each(ALL_WORLDS.map((world) => [world.id, world]))("world %s", (_, worl
     expect(miniGameScenes(world)).toHaveLength(AXES.length);
   });
 
+  it.skipIf(world.isDraft)("has a teaser for its card on the hub", async () => {
+    for (const locale of routing.locales) {
+      expect((await loadStory(world.id, locale)).teaser, locale).toBeTruthy();
+    }
+  });
+
   it.each(routing.locales)("has every text in %s", async (locale) => {
     const story = await loadStory(world.id, locale);
 

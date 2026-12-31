@@ -6,7 +6,33 @@
     "label": "Language"
   },
   "Hub": {
-    "title": "Choose a world"
+    "title": "Choose a world",
+    "heroTitle": "A 10-minute journey",
+    "heroText": "At the end we will tell you something about yourself.",
+    "duration": "About 10 minutes",
+    "noAccount": "No sign-up",
+    "comingSoon": "Coming soon",
+    "journey": {
+      "start": "Start the journey",
+      "underway": "Your journey is waiting where you left it.",
+      "continue": "Continue your journey",
+      "finished": "You have reached the end of this road.",
+      "seeResult": "See your result"
+    },
+    "upcoming": {
+      "station": {
+        "title": "The Space Station",
+        "text": "A long shift in orbit, a small crew, and a signal nobody expected."
+      },
+      "voyage": {
+        "title": "The Sea Voyage",
+        "text": "An old ship, open water, and a coast that is not on your charts."
+      },
+      "island": {
+        "title": "The Island",
+        "text": "Washed ashore together. What gets built first is up to you."
+      }
+    }
   },
   "Game": {
     "begin": "Begin",
@@ -157,10 +183,66 @@
     }
   },
   "About": {
-    "title": "About"
+    "title": "About",
+    "heading": "About Polaris",
+    "lead": "Polaris is a free story game. You lead a journey, make choices and solve small challenges. At the end it suggests a few kinds of work that may suit you.",
+    "spoiler": {
+      "title": "Not played yet?",
+      "text": "The rest of this page tells you what the game watches. The journey works best if you do not know yet.",
+      "link": "Play first"
+    },
+    "method": {
+      "title": "How it works",
+      "story": "In each story you make ten decisions. Every time there are three things to do and time for only two, and the order in which you pick them counts. Along the way there are six small challenges.",
+      "counters": "The supplies you watch on the road are part of the story. They never change your result.",
+      "types": "Behind the choices are six kinds of interest, known as RIASEC. The model comes from the psychologist John Holland and is widely used in career counselling.",
+      "matching": "Your choices and challenges draw a shape across the six. We compare that shape with the shapes of {families} families of work, built from {occupations} occupations, and show the nearest ones."
+    },
+    "types": {
+      "R": "Realistic",
+      "I": "Investigative",
+      "A": "Artistic",
+      "S": "Social",
+      "E": "Enterprising",
+      "C": "Conventional"
+    },
+    "limits": {
+      "title": "What it cannot tell you",
+      "intro": "This is a game, not a diagnosis. Please keep these limits in mind.",
+      "notATest": "It is not a validated psychological test. We wrote the scenes, challenges and scoring ourselves, and no study has checked them.",
+      "interestsOnly": "It looks only at interests. It says nothing about your abilities, skills, values or circumstances.",
+      "noMarket": "It knows nothing about jobs, pay or study places where you live. The job data describes work in the United States.",
+      "oneEvening": "Ten decisions are a small sample. On another day you might choose differently and get another picture.",
+      "steerable": "If you guess what an action stands for, you can steer the result. It is only useful when you choose as you really would.",
+      "coarse": "Six kinds of interest cannot separate every kind of work, and the families listed are examples, not a full list.",
+      "advice": "Do not use it to decide about another person, and do not let it decide for you. For a big choice, talk to people who do the work or to a career adviser."
+    },
+    "data": {
+      "title": "Where the job data comes from",
+      "attribution": "This page includes information from the <database>O*NET 31.1 Database</database> by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the <licence>CC BY 4.0</licence> license. O*NET® is a trademark of USDOL/ETA. Polaris has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.",
+      "changesTitle": "What we changed",
+      "selection": "We picked {occupations} of the rated occupations and grouped them into {families} families of our own.",
+      "averaging": "For each family we took the average of its occupations’ interest ratings. Ratings of single occupations are not kept.",
+      "renaming": "We gave occupations short everyday names. Original titles and descriptions are not shown.",
+      "dropped": "We left out everything else in the database."
+    },
+    "privacy": {
+      "title": "Your privacy",
+      "intro": "We collect nothing about you. There are no accounts, no database, no analytics and no advertising.",
+      "link": "Your result lives in its link. The code at the end of the address holds your choices and challenge results, with no name in it. Anyone you give the link to can see that result.",
+      "storage": "Your browser keeps three things, on your device only: your unfinished or finished journey (with your flag, if you made one), which result you have already had revealed, and your language, in a cookie that lasts one year. Clearing the site data removes them.",
+      "server": "To show a page, the server receives its address, including the code of a result. The company that hosts the site may keep ordinary technical logs."
+    },
+    "maker": {
+      "title": "Who made it",
+      "text": "Polaris is an independent project. See more of its maker’s work at <portfolio>jzzdev.uz</portfolio>."
+    }
   },
   "Common": {
-    "comingSoon": "This page is under construction.",
     "close": "Close"
+  },
+  "Site": {
+    "promise": "No accounts. No tracking.",
+    "about": "About"
   }
 }

@@ -2,7 +2,7 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** T11 (after the owner reviews T10)
+**Next ticket:** T12 (after the owner reviews T11)
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
@@ -14,9 +14,9 @@ Updated at the end of every ticket. A new chat reads this file first, then its o
 | T06 | Game shell | Sonnet 5.6 / high | done |
 | T07 | Mini-games I (repair, ledger, cargo) | Sonnet 5.6 / medium | done |
 | T08 | Mini-games II (emblem, conversation, bargain) | Sonnet 5.6 / high | done |
-| T09 | Caravan world | Fable 5.2 / high | in review |
-| T10 | Result experience | Fable 5.2 / high | in review |
-| T11 | Hub and About pages | Sonnet 5.6 / high | todo |
+| T09 | Caravan world | Fable 5.2 / high | done |
+| T10 | Result experience | Fable 5.2 / high | done |
+| T11 | Hub and About pages | Sonnet 5.6 / high | in review |
 | T12 | Translations (uz, ru) | Sonnet 5.6 / medium | todo |
 | T13 | Share card and SEO | Sonnet 5.6 / medium | todo |
 | T14 | QA, accessibility, performance | Sonnet 5.6 / medium | todo |
@@ -119,6 +119,19 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   the language of the person who receives it.
 - 2026-12-31 — T10: "Play again" replaces the saved play with a new one. Removing it is not enough:
   a game page that Next.js keeps in memory would bring the old play back.
+- 2026-12-31 — T11: the hub's promise line is "A 10-minute journey" + "At the end we will tell you
+  something about yourself." (PLAN section 2). The word "career" is not on the hub.
+- 2026-12-31 — T11: the announced worlds (Space station, Sea voyage, Island) are listed in
+  `components/hub/announcedWorlds.ts`, not in the worlds registry.
+- 2026-12-31 — T11: a world's card text is `teaser` in its content file; a test requires it for
+  every listed world in every language.
+- 2026-12-31 — T11: a saved play still on its first scene counts as new. A finished one links
+  straight to its result; "Play again" stays on the result page.
+- 2026-12-31 — T11: the About page warns that it gives the surprise away, and links to the hub.
+- 2026-12-31 — T11: every page has a header (site name, languages) and a footer (About). On phones
+  the languages show as EN, UZ, RU.
+- 2026-12-31 — T11: "who made it" links to the owner's portfolio, https://jzzdev.uz. The owner wants no
+  name and no GitHub link on the site.
 
 ## Deviations from the plan
 
@@ -200,6 +213,13 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   the fallback line was seen for real and the success line with a stand-in), and the system's
   reduced-motion setting (the reveal uses CSS transitions only, which the rule in `base.css`
   switches off).
+- 2026-12-31, T11: "English strings only", as in T10: the `Hub` and `About` titles were removed
+  from `uz.json` and `ru.json`, and `Hub`, `About`, `Site` joined `NOT_TRANSLATED_YET`.
+- 2026-12-31, T11: additions the ticket did not list: `components/site/`, `components/about/`, the
+  `teaser` of a world, `ui/linkStyles.ts` (also used by `HonestyNote`); `PlaceholderPage` and
+  `Common.comingSoon` were removed because nothing uses them now.
+- 2026-12-31, T11: screenshots and the flow hub -> game -> hub were checked with a headless Chrome
+  script at 360 px and 1280 px against a production build. No real phone was used.
 
 ## Follow-ups noticed but not done
 
@@ -207,8 +227,6 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   of `eslint-config-next` only declare ESLint 9. Lint works; revisit when they update.
 - `prototype/.kalit/` holds the answer key of the Caravan test. Resolved: it is in `.gitignore`.
 - No localized 404 page yet: an unknown address shows the Next.js default.
-- T11: the O\*NET attribution text is in `docs/DATA.md`. Compare it with the licence page once more
-  and link the "what we changed" list from the About page.
 - T12: add `content/fields/ru.json` and `uz.json`, and extend `src/data/fields.test.ts` to check them.
 - Owner: O\*NET asks developers who use the database to fill in an optional registration form
   (https://www.onetcenter.org/register). Not a licence condition.
@@ -230,8 +248,6 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   earn their 2 points.
 - T14: `play/[world]` shows nothing for a moment while the saved game is read. If that is visible on a
   slow phone, add a skeleton.
-- T11: at 360 px the LanguageSwitcher fills most of the header row. If a logo must sit next to it,
-  show short codes (UZ, RU, EN) on phones.
 - T12: review the Uzbek and Russian `Common.close` and, if useful, the styleguide samples.
 - T14: both subsets (Latin, Cyrillic) of both fonts are preloaded for every language; preload per
   language if the Lighthouse score needs it. Also test reduced motion on a real device: here only the
@@ -258,3 +274,8 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - A profile with a shape can still get "Faint match" for its second and third field (seen with
   Maker + Helper). It is honest, but the owner may prefer to show fewer cards in that case.
 - `docs/figma-diagram/code.js` was not updated with the new "Inside the result page" diagram.
+- T12: translate the `Hub`, `About` and `Site` groups and the caravan's `teaser`, then empty
+  `NOT_TRANSLATED_YET`. The O\*NET attribution sentence is licence wording: consider keeping it in
+  English under a translated introduction.
+- T13: the hub and About pages have no description or share image yet.
+- T14: on a 360 px screen the pole star of the sky sits close behind the hub's promise line.
