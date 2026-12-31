@@ -1,6 +1,7 @@
 # SEO and link previews
 
-- `site.ts`: the public address (`SITE_URL`, set at build time and run time).
+- `site.ts`: the public address. Taken from the host (Netlify, Vercel) or from `SITE_URL`, at build
+  time and at run time.
 - `pageMetadata.ts`: title, description, canonical, hreflang and Open Graph of a listed page.
 - `alternates.ts`: the hreflang set, also used by `app/sitemap.ts`.
 

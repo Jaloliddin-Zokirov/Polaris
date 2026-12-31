@@ -171,6 +171,12 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   word of the place itself (Mirzaçöl is the Hungry Steppe) and covers dry steppe as well as desert;
   "daşt" would read as bookish.
 
+- 2026-12-31 — **The site is hosted on Netlify, not Vercel** (the owner deployed it there; this replaces
+  the T15 decision above and PLAN.md section 12). `src/seo/site.ts` reads the address from Netlify's
+  `URL` variable, so `SITE_URL` is only needed to overrule it; `.nvmrc` sets Node.js 22 for the
+  build; `docs/DEPLOY.md` is rewritten for Netlify. Not checked on the live site by the reviewer:
+  the per-result share image and the link previews (see the checklist in DEPLOY.md).
+
 ## Open for the owner (T15)
 
 - Story texts: no licence chosen yet (the code is MIT, see `LICENSE`). The copyright line says

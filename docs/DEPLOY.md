@@ -1,75 +1,65 @@
 # Deploy guide
 
-This guide puts the site online on Vercel from the GitHub repository. It needs a free Vercel account
-(Hobby plan) and a GitHub account. No secret key, token or paid plan is needed. A domain name is
-optional at first: Vercel gives the site a free `*.vercel.app` address.
+The site runs on Netlify, built from the GitHub repository. It needs a free Netlify account and a
+GitHub account. No secret key, token or paid plan is needed. A domain name is optional at first:
+Netlify gives the site a free `*.netlify.app` address.
 
 Who does what: you create the accounts and connect the domain. The steps below are what to click.
+Netlify renames its menus from time to time; the names here are the ones of the end of 2026.
 
 ## Before you start
 
 - The code is on GitHub at `Jaloliddin-Zokirov/Polaris`, on the `main` branch.
 - The build works on your computer: `npm install`, then `npm run build`.
-- You know the public address the site will have (for example `https://example.com`), or you will
-  use the `vercel.app` address first and change it later (step 6).
 
-## 1. Create the Vercel account
+## 1. Create the Netlify account
 
-1. Open https://vercel.com/signup and sign up with GitHub. This connects Vercel to your repositories.
-2. When Vercel asks for the plan, choose **Hobby** (free).
+Open https://app.netlify.com/signup and sign up with GitHub. Choose the free plan.
 
 ## 2. Import the project
 
-1. In the Vercel dashboard, choose **Add New… → Project**.
-2. Find `Polaris` in the list and click **Import**. If it is not listed, choose **Adjust GitHub App
-   Permissions** and allow Vercel to see that repository.
-3. Vercel detects **Next.js** by itself. Leave **Framework Preset**, **Root Directory** (`./`) and
-   **Build Command** as they are.
-4. Open **Environment Variables** and add one variable (see step 3). Do this before the first deploy.
-
-## 3. Set the public address (`SITE_URL`)
-
-The site writes its address into page links, the sitemap and the share previews **at build time**.
-So the variable must be set before the build runs.
-
-| Name       | Value                                             | Environments        |
-| ---------- | ------------------------------------------------- | ------------------- |
-| `SITE_URL` | `https://your-domain.com` (no slash at the end)  | Production          |
-
-If you do not have the domain yet, use the address Vercel shows after the first deploy, for example
-`https://polaris-xyz.vercel.app`, and change the value later (step 6).
-
-When `SITE_URL` is not set at all, a build on Vercel uses the project's production domain
-(`VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets by itself). Anywhere else the links would point
-to `localhost`, so set the variable there.
-
-## 4. Check the Node.js version
-
-1. Go to **Settings → General → Node.js Version** and choose **22.x**.
-2. The project needs Node.js 22.12 or newer (`engines` in `package.json`).
-
-## 5. Deploy
-
-1. Click **Deploy**. The first build takes a few minutes.
-2. When it finishes, Vercel shows the site address. Open it and go to the checks in the last section.
+1. In the Netlify dashboard, choose **Add new project → Import an existing project → GitHub**.
+2. Pick `Polaris`. If it is not listed, allow Netlify to see that repository in the GitHub window
+   that opens.
+3. Netlify detects **Next.js** by itself. Leave the build command (`npm run build`) and the publish
+   directory as they are. The project needs no `netlify.toml` and no plugin installed by hand.
+4. Click **Deploy**. The first build takes a few minutes.
 
 Every later push to `main` builds and publishes the site again. Pull requests get their own preview
-address, which the **Preview** environment serves. Set `SITE_URL` there too if you want the previews
-to show the right links.
+address.
 
-## 6. Connect your own domain
+## 3. The public address needs no setting
 
-1. In the project, go to **Settings → Domains**, type your domain (for example `example.com`) and
-   click **Add**.
-2. Vercel shows the DNS records to add at your domain registrar. Add them there. Vercel checks
-   them automatically; this can take from a few minutes to a day.
-3. Vercel asks whether `www.example.com` should redirect to `example.com`. Either choice works;
-   pick one and keep it.
-4. Go to **Settings → Environment Variables**, change `SITE_URL` to the final address
-   (`https://example.com`), then open **Deployments**, choose the latest one, and click **Redeploy**.
-   Without this step, the links and share previews still point to the old address.
+The site writes its address into page links, the sitemap and the share previews. On Netlify it
+reads that address from the `URL` variable, which Netlify sets by itself: the `*.netlify.app`
+address at first, and your own domain once it is connected (`src/seo/site.ts`).
 
-## 7. Check after the first deploy
+Set `SITE_URL` only to overrule that, for example when the site must name a different domain than
+the one Netlify calls primary: **Project configuration → Environment variables → Add a variable**,
+name `SITE_URL`, value `https://your-domain.com` (no slash at the end), for all scopes. Then deploy
+again, because a new value only reaches a new deploy.
+
+Preview deploys of pull requests also name the main address in their links. That is intended: a
+preview should not be shared as if it were the site.
+
+## 4. The Node.js version
+
+The file `.nvmrc` in the repository tells Netlify to build with Node.js 22. The project needs 22.12
+or newer (`engines` in `package.json`). Nothing to click.
+
+## 5. Connect your own domain
+
+1. In the project, go to **Domain management → Add a domain** and type your domain (for example
+   `example.com`).
+2. Netlify shows the DNS records to add at your domain registrar, or offers to manage the DNS
+   itself. Add the records there. Netlify checks them and issues the HTTPS certificate by itself;
+   this can take from a few minutes to a day.
+3. Make your domain the **primary domain**. Netlify then redirects the `*.netlify.app` address to
+   it.
+4. Open **Deploys → Trigger deploy → Deploy project**. Without this step the links and share
+   previews still name the old address, because the address is written when the site is built.
+
+## 6. Check after a deploy
 
 Open the site in a private browser window, so the saved language and game are not in the way.
 
@@ -79,20 +69,35 @@ Open the site in a private browser window, so the saved language and game are no
 - [ ] Copy the result link and open it in another private window. It shows the result, in the
       language of the link.
 - [ ] `/about` opens and the O\*NET credit is there.
-- [ ] `/styleguide` shows a 404 page (the styleguide is not built for the public site).
-- [ ] `https://your-domain/robots.txt` and `https://your-domain/sitemap.xml` open.
-- [ ] Open the page source and look for `og:image` and `canonical`. Their addresses start with your
-      domain, not with `localhost`.
+- [ ] `/uz/no-such-page` shows the site's own "not found" page in Uzbek. `/styleguide` shows it too
+      (the styleguide is not built for the public site).
+- [ ] `https://your-domain/robots.txt` and `https://your-domain/sitemap.xml` open, and the addresses
+      inside them start with your domain.
+- [ ] Open the page source of the hub and of a result page and look for `og:image` and `canonical`.
+      Their addresses start with your domain, not with `localhost`.
+- [ ] Open the `og:image` address of a result page. It shows the star map of that result.
 - [ ] Check the link previews as described in `src/seo/README.md` (Telegram, LinkedIn, X).
 - [ ] Open the site on a phone, or in the browser at a narrow width, and check that the text fits.
 
-If a check fails, look at **Deployments → the latest one → Build Logs** and **Runtime Logs** in
-Vercel. Then fix the code on your computer, push to `main`, and check again.
+If a check fails, look at **Deploys → the latest one** for the build log, and at **Logs →
+Functions** for what happened on a visit. Then fix the code on your computer, push to `main`, and
+check again.
 
 ## If something goes wrong
 
-- **The build fails with a Node.js version error:** set Node.js to 22.x (step 4) and redeploy.
-- **Links or previews show `localhost`:** `SITE_URL` was missing or wrong at build time. Fix the
-  variable and redeploy (a redeploy from the dashboard is enough).
-- **The domain shows "Invalid configuration":** the DNS records at the registrar are not the ones
-  Vercel shows. Copy them again.
+- **The build fails with a Node.js version error:** check that `.nvmrc` is in the repository and
+  says `22`. A `NODE_VERSION` variable in Netlify overrules the file; remove it or set it to `22`.
+- **Links or previews show `localhost`:** the deploy was built before the site read Netlify's
+  address (before 2027), or `SITE_URL` is set to a wrong value. Remove or fix the variable
+  and deploy again.
+- **Links show the `netlify.app` address after the domain was connected:** the domain is not the
+  primary one, or no deploy ran since (step 5).
+- **A result's share image does not load:** open its address directly and read the message, then
+  look at **Logs → Functions**. The image is drawn on each visit, so this is the first place where
+  a host-specific problem would show.
+
+## Moving to another host
+
+Nothing in the code is tied to Netlify. On Vercel the address is read from
+`VERCEL_PROJECT_PRODUCTION_URL` in the same way. On any other host set `SITE_URL` where the site is
+built and where it runs.
