@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   FIELD_FAMILIES,
+  groupNeighbours,
   MODERATE_MATCH_MIN_CORRELATION,
   STRONG_MATCH_MIN_CORRELATION,
   rankFields,
@@ -151,5 +152,39 @@ describe("rankFields with the real field families", () => {
     }
 
     expect([...cameFirst].sort()).toEqual(FIELD_FAMILIES.map((family) => family.id).sort());
+  });
+});
+
+describe("neighbouring families", () => {
+  // Almost the same shape as WORKSHOP: six axes cannot tell the two apart.
+  const FORGE: FieldFamily = { id: "forge", prototype: [7, 4, 2, 1, 2, 5], occupations: [] };
+  const families = [...TOY_FAMILIES, FORGE];
+
+  it("are folded into the better-fitting one, so the groups are different directions", () => {
+    const groups = groupNeighbours(rankFields(pureProfile("R"), families), families);
+
+    expect(groups.map((group) => group.familyId)).toEqual(["workshop", "stage", "office"]);
+    expect(groups[0].neighbours).toEqual(["forge"]);
+    expect(groups[1].neighbours).toEqual([]);
+  });
+
+  it("keep every family exactly once", () => {
+    const groups = groupNeighbours(rankFields(pureProfile("S")));
+    const ids = groups.flatMap((group) => [group.familyId, ...group.neighbours]);
+
+    expect([...ids].sort()).toEqual(FIELD_FAMILIES.map((family) => family.id).sort());
+  });
+
+  it("are these four pairs in the real data", () => {
+    const pairs = groupNeighbours(rankFields(pureProfile("S")))
+      .filter((group) => group.neighbours.length > 0)
+      .map((group) => [group.familyId, ...group.neighbours].sort().join(" + "));
+
+    expect(pairs.sort()).toEqual([
+      "business + sales-marketing",
+      "construction + trades",
+      "education + social-care",
+      "safety + transport",
+    ]);
   });
 });

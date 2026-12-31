@@ -6,7 +6,7 @@ Languages and locale-aware routing, built on [next-intl](https://next-intl.dev).
 | ------------------ | ---------------------------------------------------------------------------- |
 | `routing.ts`       | The list of languages, the fallback and the cookie that remembers the choice |
 | `navigation.ts`    | `Link`, `redirect`, `useRouter`, `usePathname` that keep the locale prefix   |
-| `request.ts`       | Loads `messages/<locale>.json` for the current request                       |
+| `request.ts`       | Loads `messages/<locale>.json`; a missing group is shown in English          |
 | `types.d.ts`       | Turns an unknown message key into a type error                               |
 | `messages.test.ts` | Fails when a language misses a key or has an empty string                    |
 | `uzbek.test.ts`    | Fails when Uzbek text uses the old spelling or a wrong apostrophe            |
@@ -38,6 +38,10 @@ All Uzbek text uses the new Latin alphabet of law O'RQ-1184 (signed 2026-10-21, 
 3. Read it with `useTranslations("Group")`, or `await getTranslations("Group")` in async code.
 
 `npm test` fails if a language lacks the key; `npm run build` fails on a misspelled key.
+
+The one exception: a whole group listed in `NOT_TRANSLATED_YET` (`messages.test.ts`) may be missing
+from `uz.json` and `ru.json`. The site then shows that group in English. Empty the list once the
+group is translated.
 
 ## Add a language
 

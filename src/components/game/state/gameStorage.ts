@@ -2,7 +2,7 @@
 // windows, embedded browsers): the game then works as usual, it just cannot resume after a reload.
 import type { Scene, World } from "@/worlds/types";
 import { isEmblemDesign } from "../minigames/emblem/flagDesign";
-import { SHUFFLE_COUNT, type GameState } from "./gameState";
+import { newGame, randomShuffle, SHUFFLE_COUNT, type GameState } from "./gameState";
 
 // Raise this when the shape of GameState changes so that older saves no longer fit.
 const SAVE_VERSION = 1;
@@ -17,6 +17,12 @@ export function saveGame(worldId: string, state: GameState): void {
   } catch {
     // Not saving is fine.
   }
+}
+
+// Replaces the saved play with a fresh one: "play again" on the result page. Removing the save
+// would not be enough, because a game page that is still open in memory would keep the old play.
+export function resetGame(worldId: string): void {
+  saveGame(worldId, newGame(randomShuffle()));
 }
 
 // The saved play of this world, or null when there is none that can be continued.

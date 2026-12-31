@@ -21,18 +21,19 @@ src/
     game/                       game screens (GameRunner, SceneCard, ChoiceTriad, Hud, ...)
     game/state/                 reducer, save and resume, play -> Answers
     game/minigames/             one folder per mini-game
-    result/                     reveal, profile chart, field cards
+    result/                     the result page: reveal, star map, field cards, share
+    result/logic/               code -> what to show, moments of the play, owner or visitor
     hub/                        world cards
   engine/                       pure TypeScript, no React, no browser APIs
     types.ts                    Axis, Answers, Profile, ...
     design.ts                   the 10 balanced triads
-    scoring.ts                  answers -> axis totals -> profile
+    scoring.ts                  answers -> axis totals -> profile, axes by strength
     codec.ts                    answers <-> short result code (with checksum + version)
-    matching.ts                 profile -> ranked field families
+    matching.ts                 profile -> ranked field families, neighbours folded together
     simulation.ts               bots for the fairness tests (not used by the game)
   worlds/
     types.ts                    the world format
-    index.ts                    registry of worlds
+    index.ts                    registry of worlds, lookup by id and by number
     loadStory.ts                reads the texts of a world in one language (English until translated)
     caravan/world.ts            the Silk Road caravan: scenes, axes, counters
     caravan/caravan.test.ts     bots play the caravan: fairness and a valid code
@@ -102,8 +103,11 @@ flowchart LR
   GameUI --> Content
   GameUI -- answers --> Codec
   Play -- redirect with code --> Result
-  Result --> Codec --> Scoring --> Matching --> Fields
   Result --> ResultUI
+  ResultUI --> Codec --> Scoring --> Matching --> Fields
+  ResultUI -- which world, quoted actions --> Worlds
+  Result -- texts of the world --> Content
+  ResultUI -- saved play: owner, flag --> GameUI
   OG --> Codec
   Scoring --> Design
   Codec --> Design
@@ -157,6 +161,49 @@ Legend: blue = components, green = game state, indigo = outside the shell.
 A scene sends an action (`continue`, `pick`, `completeMiniGame`, `restart`), the reducer returns the
 next state, the store saves it, and the screen follows. The flag made in the emblem mini-game is saved
 with the same state and drawn by the HUD.
+
+## Inside the result page
+
+```mermaid
+flowchart LR
+  classDef page fill:#3b1d3f,stroke:#e85d9f,color:#fff
+  classDef comp fill:#12303b,stroke:#3fb6e8,color:#fff
+  classDef logic fill:#14351f,stroke:#3fcf7a,color:#fff
+  classDef data fill:#1c2550,stroke:#6f8cff,color:#fff
+
+  Page["r/[code]/page.tsx (server)"]:::page
+  Invalid["InvalidCode"]:::comp
+  Gate["ResultGate (browser)"]:::comp
+  Reveal["Reveal"]:::comp
+  View["ResultView (server)"]:::comp
+  Parts["StarMap, BrightStar, StarList, FieldCard, FurtherFields, HonestyNote"]:::comp
+  Browser["ViewerBanner, ShareActions, NextSteps (browser)"]:::comp
+
+  Read["logic/readResult"]:::logic
+  Moments["logic/moments"]:::logic
+  Viewer["logic/viewer + useViewer"]:::logic
+
+  Engine["engine: codec, scoring, matching"]:::data
+  Story["content/worlds/* and content/fields/*"]:::data
+  Local[("localStorage: saved play")]:::data
+
+  Page --> Read --> Engine
+  Page -- code cannot be read --> Invalid
+  Page --> Story
+  Page --> Gate --> View
+  Gate -- owner, first visit --> Reveal
+  Gate --> Viewer --> Local
+  View --> Parts
+  View --> Moments
+  View --> Browser
+  Browser --> Viewer
+```
+
+Legend: pink = page, blue = components, green = result logic, indigo = outside the folder.
+
+The server renders the whole result from the code, always as a visitor would see it. In the browser,
+`ResultGate` compares the code with the play saved there: a match makes the viewer the owner, who
+sees the reveal once, their flag, and "play again".
 
 ## Data flow in one sentence
 

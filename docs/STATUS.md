@@ -2,7 +2,7 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** T10 (after the owner reviews T09)
+**Next ticket:** T11 (after the owner reviews T10)
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Updated at the end of every ticket. A new chat reads this file first, then its o
 | T07 | Mini-games I (repair, ledger, cargo) | Sonnet 5.6 / medium | done |
 | T08 | Mini-games II (emblem, conversation, bargain) | Sonnet 5.6 / high | done |
 | T09 | Caravan world | Fable 5.2 / high | in review |
-| T10 | Result experience | Fable 5.2 / high | todo |
+| T10 | Result experience | Fable 5.2 / high | in review |
 | T11 | Hub and About pages | Sonnet 5.6 / high | todo |
 | T12 | Translations (uz, ru) | Sonnet 5.6 / medium | todo |
 | T13 | Share card and SEO | Sonnet 5.6 / medium | todo |
@@ -96,6 +96,29 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   file stays: `game.test.ts` and the styleguide use it, and `worlds.test.ts` still checks it.
 - 2026-12-31 — T09: the rules for writing a decision scene are in `src/worlds/README.md`. One is
   tested: the longest action of a scene is at most 1.3 times the shortest, in every language.
+- 2026-12-31 — T10: the profile is drawn as six stars with everyday names: Maker (R), Seeker (I),
+  Artist (A), Helper (S), Leader (E), Keeper (C). The star map has a fixed scale (0 to 13 points)
+  and shows no numbers.
+- 2026-12-31 — T10: "the strongest" are the top two axes plus any axis that ties with the second
+  (`strongestAxes`), so a result can name three.
+- 2026-12-31 — T10: families whose prototypes correlate 0.95 or more are shown as one direction
+  (`groupNeighbours`): construction + trades, education + social care, business + sales and
+  marketing, transport + safety services. The better fit gets the card, the other one a line in it.
+- 2026-12-31 — T10: strength labels in words: `strong` = "Close match", `moderate` = "Partial
+  match", `weak` = "Faint match".
+- 2026-12-31 — T10: a flat profile shows no strongest axes, no weakest fits and no strength labels;
+  it lists only the nearest fields that are better than weak. When every axis has the same total it
+  names no field at all.
+- 2026-12-31 — T10: moments come from the code alone: how often an axis was picked, up to two of
+  the player's own actions (quoted from the world's texts), and the mini-game of that axis when its
+  result is 3 or 4. One sentence per mini-game, written to be true for every such play.
+- 2026-12-31 — T10: the owner of a result is the browser whose saved, finished play gives the same
+  code. The reveal is shown to the owner once per code (`polaris:revealed:v1:<world>` in
+  localStorage; T11 privacy text should mention it next to the saved play).
+- 2026-12-31 — T10: the shared link has no language in it (`/r/<code>`), so the proxy opens it in
+  the language of the person who receives it.
+- 2026-12-31 — T10: "Play again" replaces the saved play with a new one. Removing it is not enough:
+  a game page that Next.js keeps in memory would bring the old play back.
 
 ## Deviations from the plan
 
@@ -158,6 +181,25 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - 2026-12-31, T09: additions the ticket did not list: the English fallback in `loadStory.ts`,
   `topAxes` moved from the engine test into `simulation.ts`, and the placeholder world taken out of
   the registry (it was a follow-up for this ticket).
+- 2026-12-31, T10: the ticket says "English strings only", but `messages.test.ts` required the same
+  keys in all three languages, and English text in `uz.json` fails the spelling test. So a group
+  that a language lacks now falls back to English (`i18n/request.ts`), and the test allows the
+  groups in `NOT_TRANSLATED_YET` (now: `Result`) to be missing. `Result.title` was removed from
+  `uz.json` and `ru.json`: its English text changed, so T12 translates it again.
+- 2026-12-31, T10: a code of a world that is not on the site is a sixth kind of unreadable code
+  (`unknown-world`), next to the five of the codec. It gets the same friendly page.
+- 2026-12-31, T10: additions the ticket did not list: engine functions `rankAxes`, `strongestAxes`,
+  `groupNeighbours` and the constant `MAX_AXIS_TOTAL`; `findWorldByNumber`; `resetGame` in
+  `gameStorage.ts`; the token `--container-figure` (width of the star map).
+- 2026-12-31, T10: "one real playthrough" was done twice in the built-in browser at 360 px. The
+  first used the finished play that T09 left in that browser; the second was a new play through the
+  interface by a script that picks two actions in every decision and leaves every mini-game at
+  once (so its profile was flat). No person played it.
+- 2026-12-31, T10: not checked with real devices or settings: the phone's share sheet (the button
+  only appears where the browser has one), a real clipboard (the built-in browser refuses it, so
+  the fallback line was seen for real and the success line with a stand-in), and the system's
+  reduced-motion setting (the reveal uses CSS transitions only, which the rule in `base.css`
+  switches off).
 
 ## Follow-ups noticed but not done
 
@@ -165,12 +207,6 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   of `eslint-config-next` only declare ESLint 9. Lint works; revisit when they update.
 - `prototype/.kalit/` holds the answer key of the Caravan test. Resolved: it is in `.gitignore`.
 - No localized 404 page yet: an unknown address shows the Next.js default.
-- T10: the result page turns the five `DecodeError` values of `codec.ts` into translated messages.
-- T10: occupation keys in `content/fields/*.json` contain a dot (`29-1141.00`), so import the JSON
-  directly; next-intl refuses message keys with dots.
-- T10: some families almost always appear together (construction + trades, education + social care).
-  Six axes cannot tell them apart; the result page should not present them as separate discoveries.
-  Wording for `strong` should stay modest: it is common for the best family.
 - T11: the O\*NET attribution text is in `docs/DATA.md`. Compare it with the licence page once more
   and link the "what we changed" list from the About page.
 - T12: add `content/fields/ru.json` and `uz.json`, and extend `src/data/fields.test.ts` to check them.
@@ -178,9 +214,6 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   (https://www.onetcenter.org/register). Not a licence condition.
 - When Motion is installed, keep its durations and easings equal to the tokens (one small file
   that mirrors them) and make JavaScript animations respect `prefers-reduced-motion`.
-- T10: the result page can show the player's flag: read `emblem` from the saved game of the world
-  (`loadGame`) and draw it with `EmblemFlag`. It is not part of the result code, so a shared link has
-  no flag.
 - The counters do not change after a mini-game or an arrival (the prototype gave coins there and
   took water on the road). The prototype also showed one line of outcome after each pick. Both
   would make the counters feel earned; they need a small change in the game shell.
@@ -205,3 +238,23 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   CSS rule was checked, the setting itself was not switched on.
 - Dev server: after a new CSS file is imported in `globals.css`, a running `npm run dev` may keep the
   old styles (Turbopack cache). Restarting it, or saving `globals.css` with a change, fixes it.
+- T12: translate the `Result` group of `messages/en.json` into `uz.json` and `ru.json`, then empty
+  `NOT_TRANSLATED_YET` in `src/i18n/messages.test.ts`. The six star names must stay short (they are
+  written inside the star map; about 9 letters fit at 360 px). The sentences of `Result.challenge`
+  must stay true for every play with a mini-game result of 3 or 4.
+- T12: the list of example jobs and "Coins, Water, and Trust" in the reveal are joined by the
+  browser's own list format, so check how they read in Uzbek and Russian.
+- T13: the share image can reuse `readResult` and `StarMap`. The page has no `noindex` and no
+  description yet.
+- T14: every page sends all messages to the browser, now including the whole `Result` group. Pass
+  only the needed groups to `NextIntlClientProvider` if the page weight matters.
+- T14: after a reload, the owner of a result sees the visitor's banner and invitation until the
+  browser has checked the saved play (a moment; longer on a slow phone). Showing nothing first would
+  move the page for every visitor instead.
+- T14: test the result page with a screen reader (the star map is one image with a label; the
+  reveal moves the focus to each new heading) and with the system's reduced-motion setting on.
+- The sentence about picks reads a little stiffly when every pick was a first pick ("in 5 of them,
+  5 times as your very first move"). A separate wording for that case would fix it.
+- A profile with a shape can still get "Faint match" for its second and third field (seen with
+  Maker + Helper). It is honest, but the owner may prefer to show fewer cards in that case.
+- `docs/figma-diagram/code.js` was not updated with the new "Inside the result page" diagram.

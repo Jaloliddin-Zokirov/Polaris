@@ -29,7 +29,132 @@
     "miniGameNotReady": "This challenge is not ready yet."
   },
   "Result": {
-    "title": "Your result"
+    "title": "What the journey showed",
+    "intro": "Ten times there was time for only two things out of three. What you reached for first, and where you stayed longer than you had to in the six challenges, drew the sky below.",
+    "reveal": {
+      "progress": "Part {current} of {total}",
+      "title1": "The road ends here.",
+      "text1": "Before you see where it led, there is something we kept from you.",
+      "title2": "The supplies were never the point.",
+      "text2": "{supplies} rose and fell along the way. None of it is in your result.",
+      "title3": "We were watching how you decide.",
+      "text3": "Which two things you made time for when there was time for only two. Where you stayed longer than you had to. Here is what that showed.",
+      "continue": "Continue",
+      "show": "Show me",
+      "skip": "Skip"
+    },
+    "visitor": {
+      "title": "A traveller shared this with you",
+      "text": "It was written for them, so “you” below means the traveller. Your own journey would draw a different sky."
+    },
+    "axes": {
+      "R": {
+        "name": "Maker",
+        "text": "Work you can touch. Tools, materials, animals, open air, and something solid to show at the end of the day."
+      },
+      "I": {
+        "name": "Seeker",
+        "text": "The pull to understand. Watching closely, comparing, and staying with a puzzle until it gives way."
+      },
+      "A": {
+        "name": "Artist",
+        "text": "Making what was not there before: a shape, a story, a sound, a new way to show an old thing."
+      },
+      "S": {
+        "name": "Helper",
+        "text": "Turning towards people. Listening, teaching, looking after, and noticing who is being left behind."
+      },
+      "E": {
+        "name": "Leader",
+        "text": "Setting things in motion. Persuading, deciding, striking a deal, and carrying the risk that comes with it."
+      },
+      "C": {
+        "name": "Keeper",
+        "text": "Keeping things in order. Counting, checking and planning, so that others can rely on what is there."
+      }
+    },
+    "sky": {
+      "title": "Six stars",
+      "text": "Everyone carries all six. What differs is how brightly each one shines.",
+      "mapLabel": "A star map with six stars. The brightest: {stars}.",
+      "mapLabelEven": "A star map with six stars of nearly the same brightness."
+    },
+    "brightest": {
+      "title": "Your brightest stars",
+      "text": "These came forward most often when you had to choose.",
+      "picked": "It was on offer in {offered} decisions. You made time for it in {picked} of them{first, plural, =0 {.} one {, once as your very first move.} =2 {, twice as your very first move.} other {, # times as your very first move.}}",
+      "actions": "From your journey"
+    },
+    "challenge": {
+      "repair": "In “{title}” you got it open and then asked for the harder one.",
+      "ledger": "In “{title}” you took on one more row than you had to.",
+      "cargo": "In “{title}” you weighed things with care and stayed for the checking.",
+      "emblem": "In “{title}” you kept working on your design well after it was good enough.",
+      "conversation": "In “{title}” you gave your time and attention when you could have walked on.",
+      "bargain": "In “{title}” you drove the bargain yourself instead of taking what was offered."
+    },
+    "others": {
+      "title": "The other stars",
+      "text": "Still yours, only quieter on this journey. Brighter ones first."
+    },
+    "even": {
+      "title": "An even sky",
+      "text": "No star outshines the others here: across the journey you gave nearly the same weight to all six. That is a result, not a missing one. People with even interests often like work that mixes several kinds of things, and they tend to have more than one good direction.",
+      "listTitle": "All six, side by side"
+    },
+    "fields": {
+      "title": "Where this sky points",
+      "text": "Out of {count} kinds of work, these sit closest to the shape of your sky. They are directions worth a look, not a verdict.",
+      "evenNote": "With an even sky the order is less certain than usual. Read it as a place to start looking.",
+      "evenNone": "This sky is so even that no kind of work sits closer to it than the rest. Another journey may tip the balance.",
+      "examples": "For example",
+      "neighbours": "Almost the same direction: {fields}."
+    },
+    "strength": {
+      "strong": "Close match",
+      "moderate": "Partial match",
+      "weak": "Faint match"
+    },
+    "further": {
+      "title": "Further from this journey",
+      "text": "These lean on the stars that shone least this time. That says nothing about what you could learn or come to enjoy. It only shows where this one journey did not go."
+    },
+    "honesty": {
+      "title": "A game, not a diagnosis",
+      "text": "Ten decisions and six small challenges cannot measure a person. They can show what you reached for on one evening, on one road. Treat it as a question worth asking yourself, not as an answer.",
+      "link": "How it works, and where it falls short"
+    },
+    "share": {
+      "title": "Keep it or pass it on",
+      "text": "The whole result lives in the link. Nothing about you is kept on our side.",
+      "copy": "Copy link",
+      "copied": "Link copied.",
+      "copyFailed": "Copying did not work. Here is the link:",
+      "share": "Share",
+      "shareText": "A ten-minute journey told me something about how I decide.",
+      "code": "Journey code"
+    },
+    "next": {
+      "ownerTitle": "The road is still there",
+      "ownerText": "A second journey rarely draws the very same sky. That is part of the answer too.",
+      "again": "Play again",
+      "another": "Choose another world",
+      "visitorTitle": "What would your sky look like?",
+      "visitorText": "The journey takes about ten minutes. There are no right answers, only your own way of going.",
+      "start": "Start the journey",
+      "worlds": "See all worlds"
+    },
+    "invalid": {
+      "title": "This result cannot be read",
+      "wrong-length": "A result code has 12 letters and digits. This one has a different number, so part of the link may be missing.",
+      "invalid-character": "This code holds a character that never appears in a result code. The link may have been changed on the way.",
+      "wrong-checksum": "One character of this code looks mistyped, or two have swapped places. Compare it with the original link.",
+      "unsupported-version": "This result was made by another version of the site, and this one cannot read it.",
+      "invalid-data": "This code is well formed, but it does not describe a journey that could have happened.",
+      "unknown-world": "This result comes from a world that is not on the site.",
+      "hint": "The surest way to a result is a journey of your own.",
+      "home": "Choose a world"
+    }
   },
   "About": {
     "title": "About"
