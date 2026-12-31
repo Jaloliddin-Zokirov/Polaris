@@ -1,6 +1,11 @@
 {
   "Metadata": {
-    "siteName": "Polaris"
+    "siteName": "Polaris",
+    "description": {
+      "hub": "10 daqiqalik hikoya-safar. Tanlov qiling, oxirida özingiz haqingizda bir narsa aytamiz. Bepul, röyxatdan ötişsiz.",
+      "about": "Polaris qanday işlaydi, nimani ayta olmaydi, maʼlumotlar qayerdan olingan va javoblaringiz bilan nima böladi.",
+      "result": "Polaris safarida yölovçining tanlovlari çizgan osmon va u işora qilayotgan iş turlari."
+    }
   },
   "LanguageSwitcher": {
     "label": "Til"
@@ -244,5 +249,11 @@
   "Site": {
     "promise": "Akkauntsiz. Kuzatuvsiz.",
     "about": "Sayt haqida"
+  },
+  "ShareCard": {
+    "heading": "Yölovçining osmoni",
+    "brightest": "Eng yorqin yulduzlar",
+    "field": "Eng yaqin iş turi",
+    "invite": "Sizniki qanday böladi?"
   }
 }

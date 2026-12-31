@@ -10,7 +10,18 @@ import { loadStory } from "@/worlds/loadStory";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Result");
-  return { title: t("title") };
+  const meta = await getTranslations("Metadata");
+  const title = t("title");
+  const description = meta("description.result");
+
+  // Results are personal and endless, so search engines are asked to leave them out. Link
+  // previews still work: the share image is the file next to this one.
+  return {
+    title,
+    description,
+    robots: { index: false, follow: true },
+    openGraph: { title, description, siteName: meta("siteName"), type: "website" },
+  };
 }
 
 // The code is only known from the URL, so reading it has to happen inside <Suspense>.

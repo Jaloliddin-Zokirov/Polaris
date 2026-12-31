@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getLocale } from "next-intl/server";
 import { GameRunner } from "@/components/game/GameRunner";
 import { findWorld, WORLDS } from "@/worlds";
+import { pageMetadata } from "@/seo/pageMetadata";
 import { loadStory } from "@/worlds/loadStory";
 
 export function generateStaticParams() {
@@ -16,7 +17,16 @@ export async function generateMetadata({
   const world = findWorld((await params).world);
   if (!world) notFound();
 
-  return { title: (await loadStory(world.id, await getLocale())).title };
+  const locale = await getLocale();
+  const story = await loadStory(world.id, locale);
+
+  return pageMetadata({
+    locale,
+    path: `/play/${world.id}`,
+    title: story.title,
+    // A listed world always has a teaser (worlds.test.ts).
+    description: story.teaser ?? story.title,
+  });
 }
 
 // The world id is only known from the URL, so reading it has to happen inside <Suspense>.

@@ -1,5 +1,14 @@
-import { MAX_AXIS_TOTAL } from "@/engine/scoring";
 import { AXES, type Axis, type AxisTotals } from "@/engine/types";
+import {
+  CENTRE,
+  DOT_RADIUS,
+  HALO_RADIUS,
+  INNER_RING_RADII,
+  OUTER_RADIUS,
+  pointAt,
+  radiusFor,
+  sparkPath,
+} from "./logic/starGeometry";
 
 type StarMapProps = {
   totals: AxisTotals;
@@ -11,17 +20,6 @@ type StarMapProps = {
   label: string;
 };
 
-// The drawing is 340 x 280 units: a circle in the middle, with room for a name on every side.
-const CENTRE = { x: 170, y: 140 };
-// A star with the highest possible total sits on the outer circle. A star with no points still
-// sits a little off the centre, so the shape never collapses into a line.
-const OUTER_RADIUS = 92;
-const INNER_RADIUS = 12;
-const INNER_RING_RADII = [36, 64];
-const SPARK_SIZE = 10; // from the centre of a bright star to the tip of a ray
-const HALO_RADIUS = 16;
-const DOT_RADIUS = 3.5;
-
 // Where the name of each star goes, from the top clockwise, measured from the outer circle.
 // The gaps keep a name clear of the halo of a bright star that sits on the circle.
 const NAME_PLACES = [
@@ -32,30 +30,6 @@ const NAME_PLACES = [
   { anchor: "end", baseline: "middle", dx: -18, dy: 6 },
   { anchor: "end", baseline: "middle", dx: -18, dy: -6 },
 ] as const;
-
-// The point of star number `index` (0 = top, then clockwise) at a distance from the centre.
-function pointAt(index: number, radius: number) {
-  const angle = (index / AXES.length) * Math.PI * 2 - Math.PI / 2;
-  return {
-    x: Math.round((CENTRE.x + Math.cos(angle) * radius) * 10) / 10,
-    y: Math.round((CENTRE.y + Math.sin(angle) * radius) * 10) / 10,
-  };
-}
-
-// More points, further out. The scale is fixed (0 to the highest possible total), so the shape
-// is never stretched to look more dramatic than the play was.
-function radiusFor(total: number): number {
-  return INNER_RADIUS + (OUTER_RADIUS - INNER_RADIUS) * (total / MAX_AXIS_TOTAL);
-}
-
-// A four-pointed spark, like the pole star of the background sky.
-function sparkPath({ x, y }: { x: number; y: number }): string {
-  const s = SPARK_SIZE;
-  return (
-    `M${x} ${y - s} Q${x} ${y} ${x + s} ${y} Q${x} ${y} ${x} ${y + s} ` +
-    `Q${x} ${y} ${x - s} ${y} Q${x} ${y} ${x} ${y - s}Z`
-  );
-}
 
 // The profile as a small constellation: six stars, one per axis, joined into a shape.
 // It shows no numbers on purpose: the shape is the message.

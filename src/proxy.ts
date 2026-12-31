@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
-// Redirects "/" to the best locale, remembers it in a cookie and sends hreflang Link headers.
+// Redirects "/" to the best locale, and remembers it in a cookie.
 export default createMiddleware(routing);
 
 export const config = {

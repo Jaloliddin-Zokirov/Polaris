@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- The pole star on the night sky: colours "night" and "accent-strong" of tokens.css. -->
+  <rect width="24" height="24" rx="5" fill="#080b1a" />
+  <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2Z" fill="#f6ebc9" />
+</svg>

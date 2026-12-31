@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { AboutSection } from "@/components/about/AboutSection";
 import { BulletList } from "@/components/about/BulletList";
 import { DataSource } from "@/components/about/DataSource";
@@ -9,12 +9,20 @@ import { HowItWorks } from "@/components/about/HowItWorks";
 import { Card } from "@/components/ui/Card";
 import { TEXT_LINK } from "@/components/ui/linkStyles";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/seo/pageMetadata";
 
 const PORTFOLIO_URL = "https://jzzdev.uz";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("About");
-  return { title: t("title") };
+  const meta = await getTranslations("Metadata");
+
+  return pageMetadata({
+    locale: await getLocale(),
+    path: "/about",
+    title: t("title"),
+    description: meta("description.about"),
+  });
 }
 
 export default function AboutPage() {

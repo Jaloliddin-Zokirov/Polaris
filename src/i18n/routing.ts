@@ -8,4 +8,7 @@ export const routing = defineRouting({
   defaultLocale: "en",
   // next-intl keeps the choice only until the browser closes unless maxAge is set.
   localeCookie: { maxAge: ONE_YEAR_IN_SECONDS },
+  // hreflang links are written into the pages' metadata (src/seo/pageMetadata.ts), from the
+  // configured site address rather than from the host of the request.
+  alternateLinks: false,
 });

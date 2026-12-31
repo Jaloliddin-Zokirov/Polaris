@@ -1,6 +1,11 @@
 {
   "Metadata": {
-    "siteName": "Polaris"
+    "siteName": "Polaris",
+    "description": {
+      "hub": "A ten-minute story journey. Make your choices, and at the end we will tell you something about yourself. Free, no sign-up.",
+      "about": "How Polaris works, what it cannot tell you, where the data comes from and what happens to your answers.",
+      "result": "The sky a traveller’s choices drew on a Polaris journey, and the kinds of work it points to."
+    }
   },
   "LanguageSwitcher": {
     "label": "Language"
@@ -244,5 +249,11 @@
   "Site": {
     "promise": "No accounts. No tracking.",
     "about": "About"
+  },
+  "ShareCard": {
+    "heading": "A traveller’s sky",
+    "brightest": "Brightest stars",
+    "field": "Closest kind of work",
+    "invite": "What would yours look like?"
   }
 }
