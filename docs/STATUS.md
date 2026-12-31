@@ -2,7 +2,7 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** T15 (after the owner reviews T14)
+**Next ticket:** none. T15 is in review; the owner reviews T14 and T15 next.
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Updated at the end of every ticket. A new chat reads this file first, then its o
 | T12 | Translations (uz, ru) | Sonnet 5.6 / medium | done |
 | T13 | Share card and SEO | Sonnet 5.6 / medium | done |
 | T14 | QA, accessibility, performance | Sonnet 5.6 / medium | in review |
-| T15 | Deploy guide and README | Haiku 5.5 / low | todo |
+| T15 | Deploy guide and README | Haiku 5.5 / low | in review |
 
 Status values: `todo`, `in review` (work done, waiting for the owner), `done` (owner merged it).
 
@@ -149,6 +149,16 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   opens in the receiver's language.
 - 2026-12-31 — T14: end-to-end tests run in the installed Google Chrome (no browser download).
   Lighthouse is run with `npx`, not added to the project. Numbers are in `docs/QA.md`.
+- 2026-12-31 — T15: deploy target is Vercel (Hobby plan). `docs/DEPLOY.md` sets `SITE_URL` before the
+  first build and again after the domain is connected, because the address is written at build time.
+- 2026-12-31 — T15: the root `README.md` is the portfolio page. It names no author and links no
+  GitHub profile, as the owner asked for the site.
+
+## Open for the owner (T15)
+
+- Story texts: no licence chosen yet (the code is MIT, see `LICENSE`). The copyright line says
+  "Polaris contributors"; replace it with a name if you want one.
+- Add screenshots: the README has a placeholder comment where they go (`docs/screenshots/`).
 
 ## Deviations from the plan
 
@@ -281,7 +291,6 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   Maker + Helper). It is honest, but the owner may prefer to show fewer cards in that case.
 - `docs/figma-diagram/code.js` was not updated with the new "Inside the result page" diagram.
 - Owner: review the Uzbek and Russian texts (T12).
-- T15: the deploy guide must set `SITE_URL` before the build.
 - A code where one axis is high and the other five are equal names all six stars as "brightest"
   (page and share image alike), because ties with the second are included.
 - `docs/figma-diagram/code.js` does not know about the share image and SEO files.
