@@ -14,6 +14,8 @@ type BrightStarProps = {
 // One of the player's strongest axes, explained with what they actually did on the journey.
 export function BrightStar({ axis, moments, story }: BrightStarProps) {
   const t = useTranslations("Result");
+  // "5 of them, 5 times as your very first move" reads badly, so that case has its own sentence.
+  const alwaysFirst = moments.picked > 1 && moments.pickedFirst === moments.picked;
   const challengeTitle = moments.miniGame && story.miniGames?.[moments.miniGame]?.title;
 
   return (
@@ -25,7 +27,7 @@ export function BrightStar({ axis, moments, story }: BrightStarProps) {
 
       <div className="grid gap-3 border-t border-line pt-4 text-sm">
         <p>
-          {t("brightest.picked", {
+          {t(alwaysFirst ? "brightest.pickedAlwaysFirst" : "brightest.picked", {
             offered: moments.offered,
             picked: moments.picked,
             first: moments.pickedFirst,

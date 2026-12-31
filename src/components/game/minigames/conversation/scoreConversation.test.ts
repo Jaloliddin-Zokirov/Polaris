@@ -7,9 +7,11 @@ describe("scoreConversation", () => {
     expect(scoreConversation({ listening: 0, chats: 0 })).toBe(0);
   });
 
-  it("adds listening replies and chats, up to 4", () => {
-    expect(scoreConversation({ listening: 2, chats: 0 })).toBe(2);
+  it("gives up to 2 for listening and 1 for each chat", () => {
+    expect(scoreConversation({ listening: 1, chats: 0 })).toBe(1);
+    expect(scoreConversation({ listening: 3, chats: 0 })).toBe(2);
     expect(scoreConversation({ listening: 0, chats: 2 })).toBe(2);
+    expect(scoreConversation({ listening: 3, chats: 1 })).toBe(3);
     expect(scoreConversation({ listening: 3, chats: 2 })).toBe(4);
   });
 });

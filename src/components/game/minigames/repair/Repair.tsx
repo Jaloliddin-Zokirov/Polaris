@@ -19,6 +19,7 @@ export function Repair({ texts, takeFocus, onComplete }: MiniGameProps<"repair">
   const [levers, setLevers] = useState(() => dark(LEVERS.length));
   const [grid, setGrid] = useState(() => dark(GRID_SIDE * GRID_SIDE));
   const [presses, setPresses] = useState(0);
+  const [secondPresses, setSecondPresses] = useState(0);
 
   const finish = () =>
     onComplete(
@@ -26,6 +27,7 @@ export function Repair({ texts, takeFocus, onComplete }: MiniGameProps<"repair">
         presses,
         openedFirst: phase !== "levers",
         tookSecond: phase === "grid" || phase === "solved",
+        secondPresses,
         openedSecond: phase === "solved",
       }),
     );
@@ -40,6 +42,7 @@ export function Repair({ texts, takeFocus, onComplete }: MiniGameProps<"repair">
   const press = (cell: number) => {
     const next = flip(grid, gridTargets(cell));
     setGrid(next);
+    setSecondPresses(secondPresses + 1);
     if (allLit(next)) setPhase("solved");
   };
 

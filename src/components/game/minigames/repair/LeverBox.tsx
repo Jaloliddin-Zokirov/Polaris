@@ -16,6 +16,9 @@ const MARKS = ["◆", "●", "▲", "■", "✚"];
 
 // The small box: five lamps and five levers.
 export function LeverBox({ lamps, leverLabel, litText, onPull }: LeverBoxProps) {
+  // The lamps are only drawn, so screen readers get the numbers of the lit ones.
+  const litNumbers = lamps.flatMap((isLit, index) => (isLit ? [index + 1] : []));
+
   return (
     <div className="grid justify-items-center gap-4">
       <div aria-hidden className="flex gap-3">
@@ -30,7 +33,8 @@ export function LeverBox({ lamps, leverLabel, litText, onPull }: LeverBoxProps) 
         ))}
       </div>
       <p role="status" className="text-sm text-star-soft">
-        {fillText(litText, { on: lamps.filter(Boolean).length, total: lamps.length })}
+        {fillText(litText, { on: litNumbers.length, total: lamps.length })}
+        {litNumbers.length > 0 && <span className="sr-only"> ({litNumbers.join(", ")})</span>}
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         {LEVERS.map((_, lever) => (

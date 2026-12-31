@@ -8,17 +8,20 @@ import type { MiniGameProps } from "../types";
 import { BUYER_OFFER, OPENINGS, type Opening } from "./prices";
 import { scoreBargain } from "./scoreBargain";
 
-type Phase = "start" | "price" | "counter" | "raised" | "sold";
+type Phase = "start" | "price" | "counter" | "raised" | "final" | "sold";
 
-// Sell something: who speaks first, how much to ask, and whether to hold out.
+// The buyer answers, raises once and then says a last word.
+const MAX_PUSHES = 2;
+
+// Sell something: who speaks first, how much to ask, and how long to hold out.
 export function Bargain({ texts, takeFocus, onComplete }: MiniGameProps<"bargain">) {
   const [phase, setPhase] = useState<Phase>("start");
   const [tookLead, setTookLead] = useState(false);
   const [opening, setOpening] = useState<Opening | null>(null);
-  const [pushed, setPushed] = useState(false);
+  const [pushes, setPushes] = useState(0);
 
-  const offer = opening ? (pushed ? opening.raised : opening.counter) : BUYER_OFFER;
-  const finish = () => onComplete(scoreBargain({ tookLead, opening: opening?.id ?? null, pushed }));
+  const offer = opening ? [opening.counter, opening.raised, opening.final][pushes] : BUYER_OFFER;
+  const finish = () => onComplete(scoreBargain({ tookLead, opening: opening?.id ?? null, pushes }));
 
   const start = (lead: boolean) => {
     setTookLead(lead);
@@ -31,8 +34,8 @@ export function Bargain({ texts, takeFocus, onComplete }: MiniGameProps<"bargain
   };
 
   const push = () => {
-    setPushed(true);
-    setPhase("raised");
+    setPushes(pushes + 1);
+    setPhase(pushes + 1 < MAX_PUSHES ? "raised" : "final");
   };
 
   const story: Record<Phase, string> = {
@@ -40,6 +43,7 @@ export function Bargain({ texts, takeFocus, onComplete }: MiniGameProps<"bargain
     price: tookLead ? texts.yourTurn : texts.theirOffer,
     counter: texts.counter,
     raised: texts.raised,
+    final: texts.final,
     sold: texts.sold,
   };
 
@@ -68,14 +72,14 @@ export function Bargain({ texts, takeFocus, onComplete }: MiniGameProps<"bargain
               {fillText(texts.ask, { price: choice.ask })}
             </Button>
           ))}
-        {(phase === "counter" || phase === "raised") && (
+        {(phase === "counter" || phase === "raised" || phase === "final") && (
           <Button variant="secondary" onClick={() => setPhase("sold")}>
             {fillText(texts.accept, { price: offer })}
           </Button>
         )}
-        {phase === "counter" && (
+        {(phase === "counter" || phase === "raised") && (
           <Button variant="secondary" onClick={push}>
-            {texts.push}
+            {phase === "counter" ? texts.push : texts.pushAgain}
           </Button>
         )}
         {(phase === "start" || phase === "price") && (

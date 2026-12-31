@@ -39,6 +39,10 @@ So the variable must be set before the build runs.
 If you do not have the domain yet, use the address Vercel shows after the first deploy, for example
 `https://polaris-xyz.vercel.app`, and change the value later (step 6).
 
+When `SITE_URL` is not set at all, a build on Vercel uses the project's production domain
+(`VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets by itself). Anywhere else the links would point
+to `localhost`, so set the variable there.
+
 ## 4. Check the Node.js version
 
 1. Go to **Settings → General → Node.js Version** and choose **22.x**.

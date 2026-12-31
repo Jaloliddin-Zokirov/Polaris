@@ -14,6 +14,10 @@ type SealRoundProps = {
   onPick: (place: number) => void;
 };
 
+// Signs next to the colours, for players who cannot tell green from red.
+const FALSE_SEAL_MARK = "✓";
+const WRONG_PICK_MARK = "✕";
+
 // Twelve seals, one of them false. After the pick the false one is marked.
 export function SealRound({ falseSeal, falsePlace, answer, texts, onPick }: SealRoundProps) {
   const shapeAt = (place: number) => (place === falsePlace ? falseSeal : TRUE_SEAL);
@@ -37,11 +41,16 @@ export function SealRound({ falseSeal, falsePlace, answer, texts, onPick }: Seal
           aria-label={nameOf(place)}
           onClick={() => onPick(place)}
           className={joinClasses(
-            "grid justify-items-center rounded-md border py-2 transition",
+            "relative grid justify-items-center rounded-md border py-2 transition",
             look(place),
           )}
         >
           <Seal {...shapeAt(place)} />
+          {answer !== null && (place === falsePlace || place === answer) && (
+            <span aria-hidden className="absolute top-1 right-2 text-sm font-medium">
+              {place === falsePlace ? FALSE_SEAL_MARK : WRONG_PICK_MARK}
+            </span>
+          )}
         </button>
       ))}
     </div>

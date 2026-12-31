@@ -83,7 +83,8 @@ export function StarField() {
               opacity={star.opacity}
             />
           ))}
-          <path d={POLE_STAR_PATH} className="fill-accent-strong" />
+          {/* On a phone the pole star ends up behind the text, so it is dimmed there. */}
+          <path d={POLE_STAR_PATH} className="fill-accent-strong opacity-40 sm:opacity-100" />
         </g>
       </svg>
 

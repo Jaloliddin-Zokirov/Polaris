@@ -80,7 +80,7 @@ export function Ledger({ texts, takeFocus, onComplete }: MiniGameProps<"ledger">
             {step < OFFER - 1 ? texts.next : texts.continue}
           </Button>
         )}
-        {step < OFFER && answer === null && (
+        {step !== OFFER && answer === null && (
           <Button variant="ghost" onClick={finish}>
             {texts.leave}
           </Button>

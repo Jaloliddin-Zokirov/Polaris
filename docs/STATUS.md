@@ -2,7 +2,8 @@
 
 Updated at the end of every ticket. A new chat reads this file first, then its own ticket.
 
-**Next ticket:** none. T15 is in review; the owner reviews T14 and T15 next.
+**Next ticket:** none. All fifteen tickets are merged. A whole-project review ran on 2026-12-31;
+its changes wait in the working tree for the owner (see Deviations, "review").
 
 | Ticket | Title | Model / effort | Status |
 |---|---|---|---|
@@ -19,8 +20,8 @@ Updated at the end of every ticket. A new chat reads this file first, then its o
 | T11 | Hub and About pages | Sonnet 5.6 / high | done |
 | T12 | Translations (uz, ru) | Sonnet 5.6 / medium | done |
 | T13 | Share card and SEO | Sonnet 5.6 / medium | done |
-| T14 | QA, accessibility, performance | Sonnet 5.6 / medium | in review |
-| T15 | Deploy guide and README | Haiku 5.5 / low | in review |
+| T14 | QA, accessibility, performance | Sonnet 5.6 / medium | done |
+| T15 | Deploy guide and README | Haiku 5.5 / low | done |
 
 Status values: `todo`, `in review` (work done, waiting for the owner), `done` (owner merged it).
 
@@ -154,6 +155,22 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - 2026-12-31 — T15: the root `README.md` is the portfolio page. It names no author and links no
   GitHub profile, as the owner asked for the site.
 
+- 2026-12-31 — Review (the owner left these three to the reviewer): **mini-game points follow one
+  rule.** The part everyone goes through gives at most 2 of the 4 points; the other 2 come from
+  something the player chose to do on top of it, and no single press is worth more than 1. Changed
+  to fit: the bargain (a bold ask is worth 1 like a fair one, and holding out can be done twice,
+  with a new last word from the buyer), the conversation (listening gives at most 2) and the repair
+  (a real try at the second box counts like opening it). `minigames/points.test.ts` keeps the rule.
+- 2026-12-31 — Review: **the T09 blind check is accepted as it stands.** The actions stay clear: an
+  action that honestly stands for a kind of work can always be sorted by a reader who sees all
+  thirty side by side, and vaguer actions would give a weaker result. What hides the measuring is
+  the play itself (one scene at a time, a story, counters), and the About page says openly that
+  the result can be steered. Whether that works can only be learned from people; that check stays
+  in Follow-ups.
+- 2026-12-31 — Review: **the Uzbek story keeps "çöl"** where English says "steppe". It is the
+  word of the place itself (Mirzaçöl is the Hungry Steppe) and covers dry steppe as well as desert;
+  "daşt" would read as bookish.
+
 ## Open for the owner (T15)
 
 - Story texts: no licence chosen yet (the code is MIT, see `LICENSE`). The copyright line says
@@ -210,7 +227,7 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   runs changed nothing. Reason: an action that honestly stands for an axis can be recognised by
   anyone who is asked to sort all thirty; hiding it would mean vaguer actions and a weaker result.
   What protects the player is the play itself: one scene at a time, a story, counters. That needs
-  a check with people, not with a model. Owner decides: accept, or rewrite towards vaguer actions.
+  a check with people, not with a model. Decided on 2026-12-31: accepted (see Decisions).
 - 2026-12-31, T09: the balance test cannot tell whether the words of an action fit its axis: a bot
   picks by the axis written in `world.ts`. It proves the structure (all ten decisions, six
   mini-games, a valid code, equal rewards); the fit of the words was checked by the readers above.
@@ -262,13 +279,24 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
   are in `src/seo/README.md`.
 - 2026-12-31, T14: additions the ticket did not list: `@playwright/test` as a dev dependency, the
   `npm run test:e2e` command, the `Game.loading` message and two seal texts per world.
+- 2026-12-31, review: a whole-project review outside the tickets, asked for by the owner. Four
+  sub-agents read the code and the translations; the pages were looked at in the browser at 375 px.
+  Fixed: a localized "not found" page (`[locale]/not-found.tsx` and the catch-all `[...rest]`); the
+  "Start over" dialog stayed open and blocked scrolling after the browser's Back button (`Modal`);
+  a result kept treating a player as its owner after they started a new journey (`useViewer`); a
+  profile with one clear leader no longer names all six stars (`strongestAxes`); a separate sentence
+  when every pick was a first pick; the ledger's extra row can be left; leaving the loads after
+  balancing them keeps the balance points; each "Move here" button names its load; the false seal
+  and a wrong pick carry a sign besides the colour; screen readers hear which lamps are lit; a
+  failed share falls back to copying; `SITE_URL` falls back to Vercel's production domain; the
+  story tests read the language files without the English fallback; about thirty wording fixes in
+  `uz` and `ru`. Checked after the fixes: unit tests, lint, build and the end-to-end tests pass.
 
 ## Follow-ups noticed but not done
 
 - ESLint 10 (the Next template default) prints peer-dependency warnings on `npm install`: some plugins
   of `eslint-config-next` only declare ESLint 9. Lint works; revisit when they update.
 - `prototype/.kalit/` holds the answer key of the Caravan test. Resolved: it is in `.gitignore`.
-- No localized 404 page yet: an unknown address shows the Next.js default.
 - Owner: O\*NET asks developers who use the database to fill in an optional registration form
   (https://www.onetcenter.org/register). Not a licence condition.
 - When Motion is installed, keep its durations and easings equal to the tokens (one small file
@@ -285,17 +313,30 @@ Status values: `todo`, `in review` (work done, waiting for the owner), `done` (o
 - T14: after a reload, the owner of a result sees the visitor's banner and invitation until the
   browser has checked the saved play (a moment; longer on a slow phone). Showing nothing first would
   move the page for every visitor instead.
-- The sentence about picks reads a little stiffly when every pick was a first pick ("in 5 of them,
-  5 times as your very first move"). A separate wording for that case would fix it.
 - A profile with a shape can still get "Faint match" for its second and third field (seen with
   Maker + Helper). It is honest, but the owner may prefer to show fewer cards in that case.
 - `docs/figma-diagram/code.js` was not updated with the new "Inside the result page" diagram.
 - Owner: review the Uzbek and Russian texts (T12).
-- A code where one axis is high and the other five are equal names all six stars as "brightest"
-  (page and share image alike), because ties with the second are included.
 - `docs/figma-diagram/code.js` does not know about the share image and SEO files.
 - LCP is 3.2-3.3 s on mobile: preload fonts per language, and pass only the needed message groups
   to `NextIntlClientProvider`, if it should go under 2.5 s.
 - Test the result page with a screen reader, and the site on a real phone and in Safari.
-- On a 360 px screen the pole star of the sky sits behind the hub's promise line.
 - Owner: review the new short texts in `uz` and `ru` (`Game.loading`, `sealShape`, `sealTurned`).
+- A double click on "Next page" (ledger), "Next round" (seals) or an ask (bargain) can land on the
+  button that takes its place and leave the game or accept a price. Keeping the leave button in its
+  own row, or ignoring the second click of a double click, would fix it.
+- A reload or a language switch in the middle of a mini-game starts that mini-game again (only
+  finished results are saved), so a player can see the ledger's answers and then redo it.
+- A visitor who already has a finished journey and presses "Start the journey" on someone else's
+  result lands on the last screen of their old journey. "Start over" there is the way out.
+- `worlds.test.ts` compares the mini-game text keys of a language with the English file only. A key
+  missing from all three languages passes; an explicit key list per game would catch it.
+- The pole star is only dimmed on phones (it still sits behind the hub's promise line at 360 px).
+  Moving it there would need a second drawing of the sky.
+- Owner: look over the names changed in the review: "Yurist", "Bortkuzatuvçi", "Favqulodda
+  xizmatlar dispetçeri" (uz), "Спортивный судья", "Инженер авиакосмической техники" (ru), and the
+  two new lines of the bargain (`pushAgain`, `final`) in `uz` and `ru`.
+- The mini-games now cost the same on paper, but three of them still ask for a right answer in
+  part (the ledger's rows, the seals, opening the first box) and the other three do not. Whether
+  that tilts results can only be seen in real plays: once people have played, compare the average
+  points of the six games and adjust the rules in `score*.ts`.

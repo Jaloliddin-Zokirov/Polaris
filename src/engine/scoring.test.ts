@@ -74,6 +74,15 @@ describe("ranking the axes", () => {
     expect(strongestAxes({ R: 7, I: 9, A: 4, S: 7, E: 2, C: 4 })).toEqual(["I", "R", "S"]);
     expect(strongestAxes({ R: 9, I: 9, A: 9, S: 1, E: 1, C: 1 })).toEqual(["R", "I", "A"]);
   });
+
+  it("names only the clear leaders when the tie with the second is too wide to mean anything", () => {
+    expect(strongestAxes({ R: 10, I: 4, A: 4, S: 4, E: 4, C: 4 })).toEqual(["R"]);
+    expect(strongestAxes({ R: 9, I: 9, A: 5, S: 5, E: 5, C: 5 })).toEqual(["R", "I"]);
+  });
+
+  it("keeps a wide tie at the very top, because nothing stands above it", () => {
+    expect(strongestAxes({ R: 7, I: 7, A: 7, S: 7, E: 3, C: 3 })).toEqual(["R", "I", "A", "S"]);
+  });
 });
 
 describe("profile", () => {

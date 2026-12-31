@@ -7,7 +7,10 @@ export type ConversationPlay = {
   chats: number;
 };
 
-// One point for every listening reply and every chat, up to 4.
+// The talk itself is worth this much, however many of its replies listened.
+const MAX_FOR_LISTENING = 2;
+
+// Up to 2 for the listening replies in the talk, and 1 for each chat the player stays for.
 export function scoreConversation({ listening, chats }: ConversationPlay): MiniGameResult {
-  return Math.min(4, listening + chats) as MiniGameResult;
+  return (Math.min(MAX_FOR_LISTENING, listening) + chats) as MiniGameResult;
 }

@@ -6,14 +6,17 @@ export type BargainPlay = {
   tookLead: boolean;
   // Null when the player left before asking.
   opening: OpeningId | null;
-  // Held out for more instead of taking the first answer.
-  pushed: boolean;
+  // How many times the player held out for more instead of shaking hands (0-2).
+  pushes: number;
 };
 
-const AMBITION: Record<OpeningId, number> = { modest: 0, fair: 1, bold: 2 };
+// Asking for more than the lowest price. A bolder ask is one press like any other, so it is not
+// worth more than a fair one.
+const ASKED_MORE: Record<OpeningId, number> = { modest: 0, fair: 1, bold: 1 };
 
-// Up to 2 for the ambition of the opening, 1 for taking the lead, 1 for pushing on.
-export function scoreBargain({ tookLead, opening, pushed }: BargainPlay): MiniGameResult {
-  const ambition = opening ? AMBITION[opening] : 0;
-  return (ambition + Number(tookLead) + Number(pushed)) as MiniGameResult;
+// The sale itself gives up to 2: taking the lead and asking for more than the lowest price.
+// Holding out, which nobody has to do, gives 1 each time.
+export function scoreBargain({ tookLead, opening, pushes }: BargainPlay): MiniGameResult {
+  const askedMore = opening ? ASKED_MORE[opening] : 0;
+  return (Number(tookLead) + askedMore + pushes) as MiniGameResult;
 }

@@ -10,7 +10,8 @@ import { difference, loadTotals, MAX_DIFFERENCE, START_PLACES, WEIGHTS } from ".
 type BalanceLoadsProps = {
   texts: MiniGameTexts["cargo"];
   onDepart: (difference: number) => void;
-  onLeave: () => void;
+  // The difference of the loads when they are even enough to set off, otherwise null.
+  onLeave: (difference: number | null) => void;
 };
 
 // First pick a bale, then the load it should go to.
@@ -19,6 +20,7 @@ export function BalanceLoads({ texts, onDepart, onLeave }: BalanceLoadsProps) {
   const [selected, setSelected] = useState<number | null>(null);
   const gap = difference(places);
   const canDepart = gap <= MAX_DIFFERENCE;
+  const hasMoved = places !== START_PLACES;
 
   const moveTo = (load: number) => {
     setPlaces(places.map((place, bale) => (bale === selected ? load : place)));
@@ -57,6 +59,8 @@ export function BalanceLoads({ texts, onDepart, onLeave }: BalanceLoadsProps) {
             </div>
             <Button
               variant="secondary"
+              // Three buttons carry the same words, so each one also names its load.
+              aria-label={`${texts.moveHere}: ${fillText(texts.load, { number: load + 1 })}`}
               aria-disabled={selected === null || places[selected] === load}
               onClick={() => selected !== null && moveTo(load)}
             >
@@ -73,7 +77,7 @@ export function BalanceLoads({ texts, onDepart, onLeave }: BalanceLoadsProps) {
         <Button aria-disabled={!canDepart} onClick={() => canDepart && onDepart(gap)}>
           {texts.depart}
         </Button>
-        <Button variant="ghost" onClick={onLeave}>
+        <Button variant="ghost" onClick={() => onLeave(hasMoved && canDepart ? gap : null)}>
           {texts.leave}
         </Button>
       </div>

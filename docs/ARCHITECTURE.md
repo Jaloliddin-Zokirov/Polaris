@@ -14,6 +14,8 @@ src/
     r/[code]/opengraph-image.tsx  share image for a result
     opengraph-image.tsx         default share image, one per language
     about/page.tsx              method, limits, credits, privacy
+    not-found.tsx               the site's own "not found" page
+    [...rest]/page.tsx          sends every unknown address to it
     styleguide/                 dev-only reference: every token and component (404 when built)
   app/fonts.ts                  the two typefaces, loaded with next/font
   app/sitemap.ts, robots.ts, manifest.ts, icons   files for search engines and phones

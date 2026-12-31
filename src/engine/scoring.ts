@@ -64,10 +64,18 @@ export function rankAxes(totals: AxisTotals): Axis[] {
   return [...AXES].sort((a, b) => totals[b] - totals[a]);
 }
 
+// A tie with the second-best axis is named as long as the list stays this short.
+export const MAX_TIED_STRONGEST_AXES = 3;
+
 // The axes worth naming as a player's strongest: the top two, plus any that tie with the second,
-// because leaving out an axis with the very same total would be arbitrary.
+// because leaving out an axis with the very same total would be arbitrary. When that tie is too
+// wide to mean anything (one clear leader and the rest level), only the axes above it are named.
 export function strongestAxes(totals: AxisTotals): Axis[] {
   const ranked = rankAxes(totals);
   const secondBest = totals[ranked[1]];
-  return ranked.filter((axis) => totals[axis] >= secondBest);
+  const withTies = ranked.filter((axis) => totals[axis] >= secondBest);
+  if (withTies.length <= MAX_TIED_STRONGEST_AXES) return withTies;
+
+  const clearLeaders = ranked.filter((axis) => totals[axis] > secondBest);
+  return clearLeaders.length > 0 ? clearLeaders : withTies;
 }

@@ -4,7 +4,7 @@ import { TRIADS } from "@/engine/design";
 import { AXES } from "@/engine/types";
 import { routing } from "@/i18n/routing";
 import { WORLDS } from "./index";
-import { loadStory } from "./loadStory";
+import { loadStoryFile } from "./loadStory";
 import { placeholderWorld } from "./placeholder/world";
 import type { MiniGameScene, MiniGameTexts, TriadScene, World } from "./types";
 
@@ -69,12 +69,12 @@ describe.each(ALL_WORLDS.map((world) => [world.id, world]))("world %s", (_, worl
 
   it.skipIf(world.isDraft)("has a teaser for its card on the hub", async () => {
     for (const locale of routing.locales) {
-      expect((await loadStory(world.id, locale)).teaser, locale).toBeTruthy();
+      expect((await loadStoryFile(world.id, locale)).teaser, locale).toBeTruthy();
     }
   });
 
   it.each(routing.locales)("has every text in %s", async (locale) => {
-    const story = await loadStory(world.id, locale);
+    const story = await loadStoryFile(world.id, locale);
 
     expect(story.title).toBeTruthy();
     for (const resource of world.resources) expect(story.resources[resource.id]).toBeTruthy();
@@ -82,7 +82,7 @@ describe.each(ALL_WORLDS.map((world) => [world.id, world]))("world %s", (_, worl
       if (scene.type === "minigame") {
         const game = scene.game as keyof MiniGameTexts;
         const texts = story.miniGames?.[game] ?? {};
-        const english = (await loadStory(world.id, "en")).miniGames?.[game] ?? {};
+        const english = (await loadStoryFile(world.id, "en")).miniGames?.[game] ?? {};
 
         expect(Object.keys(texts).length, game).toBeGreaterThan(0);
         expect(Object.keys(texts).sort(), game).toEqual(Object.keys(english).sort());
