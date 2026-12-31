@@ -40,19 +40,20 @@ Open http://localhost:3000 in the browser. The site redirects to a language.
 
 ## Commands
 
-| Command                | What it does                                              |
-| ---------------------- | --------------------------------------------------------- |
-| `npm run dev`          | Development server                                        |
-| `npm run build`        | Production build                                          |
-| `npm start`            | Serve the production build (run `build` first)            |
-| `npm test`             | Unit tests (Vitest)                                       |
-| `npm run test:e2e`     | End-to-end tests (Playwright, needs Google Chrome)        |
-| `npm run lint`         | ESLint                                                    |
-| `npm run format`       | Format the code with Prettier                             |
+| Command                | What it does                                               |
+| ---------------------- | ---------------------------------------------------------- |
+| `npm run dev`          | Development server                                         |
+| `npm run build`        | Production build                                           |
+| `npm start`            | Serve the production build (run `build` first)             |
+| `npm test`             | Unit tests (Vitest)                                        |
+| `npm run test:e2e`     | End-to-end tests (Playwright, needs Google Chrome)         |
+| `npm run lint`         | ESLint                                                     |
+| `npm run format`       | Format the code with Prettier                              |
 | `npm run build:fields` | Rebuild `src/data/fields.json` from O\*NET (needs network) |
 
-Set `SITE_URL` (for example `https://example.com`) before `npm run build` when the site has a public
-address. Without it, links in the page metadata point to `http://localhost:3000`.
+On Netlify (where the site is hosted) and on Vercel the public address is read from the host. On
+any other host set `SITE_URL` (for example `https://example.com`) before `npm run build`; without
+it, links in the page metadata point to `http://localhost:3000`. See `docs/DEPLOY.md`.
 
 ## Add a world
 
