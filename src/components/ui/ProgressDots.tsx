@@ -30,7 +30,7 @@ export function ProgressDots({ total, current, label, className }: ProgressDotsP
     <div
       role="img"
       aria-label={label}
-      className={joinClasses("flex items-center gap-1.5", className)}
+      className={joinClasses("flex items-center gap-1 sm:gap-1.5", className)}
     >
       {steps.map((step) => (
         <span key={step} className={joinClasses(DOT, DOT_STATES[dotState(step, current)])} />

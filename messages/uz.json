@@ -5,6 +5,35 @@
   "LanguageSwitcher": {
     "label": "Til"
   },
+  "Hub": {
+    "title": "Dunyoni tanlang",
+    "heroTitle": "10 daqiqalik safar",
+    "heroText": "Oxirida özingiz haqingizda bir narsa aytamiz.",
+    "duration": "Taxminan 10 daqiqa",
+    "noAccount": "Röyxatdan ötiş yöq",
+    "comingSoon": "Tez orada",
+    "journey": {
+      "start": "Safarni boşlaş",
+      "underway": "Safaringiz qolgan joyida kutib turibdi.",
+      "continue": "Safarni davom ettiriş",
+      "finished": "Bu yölning oxiriga yetdingiz.",
+      "seeResult": "Natijani köriş"
+    },
+    "upcoming": {
+      "station": {
+        "title": "Kosmik bekat",
+        "text": "Orbitada uzoq navbatçilik, kiçik ekipaj va heç kim kutmagan signal."
+      },
+      "voyage": {
+        "title": "Dengiz safari",
+        "text": "Eski kema, oçiq dengiz va xaritangizda yöq qirğoq."
+      },
+      "island": {
+        "title": "Orol",
+        "text": "Sizlarni birga qirğoqqa çiqarib taşladi. Avval nima qurilişini özingiz hal qilasiz."
+      }
+    }
+  },
   "Game": {
     "begin": "Boşlaş",
     "continue": "Davom etiş",
@@ -25,7 +54,195 @@
     "cancel": "Bekor qiliş",
     "miniGameNotReady": "Bu sinov hali tayyor emas."
   },
+  "Result": {
+    "title": "Safar nimani körsatdi",
+    "intro": "Ön marta uç işdan faqat ikkitasiga vaqt yetdi. Avval nimaga qöl urganingiz va olti sinovda keragidan ortiq qayerda qolganingiz pastdagi osmonni çizdi.",
+    "reveal": {
+      "progress": "{total} qismdan {current}-qism",
+      "title1": "Yöl şu yerda tugadi.",
+      "text1": "U qayerga olib kelganini körişdan oldin biz sizdan yaşirgan bir narsa bor.",
+      "title2": "Gap zaxiralarda emas edi.",
+      "text2": "{supplies} yöl davomida goh köpaydi, goh kamaydi. Ularning heç biri natijangizga kirmaydi.",
+      "title3": "Biz qanday qaror qilişingizni kuzatdik.",
+      "text3": "Faqat ikkitasiga vaqt bölganda qaysi ikki işni tanladingiz. Keragidan ortiq qayerda qoldingiz. Mana, bundan nima körindi.",
+      "continue": "Davom etiş",
+      "show": "Körsating",
+      "skip": "Ötkazib yuboriş"
+    },
+    "visitor": {
+      "title": "Buni sizga bir yölovçi yubordi",
+      "text": "U uning uçun yozilgan, şuning uçun pastdagi «siz» — öşa yölovçi. Sizning safaringiz boşqa osmon çizadi."
+    },
+    "axes": {
+      "R": {
+        "name": "Usta",
+        "text": "Qöl bilan tutsa böladigan iş. Asboblar, materiallar, hayvonlar, oçiq havo va kun oxirida körsatadigan aniq natija."
+      },
+      "I": {
+        "name": "Izlovçi",
+        "text": "Tuşunişga intiliş. Diqqat bilan kuzatiş, soliştiriş va jumboq yeçilmaguniça undan ayrilmaslik."
+      },
+      "A": {
+        "name": "Ijodkor",
+        "text": "Ilgari bölmagan narsani yaratiş: şakl, hikoya, ohang yoki eski narsani körsatişning yangi yöli."
+      },
+      "S": {
+        "name": "Hamdard",
+        "text": "Odamlarga yuz buriş. Tinglaş, örgatiş, parvariş qiliş va kim ortda qolayotganini sezib qoliş."
+      },
+      "E": {
+        "name": "Yetakçi",
+        "text": "Işni yurgizib yuboriş. Köndiriş, qaror qiliş, kelişuv tuziş va uning xavfini özi köteriş."
+      },
+      "C": {
+        "name": "Tartibçi",
+        "text": "Hamma narsani tartibda saqlaş. Sanaş, tekşiriş va rejalaş, toki boşqalar bor narsaga işona olsin."
+      }
+    },
+    "sky": {
+      "title": "Olti yulduz",
+      "text": "Oltalasi har bir odamda bor. Farqi — har biri qançalik yorqin porlaşida.",
+      "mapLabel": "Olti yulduzli osmon xaritasi. Eng yorqinlari: {stars}.",
+      "mapLabelEven": "Yorqinligi deyarli bir xil olti yulduzli osmon xaritasi."
+    },
+    "brightest": {
+      "title": "Eng yorqin yulduzlaringiz",
+      "text": "Tanlaş kerak bölganda aynan şular köproq oldinga çiqdi.",
+      "picked": "Bu yönaliş {offered} ta qarorda taklif qilindi. Siz unga {picked} tasida vaqt ajratdingiz{first, plural, =0 {.} =1 {, bir marta esa eng birinçi qadam qilib.} =2 {, ikki marta esa eng birinçi qadam qilib.} other {, # marta esa eng birinçi qadam qilib.}}",
+      "actions": "Safaringizdan"
+    },
+    "challenge": {
+      "repair": "«{title}» sinovida qutini oçdingiz va keyin qiyinroğini söradingiz.",
+      "ledger": "«{title}» sinovida keragidan bitta ortiq qatorni ham zimmangizga oldingiz.",
+      "cargo": "«{title}» sinovida yukni puxta taqsimladingiz va tekşirişga ham qoldingiz.",
+      "emblem": "«{title}» işida ular yetarli darajada yaxşi bölgandan keyin ham bezagingiz ustida işladingiz.",
+      "conversation": "«{title}» suhbatida ötib ketişingiz mumkin edi, lekin vaqt va eʼtibor ajratdingiz.",
+      "bargain": "«{title}» savdosida taklif qilinganini olmay, özingiz savdolaşdingiz."
+    },
+    "others": {
+      "title": "Qolgan yulduzlar",
+      "text": "Ular ham sizniki, faqat bu safarda sokinroq porladi. Yorqinroği oldinda."
+    },
+    "even": {
+      "title": "Tekis osmon",
+      "text": "Bu yerda birorta yulduz boşqalaridan ustun emas: butun safar davomida oltalasiga deyarli bir xil vazn berdingiz. Bu ham natija, natijaning yöqligi emas. Qiziqişlari teng odamlarga köpinça bir neça xil narsani birlaştirgan iş yoqadi va ularda odatda bittadan ortiq yaxşi yönaliş böladi.",
+      "listTitle": "Oltalasi yonma-yon"
+    },
+    "fields": {
+      "title": "Bu osmon qayoqqa işora qiladi",
+      "text": "{count} xil iş orasidan osmoningiz şakliga eng yaqinlari mana şular. Bular hukm emas, bir nazar taşlaşga arziydigan yönalişlar.",
+      "evenNote": "Osmon tekis bölgani uçun tartib odatdagidan noaniqroq. Uni izlaşni boşlaş joyi deb öqing.",
+      "evenNone": "Bu osmon şunçalik tekiski, heç bir iş turi unga boşqalaridan yaqin emas. Boşqa safar tarozini bir tomonga oğdirişi mumkin.",
+      "examples": "Masalan",
+      "neighbours": "Deyarli öşa yönaliş: {fields}."
+    },
+    "strength": {
+      "strong": "Juda mos",
+      "moderate": "Qisman mos",
+      "weak": "Sal mos"
+    },
+    "further": {
+      "title": "Bu safardan uzoqroq",
+      "text": "Bular bu gal eng xira porlagan yulduzlarga tayanadi. Bu nimani örgana olişingiz yoki yoqtirib qolişingiz haqida heç narsa demaydi. Faqat şu bitta safar qayoqqa bormaganini körsatadi."
+    },
+    "honesty": {
+      "title": "Bu öyin, taşxis emas",
+      "text": "Ön qaror va olti kiçik sinov insonni ölçay olmaydi. Ular bir oqşom, bir yölda nimaga intilganingizni körsata oladi, xolos. Buni javob emas, özingizga beriladigan yaxşi savol deb biling.",
+      "link": "Bu qanday işlaydi va qayerda ojizlik qiladi"
+    },
+    "share": {
+      "title": "Saqlab qöying yoki ulaşing",
+      "text": "Butun natija havolaning içida. Bizda siz haqingizda heç narsa saqlanmaydi.",
+      "copy": "Havoladan nusxa oliş",
+      "copied": "Havoladan nusxa olindi.",
+      "copyFailed": "Nusxa olib bölmadi. Mana havola:",
+      "share": "Ulaşiş",
+      "shareText": "Ön daqiqalik safar qanday qaror qilişim haqida bir narsa aytdi.",
+      "code": "Safar kodi"
+    },
+    "next": {
+      "ownerTitle": "Yöl hali joyida",
+      "ownerText": "Ikkinçi safar kamdan-kam aynan öşa osmonni çizadi. Bu ham javobning bir qismi.",
+      "again": "Yana öynaş",
+      "another": "Boşqa dunyoni tanlaş",
+      "visitorTitle": "Sizning osmoningiz qanday bölardi?",
+      "visitorText": "Safar ön daqiqaça davom etadi. Töğri javob yöq, faqat özingizning yurişingiz bor.",
+      "start": "Safarni boşlaş",
+      "worlds": "Barça dunyolar"
+    },
+    "invalid": {
+      "title": "Bu natijani öqib bölmadi",
+      "wrong-length": "Natija kodida 12 ta harf va raqam böladi. Bunisida soni boşqaça, havolaning bir qismi tuşib qolgan bölişi mumkin.",
+      "invalid-character": "Bu kodda natija kodlarida heç qaçon uçramaydigan belgi bor. Havola yölda özgargan bölişi mumkin.",
+      "wrong-checksum": "Kodning bitta belgisi xato yozilgan yoki ikkitasi örin almaşgan körinadi. Asl havola bilan soliştiring.",
+      "unsupported-version": "Bu natija saytning boşqa versiyasida yaratilgan, hozirgisi uni öqiy olmaydi.",
+      "invalid-data": "Kod töğri tuzilgan, lekin u bölişi mumkin bölgan safarni tasvirlamaydi.",
+      "unknown-world": "Bu natija saytda yöq dunyodan.",
+      "hint": "Natijaga eng işonçli yöl — özingizning safaringiz.",
+      "home": "Dunyoni tanlaş"
+    }
+  },
+  "About": {
+    "title": "Sayt haqida",
+    "heading": "Polaris haqida",
+    "lead": "Polaris — bepul hikoya öyini. Siz safarga boşçilik qilasiz, tanlovlar qilasiz va kiçik sinovlarni yeçasiz. Oxirida u sizga mos kelişi mumkin bölgan bir neça iş turini taklif qiladi.",
+    "spoiler": {
+      "title": "Hali öynamadingizmi?",
+      "text": "Sahifaning davomida öyin nimani kuzatişi aytiladi. Buni hali bilmasangiz, safar yaxşiroq çiqadi.",
+      "link": "Avval öynaş"
+    },
+    "method": {
+      "title": "Bu qanday işlaydi",
+      "story": "Har bir hikoyada ön marta qaror qilasiz. Har gal uçta iş bor, vaqt esa ikkitasiga yetadi va ularni qaysi tartibda tanlaganingiz ham hisobga olinadi. Yöl davomida olti kiçik sinov uçraydi.",
+      "counters": "Yölda kuzatib boradigan zaxiralaringiz — hikoyaning bir qismi. Ular natijangizni heç qaçon özgartirmaydi.",
+      "types": "Tanlovlar ortida RIASEC deb ataladigan olti xil qiziqiş turibdi. Bu model psixolog John Holland işlariga borib taqaladi va kasbga yönaltirişda keng qöllanadi.",
+      "matching": "Tanlov va sinovlaringiz oltalasi böyiça bir şakl çizadi. Biz uni {occupations} ta kasbdan tuzilgan {families} ta iş yönalişining şakllari bilan soliştiramiz va eng yaqinlarini körsatamiz."
+    },
+    "types": {
+      "R": "Realistik",
+      "I": "Tadqiqotçi",
+      "A": "Ijodiy",
+      "S": "Ijtimoiy",
+      "E": "Tadbirkor",
+      "C": "Tartibli"
+    },
+    "limits": {
+      "title": "U nimani ayta olmaydi",
+      "intro": "Bu öyin, taşxis emas. Quyidagi çegaralarni yodda tuting.",
+      "notATest": "Bu tasdiqlangan psixologik test emas. Sahnalar, sinovlar va ball hisobini özimiz yozganmiz va ularni birorta tadqiqot tekşirmagan.",
+      "interestsOnly": "U faqat qiziqişlarga qaraydi. Qobiliyat, könikma, qadriyat yoki şaroitingiz haqida heç narsa demaydi.",
+      "noMarket": "U yaşaydigan joyingizdagi iş örinlari, maoş yoki öqiş haqida heç narsa bilmaydi. Kasb maʼlumotlari AQŞdagi işni tasvirlaydi.",
+      "oneEvening": "Ön qaror — juda kiçik namuna. Boşqa kuni siz boşqaça tanlab, boşqa manzara olişingiz mumkin.",
+      "steerable": "Harakat nimani anglatişini tahmin qilsangiz, natijani boşqara olasiz. U faqat çindan qilgan bölardingizdek tanlaganingizda foydali.",
+      "coarse": "Olti xil qiziqiş barça işlarni bir-biridan ajrata olmaydi, sanab ötilgan yönalişlar esa töliq röyxat emas, misollar.",
+      "advice": "Bundan boşqa odam haqida qaror qilişda foydalanmang va u siz uçun qaror qilişiga yöl qöymang. Katta tanlov oldidan öşa işni qiladiganlar yoki kasb maslahatçisi bilan gaplaşing."
+    },
+    "data": {
+      "title": "Kasb maʼlumotlari qayerdan",
+      "attribution": "Litsenziya talab qiladigan matn asl ingliz tilida: This page includes information from the <database>O*NET 31.1 Database</database> by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the <licence>CC BY 4.0</licence> license. O*NET® is a trademark of USDOL/ETA. Polaris has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.",
+      "changesTitle": "Biz nimani özgartirdik",
+      "selection": "Baholangan kasblardan {occupations} tasini tanlab, özimiz tuzgan {families} ta yönalişga guruhladik.",
+      "averaging": "Har bir yönaliş uçun undagi kasblarning qiziqiş baholarini örtaça qildik. Alohida kasblar baholari saqlanmaydi.",
+      "renaming": "Kasblarga qisqa, kundalik nomlar berdik. Asl nom va tavsiflar körsatilmaydi.",
+      "dropped": "Maʼlumotlar bazasidagi qolgan hamma narsani qoldirib ketdik."
+    },
+    "privacy": {
+      "title": "Maxfiyligingiz",
+      "intro": "Biz siz haqingizda heç narsa yiğmaymiz. Akkaunt, maʼlumotlar bazasi, analitika va reklama yöq.",
+      "link": "Natijangiz havolaning içida yaşaydi. Manzil oxiridagi kodda tanlov va sinov natijalaringiz bor, ism yöq. Havolani kimga bersangiz, u natijani köra oladi.",
+      "storage": "Brauzeringiz faqat öz qurilmangizda uç narsani saqlaydi: tugallanmagan yoki tugallangan safaringiz (bayroq yasagan bölsangiz, u ham), qaysi natija sizga allaqaçon oçib körsatilgani va til tanlovingiz — bir yil saqlanadigan cookie faylida. Sayt maʼlumotlarini tozalasangiz, ular öçadi.",
+      "server": "Sahifani körsatiş uçun server uning manzilini, jumladan natija kodini oladi. Saytni joylaştirgan kompaniya odatdagi texnik jurnallarni saqlaşi mumkin."
+    },
+    "maker": {
+      "title": "Kim yaratgan",
+      "text": "Polaris — mustaqil loyiha. Muallifining boşqa işlarini <portfolio>jzzdev.uz</portfolio> saytida körişingiz mumkin."
+    }
+  },
   "Common": {
     "close": "Yopiş"
+  },
+  "Site": {
+    "promise": "Akkauntsiz. Kuzatuvsiz.",
+    "about": "Sayt haqida"
   }
 }

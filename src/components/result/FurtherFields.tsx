@@ -1,4 +1,5 @@
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useListFormat } from "@/i18n/useListFormat";
 import { Card } from "@/components/ui/Card";
 import type { FieldGroup } from "@/engine/matching";
 import type { FieldNames } from "./logic/loadFieldNames";
@@ -11,7 +12,7 @@ type FurtherFieldsProps = {
 // The weakest fits, said kindly: no rank, no label, only what the work is.
 export function FurtherFields({ fields, names }: FurtherFieldsProps) {
   const t = useTranslations("Result.fields");
-  const format = useFormatter();
+  const formatList = useListFormat();
 
   return (
     <Card className="py-2 sm:py-3">
@@ -22,7 +23,7 @@ export function FurtherFields({ fields, names }: FurtherFieldsProps) {
             <span className="text-sm">{names[familyId].description}</span>
             {neighbours.length > 0 && (
               <span className="text-sm text-star-muted">
-                {t("neighbours", { fields: format.list(neighbours.map((id) => names[id].name)) })}
+                {t("neighbours", { fields: formatList(neighbours.map((id) => names[id].name)) })}
               </span>
             )}
           </li>

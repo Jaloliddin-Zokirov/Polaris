@@ -1,0 +1,267 @@
+{
+  "title": "Ipak yöli karvoni",
+  "teaser": "Samarqanddan Koşğargaça çöl, vodiy va qor oşa karvon boşlab boring. Ön ikki kişi sizga işonib turibdi.",
+  "resources": {
+    "coins": "Tanga",
+    "water": "Suv",
+    "trust": "Işonç"
+  },
+  "scenes": {
+    "start": {
+      "title": "Samarqand, tong oldi",
+      "text": "Şarqiy darvoza oldida qirq tuya çökib yotibdi: ustida qoğoz, quruq meva va mis. Ön ikki kişi sizga qarab turibdi: bu yil karvonni Koşğarga siz boşlaysiz — çöl, vodiy va qor oşa. Lekin avval karvonga bayroq kerak."
+    },
+    "samarkand": {
+      "title": "Şarqiy darvoza",
+      "text": "Bayroq kötarildi, darvoza lang oçildi. Bu yöldan öttiz marta ötgan Tursun ota yoningizga kelib otini jilovladi. «Yöl heç qaçon bir xil bölmaydi, — dedi u. — Boşçilik qilgan odam ham»."
+    },
+    "dawn": {
+      "title": "Quyoş çiqişiga bir soat bor",
+      "text": "Quyoş şahar devoridan körinişi bilan karvon yölga çiqadi. Tuyalar yuk ostida pişqiradi, odamlaringizning yarmi hali esnayapti.",
+      "options": {
+        "girths": "Saf boylab yurib, har bir ayil va tugunni öz qölingiz bilan tortasiz.",
+        "speech": "Hammani yiğib, yölga işqiboz qiladigan bir neça oğiz söz aytasiz.",
+        "tally": "Röyxat bilan safni aylanib, har bir toy, meş va jonivorni belgilaysiz."
+      }
+    },
+    "campfire": {
+      "title": "Birinçi keça",
+      "text": "Şahar çiroqlari körinmay qoldi. Gulxan yoqildi, şamol turyapti, hali heç kim uxlagisi kelmaydi.",
+      "options": {
+        "tale": "Davradagilarning har biriga rol berib, yöl-yölakay ertak töqiysiz.",
+        "newcomers": "Uç yangi hamroh yoniga ötirib, birinçi kun qanday ötganini söraysiz.",
+        "firewood": "Boltani olib, qoronğida saksovul kesasiz va olovni tonggaça yetkazasiz."
+      }
+    },
+    "jizzakh": {
+      "title": "Jizzax",
+      "text": "Uç kundan söng — Jizzax karvonsaroyi. Tuyalar suvga, odamlar soyaga yopirildi. Faqat eng yoşingiz Salim tinç ötirolmaydi. «Koşğar bozori şunçalik kattaki, oxiri körinmas emiş!»"
+    },
+    "bazaar": {
+      "title": "Jizzax bozori",
+      "text": "Tuşgaça şu yerdasiz. Rastalardan zira va issiq non hidi keladi, har tomondan kimdir sizni çaqiradi.",
+      "options": {
+        "prices": "Rastama-rasta yurib, har ziravor qayerda ösişini sörab, narx sirini tuşunasiz.",
+        "stall": "Öz rastangizning rangi, balandligi va çiroğini ötganlar sekinlaydigan qilasiz.",
+        "spice": "Bu yerda heç kim bilmaydigan ziravordan bir qop olib, şarqda sotişga tikasiz."
+      }
+    },
+    "wheel": {
+      "title": "Ğiçirlayotgan ğildirak",
+      "text": "Şarqqa ketayotgan yölda yuk aravasining ğildiragi ğiçirlay boşladi. Saf sekinlaşib, odamlar ğöldiray boşladi. Qoronği tuşişiga bir soat bor.",
+      "options": {
+        "hub": "Ğildirakni yeçib, göpçagiga yoğ tiqasiz va çivini joyiga qoqasiz.",
+        "listen": "Arava yonida bir çaqirim yurib, aylanayotgan ğildirakka quloq tutasiz.",
+        "song": "Ğiçirni butun saf qöşiladigan naqaratli yöl qöşiğiga aylantirasiz."
+      }
+    },
+    "steppe": {
+      "title": "Mirzaçöl",
+      "text": "Oldinda ufqqaça tekislik: şamol, şörxok, quduqdan quduqqaça bir kunlik yöl. Hammaga ovqat pişiradigan Oyşa xola römolini mahkamroq boğladi. «Çölda eng şirin taom — bir burda non bilan bir qultum suv. Şuni unutmang»."
+    },
+    "well": {
+      "title": "Aççiq quduq",
+      "text": "Ümid qilgan quduğingizda suv kam, taʼmi aççiq. Yaqinda yana ikkita eski quduq bor. Odam ham, jonivor ham çanqagan, asablar taranglaşgan.",
+      "options": {
+        "shares": "Har bir odam va jonivorga uluş ölçaysiz va meşlarga egasini yozasiz.",
+        "taste": "Uç quduqdan bir piyoladan suv olib, taʼmi, hidi va rangini soliştirasiz.",
+        "cups": "Birinçi piyolalarni eng qiynalganlarga tutib, içib bölguniça turasiz."
+      }
+    },
+    "stranger": {
+      "title": "Şom paytidagi notaniş ayol",
+      "text": "Yöl çetida qulflangan sandiq bilan kamgap bir ayol kutib turibdi. Vodiygaça siz bilan birga yurişni söraydi. Özi haqida deyarli heç narsa aytmaydi.",
+      "options": {
+        "tea": "Unga çoy quyib, gapirtirasiz va nimadan qörqayotganini tuşunib olasiz.",
+        "terms": "Şartni darrov aytasiz: safdan joy — savdosining öndan bir uluşiga.",
+        "traces": "Etigi va sandiqdagi muhrni örganib, aslida qayerdan kelganini topasiz."
+      }
+    },
+    "kokand": {
+      "title": "Qöqon",
+      "text": "Oldingizda Farğona vodiysi oçildi: boğlar, ariqlar, yöl boyida tut daraxtlari. Qöqon darvozasida Tursun ota ovozini pasaytirdi. «Bu yerda odam köp, köz köp. Yaxşi savdo ham, pişiq raqib ham bir köçada»."
+    },
+    "caravanserai": {
+      "title": "Karvonsaroydagi oqşom",
+      "text": "Bugun savdo yaxşi ötdi. Hovli tinç, çiroqlar yoqilgan, uyqugaça yana bir soat bor.",
+      "options": {
+        "wall": "Har bir yölovçi iz qoldiradigan hovli devoriga karvon belgisini çizasiz.",
+        "scales": "Salimga tarozi öqişni örgatasiz, bozorda uni heç kim aldolmasin.",
+        "storeroom": "Omborni har toyning öz joyi bölib, qoronğida ham topiladigan qilasiz."
+      }
+    },
+    "margilan": {
+      "title": "Marğilon",
+      "text": "Marğilonning har hovlisidan dastgoh taqillaydi: bu yerda ipak töqiladi. Salim sizga bir parça yarqiroq mato körsatadi. «Bir töquvçi berdi. Onamga olib boryapman»."
+    },
+    "silk": {
+      "title": "Ön toy ipak",
+      "text": "Marğilon töquvçilari Koşğarda sotişga sizga ön toy ipak işonib topşiradi. Tuyalar tayyor bölguniça ular bilan ustaxonada ötirasiz.",
+      "options": {
+        "credit": "Ön emas, yigirma toy berişga köndirasiz: pulini qaytişda tölaysiz.",
+        "inspect": "Har toyni yoruğga tutib, uzunligi, töqilişi va nuqsonini yozasiz.",
+        "pattern": "Ular bilan heç bir bozor körmagan naqş va rang juftligini öylab topasiz."
+      }
+    },
+    "osh": {
+      "title": "Öş",
+      "text": "Öş — toğ etagidagi şahar, vodiyning oxirgi katta bozori. Bu yoğiga yöl faqat tepaga. «Bugun töyib oling, — deydi Oyşa xola. — Dovonda qozon sekin qaynaydi»."
+    },
+    "bridge": {
+      "title": "Arqon köprik",
+      "text": "Öşdan yuqorida dara ustidan arqon köprik ötgan, bir neça taxtasi çirigan. Narigi tomonda boşqa karvon kutib turibdi. Odamlaringizdan baʼzilari pastga qarolmaydi.",
+      "options": {
+        "boards": "Arqonga boğlanib, suv ustiga emaklaysiz va çirik taxtani almaştirasiz.",
+        "fearful": "Balandlikdan qörqqanlar yonida qolib, ularni bittalab olib ötasiz.",
+        "deal": "Narigi karvon boşi bilan kim avval ötişi va arqon berişini kelişasiz."
+      }
+    },
+    "pass": {
+      "title": "Dovon",
+      "text": "Yöl tikka kötarildi. Havo siyrak, şamol qor hidini olib keladi. Tursun ota çöqqiga qaradi. «Bu dovondan oşgan odam uyiga boşqa bölib qaytadi»."
+    },
+    "snow": {
+      "title": "Dovondagi qor",
+      "text": "Qor yoğa boşladi, tuyalar toşda sirpanyapti. Koşğar narigi tomonda, pastga ikki kunlik yöl.",
+      "options": {
+        "trail": "Yetakçi tuyaning arqonini olib, qor uyumidan qadam-baqadam yöl oçasiz.",
+        "groups": "Karvonni kiçik guruhlarga bölib, kim qaçon yurişi va dam olişini belgilaysiz.",
+        "clouds": "Tizma ustidagi bulut va şamolni kuzatib, ular nima qilişini bilib olasiz."
+      }
+    },
+    "kashgar": {
+      "title": "Koşğar darvozasi",
+      "text": "Oxirgi yonbağir ostida Koşğar va şunday keng bozorki, Salim haq ekan: oxiri körinmaydi. Bayroğingiz hamon hilpirayapti. Tursun ota jilmaydi. «Yöl heç qaçon bir xil bölmaydi. U sizda nimani körganini aytaymi?»"
+    }
+  },
+  "miniGames": {
+    "emblem": {
+      "title": "Karvon bayroği",
+      "intro": "Bu yöldagi har bir karvonning öz bayroği bor: döstlar uni uzoqdan taniydi. Sizniki hali yöq. Yasang.",
+      "preview": "Bayroğingiz",
+      "nameLabel": "Karvoningiz nomi",
+      "mottoLabel": "Şior (istasangiz)",
+      "defaultName": "Karvon",
+      "field": "Mato",
+      "symbol": "Belgi",
+      "symbolColour": "Belgi rangi",
+      "edge": "Hoşiya",
+      "colourIndigo": "Nilrang",
+      "colourCrimson": "Qirmizi",
+      "colourSaffron": "Zafaron",
+      "colourEmerald": "Zumrad",
+      "colourIvory": "Fil suyagi rangi",
+      "colourBlack": "Qora",
+      "symbolStar": "Yulduz",
+      "symbolMountain": "Toğ",
+      "symbolWaves": "Tölqinlar",
+      "symbolFlame": "Olov",
+      "symbolSun": "Quyoş",
+      "symbolLeaf": "Barg",
+      "edgeNone": "Oddiy",
+      "edgeFrame": "Ramka",
+      "edgeBands": "Yöllar",
+      "raise": "Bayroqni kötariş",
+      "keepPlain": "Oddiy bayroq bilan ketaman"
+    },
+    "ledger": {
+      "title": "Qari savdogarning daftari",
+      "intro": "Karvonsaroyda qari savdogar sizga daftarini oçadi. «Narx heç qaçon bejiz özgarmaydi», — deydi u. Keyingi son qaysi?",
+      "nextRow": "U betni varaqlaydi.",
+      "lastRow": "Oxirgi bet. Siyohi öçgan, lekin raqamlar öqiladi.",
+      "choose": "Keyingi sonni tanlang.",
+      "correct": "«Xuddi şunday», — deydi savdogar.",
+      "wrong": "Daftarda {answer} turibdi.",
+      "next": "Keyingi bet",
+      "offer": "Savdogar daftarni yopayotib töxtaydi. «Eng oxirida bitta çigal qator bor. Körasizmi?»",
+      "more": "Körsating",
+      "decline": "Yöq, ketişimiz kerak",
+      "leave": "Daftarni yopaman",
+      "continue": "Davom etiş"
+    },
+    "cargo": {
+      "title": "Çöl oldidan yuk ortiş",
+      "intro": "Çöl uzun, ortiqça yuklangan tuya ortda qoladi. Toyni tanlang, keyin boşqa tuyaga ötkazing.",
+      "load": "{number}-tuya",
+      "bale": "{weight} oğirlikdagi toy",
+      "moveHere": "Şu yerga",
+      "difference": "Eng oğir va eng yengil yuk farqi: {value}.",
+      "tooUneven": "Çöl uçun juda notekis.",
+      "goodEnough": "Şu holda yölga çiqsa böladi.",
+      "depart": "Yölga çiqamiz",
+      "leave": "Yukni şundayligiça qoldiraman",
+      "sealIntro": "Oxirgi boj postida nazoratçi toylaringiz yorliqlarini qaytaradi. Orasiga soxta muhr aralaşgan. Mana haqiqiysi.",
+      "trueSeal": "Haqiqiy muhr",
+      "showSeals": "Yorliqlarni köriş",
+      "round": "{number}-hovuç: ön ikki muhrdan bittasi soxta.",
+      "seal": "{number}-yorliq",
+      "found": "Topdingiz.",
+      "missed": "Soxtasi yaşil bilan belgilandi.",
+      "nextRound": "Keyingi hovuç",
+      "continue": "Davom etiş",
+      "leaveSeals": "Yorliqlarni qoldiraman"
+    },
+    "repair": {
+      "title": "Misgarning qutiçasi",
+      "intro": "Qöqonlik misgar qölingizga quti tutqazadi: beşta dastak, beşta öçiq çiroq. Hamma çiroq yonsa, oçiladi. Dastaklar qanday işlaşini aytmaydi.",
+      "lever": "{number}-dastak",
+      "lit": "Yonib turgan çiroqlar: {total} tadan {on} tasi",
+      "leave": "Qutini qaytarib beraman",
+      "opened": "Qopqoq şiq etib oçildi. Içida ikkinçi quti bor, bunisi töqqiz tugmali. Misgar faqat qoşini kötaradi.",
+      "tryMore": "Buni ham oçib köraman",
+      "enough": "Bugunga yetar",
+      "gridIntro": "Töqqizta çiroq. Har bir tugma özini va qöşnilarini özgartiradi. Hammasini yoqing.",
+      "cell": "{number}-tugma",
+      "solved": "Töqqizalasi yondi. Içida misgarning öz tamğasi: bundan buyon ustaxonasida aziz mehmonsiz.",
+      "continue": "Davom etiş"
+    },
+    "conversation": {
+      "title": "Olov yonidagi Salim",
+      "line1": "Salim boşqalardan çetda, ipak parçasini qölida aylantirib ötiribdi. «Buni onamga bera olarmikanman?»",
+      "reply1a": "«Berasan. Ovqatlanib uxla, ötib ketadi».",
+      "answer1a": "«Balki». U ipakni taxlab qöyadi.",
+      "reply1b": "«Sovğani juda uzoqqa olib kelyapsan. Nega şubhalanyapsan?»",
+      "answer1b": "«Dovon. Hamma uni past ovozda gapiradi. Men hatto qor körmaganman».",
+      "reply1c": "«Albatta berasan! Koşğar körinib qoldi».",
+      "answer1c": "«Yana ön ikki kunlik yöl», — deydi u, lekin jilmayişga urinadi.",
+      "line2": "«Boşqalar bu yöldan ön martalab ötgan. Faqat men qörqyapman».",
+      "reply2a": "«Ertaga Tursun ota yonida yur, u nima qilsa, şuni qil».",
+      "answer2a": "«Buni eplayman».",
+      "reply2b": "«Qörqsang ham, qörqmasang ham, tuyalar sezmaydi».",
+      "answer2b": "U sekin kuladi. «Gap bor».",
+      "reply2c": "«Yolğiz özing böliş qanday tuyğu?»",
+      "answer2c": "«Yolğizlik. Uyda eng botiri men edim. Bu yerda kimligimni bilmayman».",
+      "line3": "«Keçiring. Karvonboşiga bunday gaplarni aytmasligim kerak edi».",
+      "reply3a": "«Aytganingdan xursandman. Yana bölsa, ayt».",
+      "answer3a": "U bir oz jim qoladi. «Yöq, bor gap şu. Endi yengilroq».",
+      "reply3b": "«Uxlab ol. Ertalab bu kiçikroq körinadi».",
+      "answer3b": "«Odatda şunday böladi».",
+      "reply3c": "«Qöy bularni. Tuya bilan qozi haqidagi latifani bilasanmi?»",
+      "answer3c": "«Qani, ayting». Latifa eski, lekin yordam beradi.",
+      "next": "Davom etiş",
+      "leave": "Salim dam olsin",
+      "fire": "Salim uxlab qoldi. Olov yonida yana ikki kişi uyğoq.",
+      "chat1Button": "Oyşa xola yoniga ötiraman",
+      "chat1Line": "«Tuşdan beri ön ikki oğizni töydirdim, özim yedimmi-yöqmi, heç kim sezmadi. Mana, endi siz sezdingiz».",
+      "chat2Button": "Tursun ota yoniga ötiraman",
+      "chat2Line": "«Bu dovondan birinçi marta otamning tuyasi ortidan ötganman. U har yili bir toş yonida töxtardi».",
+      "continue": "Davom etiş"
+    },
+    "bargain": {
+      "title": "Qoğoz narxi",
+      "intro": "Toğ ortidan kelgan savdogar oxirgi toy Samarqand qoğozingizni istaydi. Narxni avval özingiz aytasizmi yoki unikini eşitasizmi?",
+      "listenFirst": "Avval uni eşitaman",
+      "speakFirst": "Narxni özim aytaman",
+      "yourTurn": "Savdogar narxingizni kutyapti.",
+      "theirOffer": "«{price} tanga bera olaman», — deydi savdogar.",
+      "ask": "{price} tanga söraş",
+      "counter": "Savdogar öylab köradi: «{price} tanga».",
+      "accept": "{price} tangaga qöl beriş",
+      "push": "Nega qimmatroqligini körsatiş",
+      "raised": "Savdogar silliq va tekis varaqni quyoşga tutadi: «Mayli, {price}».",
+      "sold": "{price} tangaga sotildi. Qöl berişib, ikkalangiz ham rozi ayrilasiz.",
+      "leave": "Qoğoz özimda qoladi",
+      "continue": "Davom etiş"
+    }
+  }
+}

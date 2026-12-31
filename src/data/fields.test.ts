@@ -1,12 +1,18 @@
 import { describe, expect, it } from "vitest";
 import englishNames from "../../content/fields/en.json";
+import russianNames from "../../content/fields/ru.json";
+import uzbekNames from "../../content/fields/uz.json";
 import fieldData from "./fields.json";
 
 type FamilyNames = { name: string; description: string; occupations: Record<string, string> };
-const names: Record<string, FamilyNames> = englishNames;
+const namesByLocale: [string, Record<string, FamilyNames>][] = [
+  ["en", englishNames],
+  ["ru", russianNames],
+  ["uz", uzbekNames],
+];
 
-// Checks the generated data and the English names against each other. If one fails after a
-// rebuild, fix scripts/field-families.mjs or content/fields/en.json, never fields.json itself.
+// Checks the generated data and the names in every language against each other. If one fails after a
+// rebuild, fix scripts/field-families.mjs or content/fields/*.json, never fields.json itself.
 describe("fields.json", () => {
   it("has about twenty families with unique ids", () => {
     const ids = fieldData.families.map((family) => family.id);
@@ -43,7 +49,7 @@ describe("fields.json", () => {
   });
 });
 
-describe("content/fields/en.json", () => {
+describe.each(namesByLocale)("content/fields/%s.json", (_, names) => {
   it("names exactly the families of fields.json", () => {
     expect(Object.keys(names).sort()).toEqual(fieldData.families.map((family) => family.id).sort());
   });

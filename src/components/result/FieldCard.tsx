@@ -1,4 +1,5 @@
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useListFormat } from "@/i18n/useListFormat";
 import { Card } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import type { FieldGroup } from "@/engine/matching";
@@ -17,7 +18,7 @@ type FieldCardProps = {
 // what the work is and a few example jobs.
 export function FieldCard({ rank, field, names, showStrength }: FieldCardProps) {
   const t = useTranslations("Result");
-  const format = useFormatter();
+  const formatList = useListFormat();
   const { name, description, occupations } = names[field.familyId];
 
   return (
@@ -41,13 +42,13 @@ export function FieldCard({ rank, field, names, showStrength }: FieldCardProps) 
 
       <div className="grid gap-1 text-sm">
         <p className="text-xs tracking-label text-star-muted uppercase">{t("fields.examples")}</p>
-        <p className="text-star">{format.list(Object.values(occupations), { type: "unit" })}</p>
+        <p className="text-star">{formatList(Object.values(occupations), "unit")}</p>
       </div>
 
       {field.neighbours.length > 0 && (
         <p className="text-sm text-star-muted">
           {t("fields.neighbours", {
-            fields: format.list(field.neighbours.map((id) => names[id].name)),
+            fields: formatList(field.neighbours.map((id) => names[id].name)),
           })}
         </p>
       )}

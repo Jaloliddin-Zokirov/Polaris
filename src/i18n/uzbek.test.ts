@@ -41,6 +41,10 @@ describe.each(files.map((file) => [path.relative(root, file), file]))("%s", (_, 
     expect(allWords.filter((word) => OLD_SPELLING.test(word))).toEqual([]);
   });
 
+  it("has no dotted capital İ: the Uzbek alphabet writes I", () => {
+    expect(allWords.filter((word) => word.includes("\u0130"))).toEqual([]);
+  });
+
   it("writes the tutuq belgisi as ʼ (U+02BC)", () => {
     expect(allWords.filter((word) => WRONG_APOSTROPHE.test(word))).toEqual([]);
   });
